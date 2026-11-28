@@ -1,4 +1,4 @@
-
+ 
 name: Deploy VPS
 
 on:
@@ -41,6 +41,7 @@ jobs:
           python -m compileall -q backend/app backend/scripts
           bash -n backend/scripts/enable_live_collection.sh
           bash -n backend/scripts/configure_telegram.sh
+          bash -n backend/scripts/configure_ip_https.sh
 
       - name: Validate Docker Compose and build image
         run: |
@@ -126,7 +127,7 @@ jobs:
           chmod 700 "$HOME/.ssh"
           chmod 600 "$HOME/.ssh/id_ed25519" "$HOME/.ssh/known_hosts"
 
-      - name: Deploy and verify API
+      - name: Deploy, enable collection and configure HTTPS
         if: steps.check.outputs.ready == 'true'
         env:
           DEPLOY_HOST: ${{ steps.check.outputs.host }}
@@ -138,7 +139,7 @@ jobs:
 
           PORT="${DEPLOY_PORT:-22}"
 
-          REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}'; git pull --ff-only origin main; cd backend; scan_exit=0; if [ \$(id -u) -eq 0 ]; then bash scripts/enable_live_collection.sh || scan_exit=\$?; else sudo -n bash scripts/enable_live_collection.sh || scan_exit=\$?; fi; docker compose ps; curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/health; curl -fsS http://127.0.0.1:8000/api/scan-summary; exit \$scan_exit"
+          REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}'; git pull --ff-only origin main; cd backend; scan_exit=0; tls_exit=0; if [ \$(id -u) -eq 0 ]; then bash scripts/enable_live_collection.sh || scan_exit=\$?; bash scripts/configure_ip_https.sh || tls_exit=\$?; else sudo -n bash scripts/enable_live_collection.sh || scan_exit=\$?; sudo -n bash scripts/configure_ip_https.sh || tls_exit=\$?; fi; docker compose ps; curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/health; curl -fsS http://127.0.0.1:8000/api/scan-summary; exit \$((scan_exit + tls_exit))"
 
           ssh -p "$PORT" \
             -o StrictHostKeyChecking=yes \
@@ -147,6 +148,20 @@ jobs:
             "$REMOTE_COMMAND"
 
           {
-            echo "### VPS deployment completed"
-            echo "SSH deployment and post-deploy API checks completed successfully."
+            echo "### VPS deployment and HTTPS setup completed"
+            echo "SSH deployment, source collection and TLS renewal checks completed successfully."
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify public HTTPS API
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          health="$(curl --fail --silent --show-error --max-time 30 https://89.251.18.186/api/health)"
+          echo "$health" | jq -e '
+            .status == "ok" and
+            .storage_checks.primary_db == "ok" and
+            .storage_checks.ingestion_db == "ok" and
+            .storage_checks.scan_ledger_db == "ok"
+          ' >/dev/null
+          echo "Public HTTPS API and SQLite health verified."
+          echo "Public HTTPS health verification passed." >> "$GITHUB_STEP_SUMMARY"
