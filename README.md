@@ -10,7 +10,7 @@ Ophthalmology procurement notice intelligence: source discovery, filtering, dedu
 - API exposes `/api/priority-notices`, `/api/health`, `/api/scan-summary`, `/api/scan-runs`, `/api/source-observations` and related collection endpoints.
 - iOS prototype reads `/api/priority-notices` from an HTTPS-only configurable API URL; external HTTPS/iOS validation remains pending.
 - VPS SSH deployment, Docker rebuild and local API/storage health checks were verified in GitHub Actions on 28 Nov 2026.
-- VPS weekday scan schedule (09:00 and 17:00 Europe/Istanbul) was installed. GitHub's five-minute HTTPS collection workflow still needs separate live verification.
+- VPS weekday scan schedule (09:00 and 17:00 Europe/Istanbul) was installed. The five-minute collection workflow was also verified over SSH using existing production deploy secrets.
 
 ## Live collection evidence (28 Nov 2026)
 
@@ -24,7 +24,7 @@ The deployed collector scanned the three official listing pages and recorded thr
 
 The production API returned `status=ok` with primary, ingestion and scan-ledger storage checks all healthy. One relevant KHGM notice was already present; this run did not add a new notice. EKAP and Dokuz Eylül remain skipped after probe failures. Telegram was configured on the VPS; the outbox reported 0 pending, 0 failed and 1 previously sent item at verification time.
 
-**Limitations:** The health and collection verification in this deployment run was performed from the VPS against its loopback API. A public HTTPS endpoint and the GitHub five-minute workflow are not yet independently verified. Source filtering can miss notices; official attachments and deadlines require human review.
+**Limitations:** A public HTTPS endpoint and iOS integration are still being verified. Source filtering can miss notices; official attachments and deadlines require human review.
 
 ## Start here
 
@@ -44,7 +44,7 @@ The official source smoke workflow fetches, screens and persists results in an i
 
 ## Collection schedule
 
-A VPS weekday 09:00/17:00 schedule was installed and exercised during deployment. The GitHub five-minute workflow requires `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` secrets and a publicly reachable HTTPS API; its live operation has not yet been confirmed.
+A VPS weekday 09:00/17:00 schedule was installed and exercised during deployment. The five-minute GitHub workflow uses the existing production SSH deployment secrets and runs `backend/scripts/run_live_scan.py` on the VPS, so it does not require separate `GOZ_IHALE_API_URL` or API-token secrets.
 
 ## Latest reliability improvement (2026-11-27)
 
