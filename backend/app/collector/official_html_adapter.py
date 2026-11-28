@@ -94,7 +94,7 @@ class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect blocked; configure the official final URL.")
 
-def _validate(url,allowed_host):
+def _validate(url,allowed_host,dns_cache=None):
     p=urlparse(url)
     if p.scheme!="https" or not p.hostname or p.username or p.password or p.fragment:
         raise ValueError("HTTPS page URL required.")
@@ -102,7 +102,15 @@ def _validate(url,allowed_host):
     base=allowed_host.casefold()
     if host!=base and not host.endswith("."+base):
         raise ValueError("Configured page host must match registered source domain.")
-    for item in socket.getaddrinfo(host,p.port or 443,type=socket.SOCK_STREAM):
+    port=p.port or 443
+    cache_key=(host,port)
+    if dns_cache is not None and cache_key in dns_cache:
+        resolved=dns_cache[cache_key]
+    else:
+        resolved=socket.getaddrinfo(host,port,type=socket.SOCK_STREAM)
+        if dns_cache is not None:
+            dns_cache[cache_key]=resolved
+    for item in resolved:
         if not ipaddress.ip_address(item[4][0]).is_global:
             raise ValueError("Non-public host address blocked.")
     return url
@@ -113,7 +121,10 @@ class OfficialHTMLAdapter(SourceAdapter):
         self.source_url=_validate(source_url,source_domain)
         self.source_domain=source_domain
     def collect(self):
-        _validate(self.source_url,self.source_domain)
+        # DNS is checked on every scan, then reused for same-host links within
+        # that scan to avoid hundreds of redundant resolutions.
+        dns_cache={}
+        _validate(self.source_url,self.source_domain,dns_cache)
         req=Request(self.source_url,headers={"User-Agent":"GozIhale/0.1 (public notice listing reader)"})
         with build_opener(_NoRedirect()).open(req,timeout=15) as response:
             data=response.read(MAX_BYTES+1)
@@ -128,7 +139,7 @@ class OfficialHTMLAdapter(SourceAdapter):
             title=context.strip() if generic and len(context.strip())>=12 else anchor_title
             if len(title)<12: continue
             link=urljoin(self.source_url,href)
-            try: _validate(link,self.source_domain)
+            try: _validate(link,self.source_domain,dns_cache)
             except ValueError: continue
             description=context.strip()[:MAX_CONTEXT_CHARS] or None
             # Avoid repeated candidates; prefer the richer listing context on duplicate URLs.
