@@ -37,7 +37,7 @@ final class TenderViewModel: ObservableObject {
     @Published var errorMessage: String?
     @Published var connectionStatus: String?
     @Published var connectionTesting = false
-    @Published var serverURL: String = UserDefaults.standard.string(forKey: "gozihale_server") ?? ""
+    @Published var serverURL: String = UserDefaults.standard.string(forKey: "gozihale_server") ?? "https://89.251.18.186"
     @Published var favorites: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "gozihale_favorites") ?? [])
 
     func load(query: String? = nil, category: String? = nil) async {
@@ -200,7 +200,7 @@ struct ContentView: View {
                     Section("API bağlantısı") {
                         TextField("Sunucu URL", text: $model.serverURL)
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
-                        Text("Örnek: https://api.ornek.com — HTTP adresleri kabul edilmez.").font(.footnote).foregroundStyle(.secondary)
+                        Text("Varsayılan: https://89.251.18.186 — HTTP adresleri kabul edilmez.").font(.footnote).foregroundStyle(.secondary)
                         Button("Adresi kaydet ve bağlan") { model.saveServer(); Task { await model.testConnection() } }
                         Button("Bağlantıyı test et") { Task { await model.testConnection() } }
                     }
