@@ -28,6 +28,10 @@ SOURCES = [
  Source("iett","İETT İhale","https://iett.istanbul/tender/index","institution"),
  Source("pau_hospital_purchase","Pamukkale Üniversitesi Hastane Satın Alma","https://www.pau.edu.tr/ihale/tr","university_hospital",True,"Verified official hospital purchasing page; adapter URL and terms still need review."),
  Source("deu_hospital_purchase","Dokuz Eylül Üniversitesi Hastane Satın Alma","https://hastane2.deu.edu.tr/satin-alma/","university_hospital",True,"Verified official hospital purchasing page; adapter URL and terms still need review."),
+ Source("ushas","USHAŞ Tedarik Yönetim Sistemi","https://www.ushas.gov.tr/tedarik-yonetim-sistemi/","agency",True,"Supplier portal; public listing/access requirements remain to be reviewed."),
+ Source("kizilay","Türk Kızılay İhale İlanları","https://www.kizilay.org.tr/IhaleIlanlari","institution",True,"Public listing page verified; supplier portal may be required for bidding."),
+ Source("tika","TİKA satın alma duyuruları","https://tika.gov.tr/","agency",True,"Official entry point; procurement-specific endpoint not verified."),
+ Source("presidency_support","Cumhurbaşkanlığı destek hizmetleri","https://www.tccb.gov.tr/","agency",True,"Official entry point; procurement-specific endpoint not verified."),
 ]
 
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
