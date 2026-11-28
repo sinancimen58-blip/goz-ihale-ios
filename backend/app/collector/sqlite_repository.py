@@ -126,6 +126,31 @@ def list_notices(limit: int=100):
         rows=db.execute("SELECT * FROM collected_notices ORDER BY deadline IS NULL, deadline, last_seen DESC LIMIT ?",(max(1,min(limit,500)),)).fetchall()
     return [dict(row) for row in rows]
 
+def search_notices(q: str | None = None, category: str | None = None, city: str | None = None,
+                  status: str | None = None, source_name: str | None = None, limit: int = 50):
+    """Search the complete persisted notice set with SQL filters and a bounded result page."""
+    initialize()
+    limit=max(1,min(limit,200))
+    clauses=[]
+    args=[]
+    search=q.strip() if q and q.strip() else None
+    if search:
+        fields=("title","institution","city","category","summary","specification",
+                "source_name","procurement_method","status","notice_id","payment_terms",
+                "quantity","estimated_price")
+        clauses.append("("+" OR ".join(f"{field} LIKE ?" for field in fields)+")")
+        args.extend([f"%{search}%"]*len(fields))
+    for field,value in (("category",category),("city",city),("status",status),("source_name",source_name)):
+        if value and value.strip():
+            clauses.append(f"{field} LIKE ?")
+            args.append(f"%{value.strip()}%")
+    where=(" WHERE "+" AND ".join(clauses)) if clauses else ""
+    args.append(limit)
+    with connection() as db:
+        rows=db.execute("SELECT * FROM collected_notices"+where+
+            " ORDER BY relevance_score DESC, deadline IS NULL, deadline, last_seen DESC LIMIT ?",args).fetchall()
+    return [dict(row) for row in rows]
+
 def list_events(limit: int=100, fingerprint: str | None = None):
     initialize()
     with connection() as db:
