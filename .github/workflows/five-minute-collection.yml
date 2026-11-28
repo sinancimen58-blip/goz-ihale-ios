@@ -50,22 +50,22 @@ jobs:
           set -e
           API_URL="${API_URL%/}"
           sources="$(curl --fail --silent --show-error --max-time 20 "$API_URL/api/sources")"
-          for key in khgm_central_notices dmo; do
+          for key in khgm_central_notices dmo pau_hospital_purchase; do
             if ! echo "$sources" | jq -e --arg key "$key" '.[] | select(.key == $key and .enabled == true and .adapter_ready == true)' >/dev/null; then
               echo "::error::Source $key is not enabled and adapter-ready on the live API. Check server allowlist, HTML source keys, and source page configuration."
               exit 1
             fi
           done
-          echo "KHGM central notices and DMO are both adapter-ready."
+          echo "KHGM central notices, DMO, and Pamukkale are all adapter-ready."
 
-      - name: Scan enabled source keys and verify recorded result
+      - name: Scan three enabled source keys and verify recorded results
         env:
           API_URL: ${{ secrets.GOZ_IHALE_API_URL }}
           API_TOKEN: ${{ secrets.GOZ_IHALE_API_TOKEN }}
         run: |
           set -e
           API_URL="${API_URL%/}"
-          for key in khgm_central_notices dmo; do
+          for key in khgm_central_notices dmo pau_hospital_purchase; do
             echo "Scanning $key"
             result="$(curl --fail --silent --show-error --max-time 90 \
               -X POST "$API_URL/api/run-source/$key" \
