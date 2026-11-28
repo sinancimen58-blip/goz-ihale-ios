@@ -18,13 +18,25 @@ def read_env(path):
         values[key.strip()]=value.strip()
     return values
 
+RETRY_DELAYS_SECONDS=(0.5,1.0,2.0)
+RETRYABLE_HTTP_CODES={408,429,500,502,503,504}
+
 def request_json(url,token=None,method="GET",timeout=30):
     headers={"Accept":"application/json"}
     if token:
         headers["X-Goz-Ihale-Token"]=token
     request=Request(url,headers=headers,method=method)
-    with urlopen(request,timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(len(RETRY_DELAYS_SECONDS)+1):
+        try:
+            with urlopen(request,timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt==len(RETRY_DELAYS_SECONDS):
+                raise
+        except (URLError,TimeoutError,OSError):
+            if attempt==len(RETRY_DELAYS_SECONDS):
+                raise
+        time.sleep(RETRY_DELAYS_SECONDS[attempt])
 
 
 
