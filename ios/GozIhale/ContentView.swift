@@ -80,7 +80,7 @@ final class TenderViewModel: ObservableObject {
         defer { loading = false }
         do {
             let page = try await fetchPage(query: lastQuery, category: lastCategory, offset: tenders.count)
-            let knownIDs = Set(tenders.map(\\.id))
+            let knownIDs = Set(tenders.map(\.id))
             let unique = page.filter { !knownIDs.contains($0.id) }
             tenders.append(contentsOf: unique)
             hasMore = page.count == pageSize
