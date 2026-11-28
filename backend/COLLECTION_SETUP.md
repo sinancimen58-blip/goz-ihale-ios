@@ -2,12 +2,13 @@
 
 Collection is opt-in: a source must be listed in `GOZ_IHALE_ENABLED_SOURCE_KEYS` and have an explicitly configured adapter. Do not enable an unreviewed source. The adapters reject non-HTTPS, credentials, fragments, non-public IP addresses and redirects, and cap downloaded content. These checks are defense-in-depth, not a substitute for server isolation and connection-time IP pinning.
 
-## Fast-start: official KHGM and DMO HTML listings
+## Fast-start: official KHGM, DMO and Pamukkale HTML listings
 
-The two reviewed public listing pages are:
+The three reviewed public listing pages are:
 
 - KHGM Central Purchasing: `https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html`
 - DMO: `https://www.dmo.gov.tr/Ihale/Liste?type=1`
+- Pamukkale University Hospital: `https://www.pau.edu.tr/ihale/tr`
 
 For a VPS, run from the backend folder:
 
