@@ -22,7 +22,7 @@ jobs:
           python-version: "3.11"
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
-      - name: Probe two required official sources and optional sources
+      - name: Probe three required official sources and optional sources
         env:
           PYTHONPATH: backend
         run: |
@@ -48,8 +48,8 @@ jobs:
           from app.collector.scan_ledger import safe_source_url
 
           rows = []
-          required = ("khgm_central_notices", "dmo")
-          optional = ("khgm_supply", "deu_hospital_purchase", "pau_hospital_purchase", "ekap")
+          required = ("khgm_central_notices", "dmo", "pau_hospital_purchase")
+          optional = ("khgm_supply", "deu_hospital_purchase", "ekap")
           for key in required + optional:
               result = run_source(key)
               row = {
