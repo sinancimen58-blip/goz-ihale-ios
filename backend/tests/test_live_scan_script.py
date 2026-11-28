@@ -52,3 +52,21 @@ def test_request_json_does_not_retry_nontransient_http_error(monkeypatch):
     else:
         raise AssertionError("Expected HTTP 401")
     assert calls["count"]==1
+
+
+def test_request_json_long_timeout_without_retry(monkeypatch):
+    calls={"count":0}
+    def fake_urlopen(request,timeout):
+        calls["count"]+=1
+        assert timeout==120
+        raise TimeoutError("scan still running")
+    monkeypatch.setattr(run_live_scan,"urlopen",fake_urlopen)
+    monkeypatch.setattr(run_live_scan.time,"sleep",lambda delay: None)
+    try:
+        run_live_scan.request_json("http://127.0.0.1:8000/api/run-source/khgm_central_notices",
+                                  method="POST",timeout=120,retries=0)
+    except TimeoutError:
+        pass
+    else:
+        raise AssertionError("Expected timeout")
+    assert calls["count"]==1
