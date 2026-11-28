@@ -30,7 +30,7 @@ jobs:
 
       - name: Verify live API and storage health
         env:
-          API_URL: ${{ env.API_URL }}
+          API_URL: ${{ secrets.GOZ_IHALE_API_URL }}
         run: |
           set -e
           health="$(curl --fail --silent --show-error --max-time 20 "$API_URL/api/health")"
