@@ -3,19 +3,31 @@
 Ophthalmology procurement notice intelligence: source discovery, filtering, deduplication, persistence, API and iOS prototype.
 
 ## Current sprint
+
 - 72-hour MVP execution target; milestones are verified, not assumed.
-- First official source integration: KHGM Central Purchasing notice list (HTTPS HTML adapter).
-- Source registry and collection API; SQLite ingestion and scan ledger.
-- iOS prototype loads `/api/priority-notices` from a configurable API URL.
-- Live collector is not yet deployed to a persistent public server.
+- **Live VPS collection verified (28 Nov 2026):** KHGM Central Purchasing, DMO and Pamukkale University Hospital HTML listings.
+- SQLite ingestion, deduplication, source observation/provenance and scan ledger are active on the VPS.
+- API exposes `/api/priority-notices`, `/api/health`, `/api/scan-summary`, `/api/scan-runs`, `/api/source-observations` and related collection endpoints.
+- iOS prototype reads `/api/priority-notices` from an HTTPS-only configurable API URL; external HTTPS/iOS validation remains pending.
+- VPS SSH deployment, Docker rebuild and local API/storage health checks were verified in GitHub Actions on 28 Nov 2026.
+- VPS weekday scan schedule (09:00 and 17:00 Europe/Istanbul) was installed. GitHub's five-minute HTTPS collection workflow still needs separate live verification.
 
-## Live progress dashboard
+## Live collection evidence (28 Nov 2026)
 
-- Intended URL: https://sinancimen58-blip.github.io/goz-ihale-ios/
-- The dashboard reads repository commits and GitHub Actions evidence and refreshes every 30 seconds. It does not claim production collection or deployment from CI-only tests.
-- Initial GitHub Pages site creation is blocked by the workflow token's integration permissions. One-time manual setup is required: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Then rerun the `Publish live project dashboard` workflow.
+The deployed collector scanned the three official listing pages and recorded three successful source runs in its SQLite scan ledger:
+
+| Official source | Links fetched | Relevant notices | New records |
+|---|---:|---:|---:|
+| KHGM Central Purchasing | 187 | 1 | 0 (already stored) |
+| DMO | 86 | 0 | 0 |
+| Pamukkale University Hospital | 151 | 0 | 0 |
+
+The production API returned `status=ok` with primary, ingestion and scan-ledger storage checks all healthy. One relevant KHGM notice was already present; this run did not add a new notice. EKAP and Dokuz Eylül remain skipped after probe failures. Telegram was configured on the VPS; the outbox reported 0 pending, 0 failed and 1 previously sent item at verification time.
+
+**Limitations:** The health and collection verification in this deployment run was performed from the VPS against its loopback API. A public HTTPS endpoint and the GitHub five-minute workflow are not yet independently verified. Source filtering can miss notices; official attachments and deadlines require human review.
 
 ## Start here
+
 - [72-hour MVP runbook](docs/MVP_72H_RUNBOOK.md)
 - [Collection setup](backend/COLLECTION_SETUP.md)
 - [Docker setup](backend/DOCKER_SETUP.md)
@@ -23,15 +35,18 @@ Ophthalmology procurement notice intelligence: source discovery, filtering, dedu
 - [iOS bootstrap](ios/BUILD_BOOTSTRAP.md)
 
 ## Local backend
+
 See `backend/README.md` and `backend/DOCKER_SETUP.md`. Configure source keys and source adapters explicitly. Never commit tokens. The API write endpoints require a server-side token.
 
 ## Live source verification
-The official KHGM listing has a live smoke test in GitHub Actions that fetches, screens, and persists source results in an ephemeral test database. The daily smoke test does not represent production deployment or continuous collection. See [workflow](.github/workflows/official-source-smoke.yml).
+
+The official source smoke workflow fetches, screens and persists results in an isolated CI SQLite database. CI source probes do not prove production deployment or continuous collection. See [workflow](.github/workflows/official-source-smoke.yml).
 
 ## Collection schedule
-A HTTPS-gated weekday GitHub Actions workflow is prepared. It remains inactive for remote collection until `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` repository secrets are configured and the server is deployed over HTTPS.
+
+A VPS weekday 09:00/17:00 schedule was installed and exercised during deployment. The GitHub five-minute workflow requires `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` secrets and a publicly reachable HTTPS API; its live operation has not yet been confirmed.
 
 ## Latest reliability improvement (2026-11-27)
+
 - Source collection now retries transient DNS lookup failures in addition to transient HTTP/transport errors.
 - Retry behavior is covered by automated tests; a retry succeeding is not itself proof that an official source has returned relevant notices.
-- Deployment gate: configure HTTPS API URL/token secrets, deploy to a persistent VPS, then verify collection ledger, `/api/priority-notices`, and notification delivery on the deployed instance before enabling scheduled remote scans.
