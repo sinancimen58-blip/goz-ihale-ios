@@ -1,15 +1,16 @@
 """Optional Playwright helper for JS-rendered public notice pages.
 
-Use only explicitly configured HTTPS public pages. No authentication bypass, CAPTCHA
-handling, or anti-bot circumvention. This helper emits visible text and links for
-operator/source-adapter review; it is not yet part of the production scan pipeline.
+This is a discovery tool, not yet production collection. It uses explicit HTTPS
+URLs, rejects non-public host addresses, and does not bypass challenges or access
+controls. Browser requests to non-public IP destinations are blocked.
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
+import ipaddress
 import json
-import os
+import socket
 from urllib.parse import urlparse
 
 
@@ -17,6 +18,13 @@ def validate_url(url: str) -> None:
     parsed = urlparse(url)
     if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise ValueError("Only public HTTPS URLs without embedded credentials are allowed.")
+    host = parsed.hostname
+    try:
+        addresses = {entry[4][0] for entry in socket.getaddrinfo(host, parsed.port or 443)}
+    except socket.gaierror as exc:
+        raise ValueError("Hostname could not be resolved.") from exc
+    if not addresses or any(not ipaddress.ip_address(addr).is_global for addr in addresses):
+        raise ValueError("Non-public IP destinations are blocked.")
 
 
 async def inspect(url: str, timeout_ms: int = 20000) -> dict:
@@ -27,6 +35,13 @@ async def inspect(url: str, timeout_ms: int = 20000) -> dict:
         browser = await p.chromium.launch(headless=True)
         try:
             page = await browser.new_page()
+            async def guard(route):
+                try:
+                    validate_url(route.request.url)
+                    await route.continue_()
+                except Exception:
+                    await route.abort()
+            await page.route("**/*", guard)
             await page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
             await page.wait_for_timeout(1500)
             title = await page.title()
