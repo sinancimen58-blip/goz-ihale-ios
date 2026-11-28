@@ -19,23 +19,56 @@ jobs:
           API_URL: ${{ secrets.GOZ_IHALE_API_URL }}
           API_TOKEN: ${{ secrets.GOZ_IHALE_API_TOKEN }}
         run: |
+          set -e
           if [ -z "$API_URL" ] || [ -z "$API_TOKEN" ]; then
-            echo "HTTPS API URL/token secrets are missing; scan skipped."
-            exit 0
+            echo "::error::GOZ_IHALE_API_URL and GOZ_IHALE_API_TOKEN secrets are required; collection cannot run."
+            exit 1
           fi
-          case "$API_URL" in https://*) ;; *) echo "API_URL must use HTTPS"; exit 1;; esac
-      - name: Scan enabled source keys
+          case "$API_URL" in https://*) ;; *) echo "::error::API_URL must use HTTPS"; exit 1;; esac
+          API_URL="${API_URL%/}"
+          echo "API_URL=$API_URL" >> "$GITHUB_ENV"
+
+      - name: Verify live API and storage health
         env:
-          API_URL: ${{ secrets.GOZ_IHALE_API_URL }}
+          API_URL: ${{ env.API_URL }}
+        run: |
+          set -e
+          health="$(curl --fail --silent --show-error --max-time 20 "$API_URL/api/health")"
+          echo "$health" | jq -e '
+            .status == "ok" and
+            .storage_checks.primary_db == "ok" and
+            .storage_checks.ingestion_db == "ok" and
+            .storage_checks.scan_ledger_db == "ok"
+          ' >/dev/null
+          echo "HTTPS API and SQLite health checks passed."
+
+      - name: Verify both source adapters are ready
+        env:
+          API_URL: ${{ env.API_URL }}
           API_TOKEN: ${{ secrets.GOZ_IHALE_API_TOKEN }}
         run: |
-          if [ -z "$API_URL" ] || [ -z "$API_TOKEN" ]; then exit 0; fi
+          set -e
+          sources="$(curl --fail --silent --show-error --max-time 20 "$API_URL/api/sources")"
+          for key in khgm_central_notices dmo; do
+            if ! echo "$sources" | jq -e --arg key "$key" '.[] | select(.key == $key and .enabled == true and .adapter_ready == true)' >/dev/null; then
+              echo "::error::Source $key is not enabled and adapter-ready on the live API. Check server allowlist, HTML source keys, and source page configuration."
+              exit 1
+            fi
+          done
+          echo "KHGM central notices and DMO are both adapter-ready."
+
+      - name: Scan enabled source keys and verify recorded result
+        env:
+          API_URL: ${{ env.API_URL }}
+          API_TOKEN: ${{ secrets.GOZ_IHALE_API_TOKEN }}
+        run: |
           set -e
           for key in khgm_central_notices dmo; do
             echo "Scanning $key"
-            curl --fail --silent --show-error --max-time 90 \
+            result="$(curl --fail --silent --show-error --max-time 90 \
               -X POST "$API_URL/api/run-source/$key" \
               -H "X-Goz-Ihale-Token: $API_TOKEN" \
-              -H "Content-Type: application/json"
-            echo
+              -H "Content-Type: application/json")"
+            echo "$result" | jq -e '.status == "success" or .status == "success_empty"' >/dev/null
+            echo "$result" | jq '{source_key,status,notices_found,message,metrics}'
           done
