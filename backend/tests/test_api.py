@@ -127,7 +127,7 @@ def test_priority_notices_provides_stable_id_for_ios_model(monkeypatch):
         "procurement_method":None,
         "payment_terms":None,
     }
-    monkeypatch.setattr("app.main.list_collected_notices",lambda limit:[sample])
+    monkeypatch.setattr("app.main.search_collected_notices",lambda **kwargs:[sample])
     response=client.get("/api/priority-notices")
     assert response.status_code==200
     row=response.json()[0]
@@ -145,7 +145,13 @@ def test_priority_notices_search_and_filters(monkeypatch):
          "city":"Kayseri","category":"Fako","status":"updated","source_name":"DMO",
          "source_url":"https://example.org/2","deadline":None,"summary":"Cerrahi cihaz"},
     ]
-    monkeypatch.setattr("app.main.list_collected_notices",lambda limit:samples)
+    def fake_search(q=None,category=None,city=None,status=None,source_name=None,limit=50):
+        rows=samples
+        if q: rows=[r for r in rows if q.casefold() in " ".join(str(r.get(k) or "") for k in ("title","institution","summary","category")).casefold()]
+        for field,value in (("category",category),("city",city),("status",status),("source_name",source_name)):
+            if value: rows=[r for r in rows if value.casefold() in str(r.get(field) or "").casefold()]
+        return rows[:limit]
+    monkeypatch.setattr("app.main.search_collected_notices",fake_search)
     assert [r["id"] for r in client.get("/api/priority-notices",params={"q":"retina"}).json()]==["oct-1"]
     assert [r["id"] for r in client.get("/api/priority-notices",params={"category":"oct"}).json()]==["oct-1"]
     assert [r["id"] for r in client.get("/api/priority-notices",params={"city":"kayseri"}).json()]==["fako-2"]
