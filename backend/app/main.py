@@ -309,3 +309,18 @@ def institution_search_plan(institution: str | None = None):
         targets=matches
     plans=build_institution_search_plan(targets)
     return {"count":len(plans),"plans":plans,"live_search":False}
+
+
+from .collector.private_targets import all_private_targets, build_private_search_plan
+
+@app.get("/api/private-targets", tags=["collection"])
+def private_targets():
+    """Private eye-center and hospital-group inventory; not proof of live collection."""
+    targets=all_private_targets()
+    return {"count":len(targets),"targets":targets,"live_search_enabled":False}
+
+@app.get("/api/private-search-plan", tags=["collection"])
+def private_search_plan():
+    """Metadata-only private-sector discovery queries; original-source verification required."""
+    plans=build_private_search_plan()
+    return {"count":len(plans),"plans":plans,"live_search_enabled":False}
