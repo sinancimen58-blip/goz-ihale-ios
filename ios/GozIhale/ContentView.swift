@@ -43,6 +43,8 @@ final class TenderViewModel: ObservableObject {
     private let pageSize = 50
     private var lastQuery: String?
     private var lastCategory: String?
+    // Advance by rows fetched, not unique rows appended, to avoid repeating a page when duplicates occur.
+    private var nextOffset = 0
 
     func load(query: String? = nil, category: String? = nil) async {
         let trimmedServerURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -65,8 +67,10 @@ final class TenderViewModel: ObservableObject {
         do {
             lastQuery = query
             lastCategory = category
-            let page = try await fetchPage(query: query, category: category, offset: 0)
+            nextOffset = 0
+            let page = try await fetchPage(query: query, category: category, offset: nextOffset)
             tenders = page
+            nextOffset += page.count
             hasMore = page.count == pageSize
         } catch {
             errorMessage = "HTTPS API erişilemedi veya yanıt biçimi uyumsuz. Sunucu adresini ve API durumunu kontrol edin."
@@ -79,7 +83,8 @@ final class TenderViewModel: ObservableObject {
         loading = true
         defer { loading = false }
         do {
-            let page = try await fetchPage(query: lastQuery, category: lastCategory, offset: tenders.count)
+            let page = try await fetchPage(query: lastQuery, category: lastCategory, offset: nextOffset)
+            nextOffset += page.count
             let knownIDs = Set(tenders.map(\.id))
             let unique = page.filter { !knownIDs.contains($0.id) }
             tenders.append(contentsOf: unique)
