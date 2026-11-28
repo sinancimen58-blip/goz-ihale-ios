@@ -24,3 +24,13 @@ def test_configure_env_file_generates_token_for_missing_or_placeholder(tmp_path)
     token=next(line.split("=",1)[1] for line in path.read_text().splitlines() if line.startswith(TOKEN_KEY+"="))
     assert len(token)==64
     assert all(c in "0123456789abcdef" for c in token)
+
+
+def test_configure_env_file_stamps_deployment_sha(tmp_path):
+    path=tmp_path/".env"
+    path.write_text("CUSTOM_SETTING=keep\n",encoding="utf-8")
+    sha="a"*40
+    configure_env_file(path, deployment_sha=sha)
+    content=path.read_text(encoding="utf-8")
+    assert f"GOZ_IHALE_DEPLOYED_SHA={sha}" in content
+    assert "CUSTOM_SETTING=keep" in content

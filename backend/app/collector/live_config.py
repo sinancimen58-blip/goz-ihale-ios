@@ -1,9 +1,11 @@
 """Idempotent server .env setup for three reviewed official HTML sources."""
 from pathlib import Path
 import secrets
+import subprocess
 
 VALUES = {
     "GOZ_IHALE_PORT": "8000",
+    "GOZ_IHALE_DEPLOYED_SHA": "unknown",
     "GOZ_IHALE_ENABLED_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase",
     "GOZ_IHALE_HTML_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase",
     "GOZ_IHALE_HTML_PAGE_KHGM_CENTRAL_NOTICES": "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html",
@@ -14,7 +16,7 @@ VALUES = {
 TOKEN_KEY = "GOZ_IHALE_API_WRITE_TOKEN"
 PLACEHOLDER = "replace-with-a-strong-random-secret"
 
-def configure_env_file(path: str | Path) -> bool:
+def configure_env_file(path: str | Path, deployment_sha: str | None = None) -> bool:
     """Write reviewed source settings, preserving other entries and any real token.
 
     Returns True if a new write token was generated.
@@ -29,6 +31,7 @@ def configure_env_file(path: str | Path) -> bool:
     token = secrets.token_hex(32) if generated else existing_token
 
     values = dict(VALUES)
+    values["GOZ_IHALE_DEPLOYED_SHA"] = deployment_sha or VALUES["GOZ_IHALE_DEPLOYED_SHA"]
     for line in lines:
         if line.startswith("GOZ_IHALE_PORT="):
             values["GOZ_IHALE_PORT"] = line.split("=", 1)[1].strip() or VALUES["GOZ_IHALE_PORT"]
@@ -57,7 +60,14 @@ def configure_env_file(path: str | Path) -> bool:
 
 def main():
     path = Path(__file__).resolve().parents[2] / ".env"
-    generated = configure_env_file(path)
+    try:
+        deployment_sha = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=path.parent.parent,
+            check=True, capture_output=True, text=True
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        deployment_sha = "unknown"
+    generated = configure_env_file(path, deployment_sha=deployment_sha)
     print(f"Configured {path} for KHGM central notices, DMO and Pamukkale University Hospital.")
     print("Write token generated." if generated else "Existing write token preserved.")
 

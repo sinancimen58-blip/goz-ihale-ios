@@ -12,6 +12,7 @@ services:
       GOZ_IHALE_DB: /data/gozihale.db
       GOZ_IHALE_INGEST_DB: /data/ingestion.db
       GOZ_IHALE_SCAN_DB: /data/scan_runs.db
+      GOZ_IHALE_DEPLOYED_SHA: ${GOZ_IHALE_DEPLOYED_SHA:-unknown}
     volumes:
       - gozihale_data:/data
 volumes:

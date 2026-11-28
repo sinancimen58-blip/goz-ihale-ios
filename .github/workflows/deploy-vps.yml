@@ -161,7 +161,9 @@ jobs:
             .status == "ok" and
             .storage_checks.primary_db == "ok" and
             .storage_checks.ingestion_db == "ok" and
-            .storage_checks.scan_ledger_db == "ok"
+            .storage_checks.scan_ledger_db == "ok" and
+            (.deployment_sha | test("^[0-9a-f]{40}$"))
           ' >/dev/null
-          echo "Public HTTPS API and SQLite health verified."
-          echo "Public HTTPS health verification passed." >> "$GITHUB_STEP_SUMMARY"
+          deployed_sha="$(echo "$health" | jq -r '.deployment_sha')"
+          echo "Public HTTPS API, SQLite storage, and deployed commit $deployed_sha verified."
+          echo "Public HTTPS health verification passed for commit $deployed_sha." >> "$GITHUB_STEP_SUMMARY"

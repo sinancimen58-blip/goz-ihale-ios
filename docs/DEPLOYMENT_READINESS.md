@@ -74,3 +74,8 @@ The API is bound to loopback (`127.0.0.1:8000`) on the VPS. Public HTTPS access 
 ## Telegram configuration helper — 28 November 2026
 
 Added `backend/scripts/configure_telegram.sh`, an interactive VPS-only helper that reads the Telegram bot token without echo, validates a numeric chat ID, replaces the Telegram entries in `.env` atomically, restricts `.env` to mode 600, recreates the API service and confirms the configuration through the loopback API. It deliberately does not send a test message or dispatch the pending outbox during setup. CI now validates its shell syntax. Real Telegram delivery remains unverified until the owner configures credentials on the VPS.
+
+
+## Deployment identity — 29 November 2026
+
+The API health payload now includes `deployment_sha`, populated from the VPS checkout's Git SHA at deployment time. The deploy workflow's public HTTPS check requires a 40-character commit stamp in addition to healthy SQLite checks, so a successful TLS/API response also confirms the deployed build identity is present. The commit stamp is operational metadata, not a secret.

@@ -179,6 +179,7 @@ def api_health():
     return {
         "status": "ok",
         "api_version": app.version,
+        "deployment_sha": os.getenv("GOZ_IHALE_DEPLOYED_SHA", "unknown"),
         "storage_checks": {
             "primary_db": "ok",
             "ingestion_db": "ok",
