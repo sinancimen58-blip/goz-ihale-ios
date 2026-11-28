@@ -122,3 +122,5 @@ def test_search_notices_filters_and_limit(tmp_path, monkeypatch):
     assert [row["title"] for row in repo.search_notices(city="Kayseri")] == ["Fako cihazı alımı"]
     assert [row["title"] for row in repo.search_notices(category="Fako",source_name="DMO")] == ["Fako cihazı alımı"]
     assert len(repo.search_notices(limit=1)) == 1
+    assert [row["title"] for row in repo.search_notices(limit=1,offset=1)] == ["Fako cihazı alımı"]
+    assert repo.search_notices(offset=-5) == repo.search_notices(offset=0)

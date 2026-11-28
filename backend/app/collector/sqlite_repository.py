@@ -127,10 +127,11 @@ def list_notices(limit: int=100):
     return [dict(row) for row in rows]
 
 def search_notices(q: str | None = None, category: str | None = None, city: str | None = None,
-                  status: str | None = None, source_name: str | None = None, limit: int = 50):
+                  status: str | None = None, source_name: str | None = None, limit: int = 50, offset: int = 0):
     """Search the complete persisted notice set with SQL filters and a bounded result page."""
     initialize()
     limit=max(1,min(limit,200))
+    offset=max(0,min(int(offset),10_000_000))
     clauses=[]
     args=[]
     search=q.strip() if q and q.strip() else None
@@ -145,10 +146,10 @@ def search_notices(q: str | None = None, category: str | None = None, city: str 
             clauses.append(f"{field} LIKE ?")
             args.append(f"%{value.strip()}%")
     where=(" WHERE "+" AND ".join(clauses)) if clauses else ""
-    args.append(limit)
+    args.extend((limit,offset))
     with connection() as db:
         rows=db.execute("SELECT * FROM collected_notices"+where+
-            " ORDER BY relevance_score DESC, deadline IS NULL, deadline, last_seen DESC LIMIT ?",args).fetchall()
+            " ORDER BY relevance_score DESC, deadline IS NULL, deadline, last_seen DESC LIMIT ? OFFSET ?",args).fetchall()
     return [dict(row) for row in rows]
 
 def list_events(limit: int=100, fingerprint: str | None = None):

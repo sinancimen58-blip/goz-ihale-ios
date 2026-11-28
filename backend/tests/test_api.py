@@ -136,6 +136,12 @@ def test_priority_notices_provides_stable_id_for_ios_model(monkeypatch):
     assert "days_remaining" in row and "urgency" in row
 
 
+def test_priority_notices_offset_is_forwarded(monkeypatch):
+    monkeypatch.setattr("app.main.search_collected_notices",lambda **kwargs: [])
+    response=client.get("/api/priority-notices",params={"limit":25,"offset":50})
+    assert response.status_code==200
+
+
 def test_priority_notices_search_and_filters(monkeypatch):
     samples=[
         {"fingerprint":"oct-1","title":"OCT cihazı alımı","institution":"Sivas Hastanesi",

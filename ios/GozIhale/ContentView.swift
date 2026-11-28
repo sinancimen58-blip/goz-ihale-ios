@@ -39,6 +39,10 @@ final class TenderViewModel: ObservableObject {
     @Published var connectionTesting = false
     @Published var serverURL: String = UserDefaults.standard.string(forKey: "gozihale_server") ?? "https://89.251.18.186"
     @Published var favorites: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "gozihale_favorites") ?? [])
+    @Published var hasMore = false
+    private let pageSize = 50
+    private var lastQuery: String?
+    private var lastCategory: String?
 
     func load(query: String? = nil, category: String? = nil) async {
         let trimmedServerURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -59,23 +63,54 @@ final class TenderViewModel: ObservableObject {
         loading = true; errorMessage = nil
         defer { loading = false }
         do {
-            var components = URLComponents(url: base.appending(path: "api/priority-notices"), resolvingAgainstBaseURL: false)
-            var items: [URLQueryItem] = []
-            if let query, !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                items.append(URLQueryItem(name: "q", value: query))
-            }
-            if let category, !category.isEmpty {
-                items.append(URLQueryItem(name: "category", value: category))
-            }
-            components?.queryItems = items.isEmpty ? nil : items
-            guard let url = components?.url else { throw URLError(.badURL) }
-            let (data, response) = try await URLSession.shared.data(from: url)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-            tenders = try JSONDecoder().decode([Tender].self, from: data)
+            lastQuery = query
+            lastCategory = category
+            let page = try await fetchPage(query: query, category: category, offset: 0)
+            tenders = page
+            hasMore = page.count == pageSize
         } catch {
             errorMessage = "HTTPS API erişilemedi veya yanıt biçimi uyumsuz. Sunucu adresini ve API durumunu kontrol edin."
+            hasMore = false
         }
     }
+
+    func loadMore() async {
+        guard hasMore, !loading, errorMessage == nil else { return }
+        loading = true
+        defer { loading = false }
+        do {
+            let page = try await fetchPage(query: lastQuery, category: lastCategory, offset: tenders.count)
+            let knownIDs = Set(tenders.map(\\.id))
+            let unique = page.filter { !knownIDs.contains($0.id) }
+            tenders.append(contentsOf: unique)
+            hasMore = page.count == pageSize
+        } catch {
+            errorMessage = "Sonraki ilan sayfası yüklenemedi."
+            hasMore = false
+        }
+    }
+
+    private func fetchPage(query: String?, category: String?, offset: Int) async throws -> [Tender] {
+        let trimmedServerURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let base = URL(string: trimmedServerURL), base.scheme?.lowercased() == "https",
+              base.host != nil, base.user == nil, base.password == nil,
+              base.query == nil, base.fragment == nil else { throw URLError(.badURL) }
+        var components = URLComponents(url: base.appending(path: "api/priority-notices"), resolvingAgainstBaseURL: false)
+        var items = [URLQueryItem(name: "limit", value: String(pageSize)),
+                     URLQueryItem(name: "offset", value: String(offset))]
+        if let query, !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            items.append(URLQueryItem(name: "q", value: query))
+        }
+        if let category, !category.isEmpty {
+            items.append(URLQueryItem(name: "category", value: category))
+        }
+        components?.queryItems = items
+        guard let url = components?.url else { throw URLError(.badURL) }
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return try JSONDecoder().decode([Tender].self, from: data)
+    }
+
     func testConnection() async {
         let trimmedServerURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedServerURL.isEmpty else {
@@ -163,7 +198,13 @@ struct ContentView: View {
                         if filtered.isEmpty && !model.loading {
                             ContentUnavailableView("İlan bulunamadı", systemImage: "doc.text.magnifyingglass", description: Text("Sunucuda ilan bulunmuyor veya bağlantı kurulamadı."))
                         }
-                        ForEach(filtered) { tender in tenderCard(tender) }
+                        ForEach(filtered) { tender in
+                            tenderCard(tender).onAppear {
+                                if selectedTab == 0 && tender.id == filtered.last?.id && model.hasMore {
+                                    Task { await model.loadMore() }
+                                }
+                            }
+                        }
                     }.padding()
                 }
                 .navigationTitle("Ana Sayfa")

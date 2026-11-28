@@ -247,12 +247,12 @@ def source_search_plan():
     return {'count':len(plan),'plans':plan,'live_search':False}
 
 @app.get("/api/priority-notices", tags=["collection"])
-def priority_notices(limit: int = 50, q: str | None = None, category: str | None = None,
+def priority_notices(limit: int = 50, offset: int = 0, q: str | None = None, category: str | None = None,
                      city: str | None = None, status: str | None = None,
                      source_name: str | None = None):
-    """Search the full persisted notice set with bounded pagination and SQL filters."""
+    """Search persisted notices with bounded page size and offset pagination."""
     rows=search_collected_notices(q=q,category=category,city=city,status=status,
-                                  source_name=source_name,limit=limit)
+                                  source_name=source_name,limit=limit,offset=offset)
     today_rows=[]
     for row in rows:
         enriched=dict(row)
