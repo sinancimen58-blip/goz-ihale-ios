@@ -70,7 +70,7 @@ class OfficialHTMLParserTests(unittest.TestCase):
     def test_collect_uses_row_context_for_dmo_style_detail_link(self):
         html=('<table><tr><td>18175</td><td>OCT Retina cihazı satın alımı</td>'
               '<td>24.11.2026</td><td><a href="/Ihale/Detay/18175">Detay</a></td></tr></table>').encode()
-        with patch("app.collector.official_html_adapter._validate", side_effect=lambda url, host: url), \
+        with patch("app.collector.official_html_adapter._validate", side_effect=lambda url, host, dns_cache=None: url), \
              patch("app.collector.official_html_adapter.build_opener", return_value=_FakeOpener(html)):
             adapter=OfficialHTMLAdapter("DMO","https://example.gov.tr/list","example.gov.tr")
             candidates=adapter.collect()
@@ -79,13 +79,27 @@ class OfficialHTMLParserTests(unittest.TestCase):
         self.assertIn("24.11.2026",candidates[0].description)
         self.assertEqual(candidates[0].source_url,"https://example.gov.tr/Ihale/Detay/18175")
 
+
+    def test_collection_reuses_dns_validation_for_same_host(self):
+        html=('<a href="/notice/1">Optik OCT cihaz alımı</a>'
+              '<a href="/notice/2">Optik retina cihaz alımı</a>').encode()
+        public_dns=[(2,1,6,"",("8.8.8.8",443))]
+        with patch("socket.getaddrinfo",return_value=public_dns) as dns, \
+             patch("app.collector.official_html_adapter.build_opener",return_value=_FakeOpener(html)):
+            adapter=OfficialHTMLAdapter("Test","https://example.gov.tr/list","example.gov.tr")
+            candidates=adapter.collect()
+        self.assertEqual(len(candidates),2)
+        # One validation at construction and one fresh check at scan start;
+        # subsequent listing links reuse the per-scan cache.
+        self.assertEqual(dns.call_count,2)
+
     def test_collect_deduplicates_repeated_notice_links(self):
         html=(
             '<a href="/notice/1">OCT retina cihazı alımı</a>'
             '<a href="/notice/1">OCT retina cihazı alımı tekrar</a>'
             '<a href="/notice/2">YAG lazer cihazı satın alımı</a>'
         ).encode()
-        with patch("app.collector.official_html_adapter._validate", side_effect=lambda url, host: url), \
+        with patch("app.collector.official_html_adapter._validate", side_effect=lambda url, host, dns_cache=None: url), \
              patch("app.collector.official_html_adapter.build_opener", return_value=_FakeOpener(html)):
             adapter=OfficialHTMLAdapter("Test Hastanesi","https://example.gov.tr/list","example.gov.tr")
             candidates=adapter.collect()
