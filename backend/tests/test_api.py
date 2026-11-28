@@ -157,3 +157,22 @@ def test_priority_notices_search_and_filters(monkeypatch):
     assert [r["id"] for r in client.get("/api/priority-notices",params={"city":"kayseri"}).json()]==["fako-2"]
     assert [r["id"] for r in client.get("/api/priority-notices",params={"status":"updated"}).json()]==["fako-2"]
     assert [r["id"] for r in client.get("/api/priority-notices",params={"source_name":"dmo"}).json()]==["fako-2"]
+
+
+def test_private_target_inventory_api_is_explicitly_not_live():
+    response=client.get("/api/private-targets")
+    assert response.status_code==200
+    payload=response.json()
+    assert payload["live_search_enabled"] is False
+    assert payload["count"] >= 10
+    names={row["name"] for row in payload["targets"]}
+    assert {"Dünyagöz Hastaneler Grubu","Acıbadem Sağlık Grubu","Medicana Sağlık Grubu"} <= names
+
+
+def test_private_search_plan_requires_original_source_verification():
+    response=client.get("/api/private-search-plan")
+    assert response.status_code==200
+    payload=response.json()
+    assert payload["live_search_enabled"] is False
+    assert payload["count"] >= 10
+    assert all(row["verification"]=="verify_at_original_publisher" for row in payload["plans"])
