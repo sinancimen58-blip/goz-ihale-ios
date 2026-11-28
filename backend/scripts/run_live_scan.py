@@ -21,22 +21,22 @@ def read_env(path):
 RETRY_DELAYS_SECONDS=(0.5,1.0,2.0)
 RETRYABLE_HTTP_CODES={408,429,500,502,503,504}
 
-def request_json(url,token=None,method="GET",timeout=30):
+def request_json(url,token=None,method="GET",timeout=30,retries=3):
     headers={"Accept":"application/json"}
     if token:
         headers["X-Goz-Ihale-Token"]=token
     request=Request(url,headers=headers,method=method)
-    for attempt in range(len(RETRY_DELAYS_SECONDS)+1):
+    for attempt in range(retries+1):
         try:
             with urlopen(request,timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
-            if exc.code not in RETRYABLE_HTTP_CODES or attempt==len(RETRY_DELAYS_SECONDS):
+            if exc.code not in RETRYABLE_HTTP_CODES or attempt>=retries:
                 raise
         except (URLError,TimeoutError,OSError):
-            if attempt==len(RETRY_DELAYS_SECONDS):
+            if attempt>=retries:
                 raise
-        time.sleep(RETRY_DELAYS_SECONDS[attempt])
+        time.sleep(RETRY_DELAYS_SECONDS[min(attempt,len(RETRY_DELAYS_SECONDS)-1)])
 
 
 
@@ -70,7 +70,7 @@ def main():
         return 2
     outcomes=[]
     for key in SOURCE_KEYS:
-        result=request_json(base+"/api/run-source/"+key,token=token,method="POST")
+        result=request_json(base+"/api/run-source/"+key,token=token,method="POST",timeout=120,retries=0)
         outcomes.append(result)
         print(f"{key}: {result.get('status')} | fetched={result.get('fetched_count',0)} | relevant={result.get('relevant_count',0)} | new={result.get('new_count',0)} | updated={result.get('updated_count',0)}")
         if result.get("status") not in {"success","success_empty"}:
