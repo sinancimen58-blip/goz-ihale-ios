@@ -29,7 +29,7 @@ Configure the following only when the official portal offers a verified public f
 - Configure HTTPS and restrict CORS to trusted clients.
 - Persist the SQLite files via the Docker volume or equivalent.
 - Keep the API private behind a TLS reverse proxy; do not expose the write API over plaintext HTTP.
-- GitHub Actions scheduled collection uses `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` secrets and sends the token only to HTTPS. If secrets are missing, the workflow skips.
+- GitHub Actions scheduled collection uses `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` secrets and sends the token only to HTTPS. The five-minute workflow fails visibly if either secret is missing, if HTTPS API/SQLite health is not verified, or if either KHGM/DMO source is not enabled and adapter-ready; it does not report a successful scan for an unconfigured source. The workflow verifies each scan response before reporting it.
 
 ## Run and verify
 
