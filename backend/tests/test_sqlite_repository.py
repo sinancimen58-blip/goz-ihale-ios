@@ -105,3 +105,20 @@ def test_outbox_claim_is_atomic_and_stale_lease_recovers(tmp_path, monkeypatch):
     repo.mark_alert_delivery(recovered[0]["alert_key"],True)
     assert repo.notification_counts()["sent"]==1
     assert repo.notification_counts()["sending"]==0
+
+def test_search_notices_filters_and_limit(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    repo.ingest(sample())
+    other=sample()
+    other["notice_id"]="K-101"
+    other["title"]="Fako cihazı alımı"
+    other["institution"]="Kayseri Hastanesi"
+    other["city"]="Kayseri"
+    other["category"]="Fako"
+    other["source_name"]="DMO"
+    other["relevance_score"]=70
+    repo.ingest(other)
+    assert [row["title"] for row in repo.search_notices(q="OCT")] == ["OCT cihazı alımı"]
+    assert [row["title"] for row in repo.search_notices(city="Kayseri")] == ["Fako cihazı alımı"]
+    assert [row["title"] for row in repo.search_notices(category="Fako",source_name="DMO")] == ["Fako cihazı alımı"]
+    assert len(repo.search_notices(limit=1)) == 1
