@@ -8,7 +8,7 @@ Expand beyond the three pilot sources to nationwide Turkish public ophthalmology
 2. University hospitals: state and foundation university hospital purchasing pages, revolving-fund procurement, BAP-related procurement when relevant.
 3. City hospitals: official hospital procurement/purchasing announcements and relevant affiliated procurement pages.
 4. Training/research and large public hospitals: purchasing notices, direct procurement notices, official announcement pages.
-5. Secondary discovery: aggregators may identify leads only; verify every notice against the original publisher before alerting.
+5. Municipalities and municipal hospitals: metropolitan municipalities and their hospitals/health units, including İzmir Eşrefpaşa, Ankara municipal health procurement and other verified municipal healthcare purchasing.\n6. Other public/institutional organizations: USHAŞ, TİKA, Presidency and Presidential Administrative Affairs/Support Services (verify organizational naming and actual procurement endpoints), Türk Kızılay and Kızılay Logistics, plus other relevant public/charitable institutional purchasers.\n7. International organizations: TED/EU, UNDP, World Bank, EBRD and relevant Turkish-state-linked international organizations when ophthalmic procurement is in scope.\n8. Secondary discovery: aggregators may identify leads only; verify every notice against the original publisher before alerting.
 
 ## Registry states
 - inventory: listed, not yet reviewed
