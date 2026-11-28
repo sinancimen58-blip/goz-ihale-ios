@@ -16,7 +16,7 @@ For a VPS, run from the backend folder:
 bash scripts/enable_live_collection.sh
 ```
 
-The helper writes the two source allowlist values and the exact listing URLs to `.env`, generates a write token if none exists, rebuilds the API, runs both scans, and reports the scan ledger. It preserves other .env entries. The API stays bound to loopback. When root and an active cron service are available, it installs a separate weekday 09:00/17:00 Europe/Istanbul schedule. It does not automatically skip Turkish public holidays.
+The helper writes the three source allowlist values and the exact listing URLs to `.env`, generates a write token if none exists, rebuilds the API, runs all three scans, and reports the scan ledger. It preserves other .env entries. The API stays bound to loopback. When root and an active cron service are available, it installs a separate weekday 09:00/17:00 Europe/Istanbul schedule. It does not automatically skip Turkish public holidays.
 
 ## RSS/Atom sources
 
@@ -30,24 +30,38 @@ Configure the following only when the official portal offers a verified public f
 - Configure HTTPS and restrict CORS to trusted clients.
 - Persist the SQLite files via the Docker volume or equivalent.
 - Keep the API private behind a TLS reverse proxy; do not expose the write API over plaintext HTTP.
-- GitHub Actions scheduled collection uses `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` secrets and sends the token only to HTTPS. The five-minute workflow fails visibly if either secret is missing, if HTTPS API/SQLite health is not verified, or if either KHGM/DMO source is not enabled and adapter-ready; it does not report a successful scan for an unconfigured source. The workflow verifies each scan response before reporting it.
+- GitHub Actions five-minute collection uses `GOZ_IHALE_API_URL` and `GOZ_IHALE_API_TOKEN` secrets and sends the token only to HTTPS. The workflow fails visibly if either secret is missing, if HTTPS API/SQLite health is not verified, or if KHGM, DMO or Pamukkale is not enabled and adapter-ready. It verifies each scan response before reporting it.
 
 ## Run and verify
 
 Inspect `/api/health`, `/api/sources`, `/api/scan-summary`, `/api/collected-notices`, and `/api/priority-notices`. Verify source links and deadlines; HTML list extraction does not replace manual review of official documents and attachments.
 
+## Live VPS verification (28 Nov 2026)
+
+The deployment workflow completed its SSH deployment and post-deploy checks on the VPS:
+
+- API container was rebuilt and restarted.
+- `/api/health` returned `status=ok`; primary, ingestion and scan-ledger SQLite checks all returned `ok`.
+- Three source runs were recorded as successful.
+- KHGM Central: 187 links fetched, 1 relevant record, 0 new (1 unchanged).
+- DMO: 86 links fetched, 0 relevant.
+- Pamukkale: 151 links fetched, 0 relevant.
+- Priority-notices endpoint returned 1 persisted record.
+- Telegram was configured; at verification time the outbox had 0 pending, 0 failed and 1 sent record.
+- VPS weekday 09:00 and 17:00 Europe/Istanbul scans were installed.
+
+The deployment verification was performed from the VPS against its loopback API. It does **not** independently verify a public HTTPS endpoint or the GitHub five-minute workflow.
+
 ## Current probe status (28 Nov 2026)
 
-The latest completed probe is [GitHub Actions run 46112337925](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46112337925):
+The latest completed probe at [GitHub Actions run 46112337925](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46112337925) used temporary databases; it is not production proof:
 
-- KHGM central: 187 links fetched, 1 relevant, 1 new notice in an ephemeral CI database.
-- Pamukkale University Hospital: 151 links fetched, 0 relevant in the current probe.
-- DMO: 86 links fetched, 0 relevant in the current probe.
+- KHGM central: 187 links fetched, 1 relevant.
+- Pamukkale University Hospital: 151 links fetched, 0 relevant.
+- DMO: 86 links fetched, 0 relevant.
 - EKAP: probe failed; keep disabled.
 - Dokuz Eylül: network probe failed; keep disabled.
 - KHGM Supply: adapter/configuration missing or invalid; keep disabled.
-
-CI live-source probes use temporary databases; they do not prove production VPS collection is running.
 
 ## Optional Telegram alert delivery
 
