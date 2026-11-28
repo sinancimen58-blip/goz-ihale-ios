@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .schemas import Tender
 from .collector.scoring import relevance_score
 from .collector.deadlines import days_remaining, urgency_label
-from .collector.sqlite_repository import list_notices as list_collected_notices, list_events as list_ingestion_events, ingest as ingest_collected_notice, list_source_observations as list_observations, source_disagreements as compare_sources, notification_counts
+from .collector.sqlite_repository import list_notices as list_collected_notices, search_notices as search_collected_notices, list_events as list_ingestion_events, ingest as ingest_collected_notice, list_source_observations as list_observations, source_disagreements as compare_sources, notification_counts
 import sqlite3, os
 from pathlib import Path
 
@@ -250,26 +250,11 @@ def source_search_plan():
 def priority_notices(limit: int = 50, q: str | None = None, category: str | None = None,
                      city: str | None = None, status: str | None = None,
                      source_name: str | None = None):
-    """Search and filter the persisted shortlist; filters are case-insensitive substring matches."""
-    rows=list_collected_notices(500)
-    filters={key:value.strip().casefold() for key,value in
-             {"category":category,"city":city,"status":status,"source_name":source_name}.items()
-             if value and value.strip()}
-    search=q.strip().casefold() if q and q.strip() else None
-    if search:
-        fields=("title","institution","city","category","summary","specification",
-                "source_name","procurement_method","status","notice_id")
-        rows=[row for row in rows if search in " ".join(str(row.get(field) or "") for field in fields).casefold()]
-    for field,value in filters.items():
-        rows=[row for row in rows if value in str(row.get(field) or "").casefold()]
-    rows.sort(key=lambda row: (
-        -int(row.get("relevance_score") or 0),
-        row.get("deadline") is None,
-        row.get("deadline") or "9999-12-31",
-        row.get("last_seen") or ""
-    ))
+    """Search the full persisted notice set with bounded pagination and SQL filters."""
+    rows=search_collected_notices(q=q,category=category,city=city,status=status,
+                                  source_name=source_name,limit=limit)
     today_rows=[]
-    for row in rows[:max(1,min(limit,200))]:
+    for row in rows:
         enriched=dict(row)
         # SwiftUI requires a stable string ID; the fingerprint is source-independent.
         enriched["id"]=enriched.get("fingerprint") or enriched.get("notice_id") or enriched.get("title","")
@@ -277,7 +262,6 @@ def priority_notices(limit: int = 50, q: str | None = None, category: str | None
         enriched["urgency"]=urgency_label(enriched.get("deadline"))
         today_rows.append(enriched)
     return today_rows
-
 
 from .collector.legal_analysis import analyze_procurement_rules
 from .collector.term_extraction import extract_terms
