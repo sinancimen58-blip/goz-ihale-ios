@@ -24,12 +24,7 @@ jobs:
       - name: Build iOS simulator target
         run: |
           set -o pipefail
-          xcodebuild -project ios/GozIhale.xcodeproj \\
-            -scheme GozIhale \\
-            -sdk iphonesimulator \\
-            -destination 'generic/platform=iOS Simulator' \\
-            -derivedDataPath "$RUNNER_TEMP/GozIhaleDerivedData" \\
-            CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/xcodebuild.log"
+          xcodebuild -project ios/GozIhale.xcodeproj -scheme GozIhale -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/GozIhaleDerivedData" CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/xcodebuild.log"
 
       - name: Package simulator app
         run: |
