@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """Audit runtime source allowlist against the source registry without network access."""
+from pathlib import Path
+import sys
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BACKEND_DIR))
+
 from app.collector.source_coverage import audit, runtime_keys
 
 def main():
