@@ -50,3 +50,26 @@ Her kurum/grup için kurum/grup ve markalar, resmi ana URL ve satın alma URL, p
 
 ## Faz 1 kapsam kontrolü
 Bu doküman kaynak hedef listesini ve keşif standardını tanımlar. Yeni hedefler katalogda kayıtlı olsa bile adapter, tarama ve canlı başarı doğrulanmadan Faz 1 aktif kaynak sayısına eklenmez.
+
+## Vakıf üniversiteleri ve vakıf sağlık kuruluşları — genişletilmiş hedef kapsamı
+
+Özel hastane gruplarıyla birlikte Türkiye genelindeki vakıf üniversitelerinin hastaneleri, sağlık uygulama/araştırma merkezleri, diş hastaneleri, göz merkezleri, ek hizmet binaları, bağlı klinik ve satın alma birimleri de tarama hedefidir. Üniversite merkezî satın alma sayfası ve bağlı hastane sayfaları birlikte araştırılır; mükerrer ilanlar kurum/parent eşlemesiyle birleştirilir.
+
+Örnek/öncelikli keşif hedefleri (liste sınırlayıcı değildir):
+- Başkent Üniversitesi: Ankara, Adana Dr. Turgut Noyan, Alanya, İstanbul, Konya, İzmir Zübeyde Hanım ve diğer sağlık merkezleri
+- Bezmiâlem Vakıf Üniversitesi: Fatih ana hastane, Dragos, ek hizmet binaları ve ağız-diş merkezi (Vakıf Gureba tarihsel/alternatif adlarıyla arama eşlemesi)
+- Yeditepe Üniversitesi Hastaneleri
+- Koç Üniversitesi Hastanesi
+- Acıbadem Üniversitesi bağlantılı sağlık merkezleri
+- Medipol Üniversitesi hastaneleri ve sağlık merkezleri
+- Biruni Üniversitesi Hastanesi ve ağız-diş merkezi
+- İstinye Üniversitesi sağlık uygulama merkezleri
+- Lokman Hekim Üniversitesi hastaneleri ve ağız-diş merkezi
+- İstanbul Aydın Üniversitesi sağlık uygulama ve araştırma merkezleri
+- İstanbul Okan Üniversitesi sağlık uygulama ve araştırma merkezi
+- Maltepe Üniversitesi Tıp Fakültesi Hastanesi
+- Nuh Naci Yazgan Üniversitesi sağlık birimleri
+- TOBB ETÜ, Ufuk, KTO Karatay ve sağlık hizmeti sunan diğer vakıf üniversiteleri
+- Demiroğlu Bilim Üniversitesi ve diğer vakıf üniversitelerinin tıp fakültesi hastaneleri/klinikleri
+
+Araştırma listesi YÖK vakıf üniversiteleri listeleri, üniversitelerin resmi sağlık kuruluşu sayfaları, kamuya açık SGK/kurum listeleri ve hastane resmî siteleriyle düzenli olarak güncellenir. Hedef kurum eklenmesi, aktif tarama adapter'ı olarak doğrulandığı anlamına gelmez; kaynak statüsü ayrı tutulur.
