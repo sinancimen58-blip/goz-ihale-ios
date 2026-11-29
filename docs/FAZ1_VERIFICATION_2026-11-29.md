@@ -1,25 +1,26 @@
 # Gözİhale — Faz 1 doğrulama snapshot'ı
 
-**Snapshot:** 29 Kasım 2026, 05:43 TRT  
-**Kod main commit:** `6738eef2f38269b38a82de2510ae90293b94a21c`  
-**Bu belge:** GitHub Actions ve üretim tarama loglarına dayalı durum özeti. Bu snapshot, fiziksel iPhone üzerinde test yapıldığı anlamına gelmez.
+**Snapshot:** 29 Kasım 2026, 07:20 TRT  
+**Main commit:** `ac5d967555a7ba348ed24877a0c1bd08a19a8a43` (verification-doc refresh öncesi)  
+**Production code SHA:** `6738eef2f38269b38a82de2510ae90293b94a21c`  
+**Bu belge:** GitHub Actions ve üretim tarama loglarına dayalı durum özeti. Fiziksel iPhone üzerinde test edildiği anlamına gelmez.
 
 ## Kabul kriterleri
 
 | Kriter | Durum | Kanıt / sınır |
 |---|---|---|
-| API, backend ve depolama | **Doğrulandı (son başarılı deploy)** | Deploy #111, `fb11f8411d5fa18e43f68813f3a7ebae8d4c72d8` için public HTTPS health `ok`, primary/ingestion/scan-ledger DB `ok`, deployment SHA doğrulandı. Daha yeni #112, 6738 kod commit'inde deploy doğrulamasını yürütüyor. |
-| Çalışan kaynaklar ve katalog ayrımı | **Kısmi — 3 üretim kaynak adapter'ı** | KHGM Merkezi Satın Alma, DMO ve Pamukkale Üniversitesi Hastane Satın Alma. Target/registry entries canlı adapter veya başarılı scan sayılmaz. |
-| İlgililik, dedup ve kalıcı kayıt | **CI ve canlı örnek doğrulandı** | Backend CI #416: 196 test geçti. Son üretim taramasında 1 KHGM ilgili kayıt döndü, yeni kayıt 0, kayıt değişmedi. Official smoke #26 izolasyonlu DB'de 1 ilgili KHGM adayını kaydetti. |
-| iOS build | **Doğrulandı — simulator** | iOS build #12, commit `157a1fb9884e6789c5db5cd42d8004698d6a0992` başarılı. Bu commit ile 6738 arasındaki compare iOS dosyası değişikliği göstermiyor. Fiziksel cihaz E2E yok. |
+| API, backend ve depolama | **Doğrulandı** | Deploy #112 public HTTPS health `ok`, primary/ingestion/scan-ledger DB `ok), deployed SHA 6738 doğrulandı; Certbot renewal dry-run geçti. |
+| Çalışan kaynaklar ve katalog ayrımı | **Kısmi — 3 üretim kaynak adapter'ı** | KHGM Merkezi Satın Alma, DMO ve Pamukkale Üniversitesi Hastane Satın Alma. Registry hedefleri canlı adapter veya başarılı scan sayılmaz. |
+| İlgililik, dedup ve kalıcı kayıt | **CI ve canlı örnek doğrulandı** | Backend CI #417: 196 test geçti. Son canlı tarama 1 KHGM ilgili kayıt döndürdü, 0 yeni, 1 unchanged. |
+| iOS build | **Doğrulandı — simulator** | iOS build #12, commit `157a1fb9884e6789c5db5cd42d8004698d6a0992` başarılı. Fiziksel cihaz E2E yok; iOS dosyaları bu backend/doc değişikliklerinde güncellenmedi. |
 | iOS ↔ canlı API E2E | **Doğrulanmadı** | Gerçek iPhone, pagination/search, link açma, kullanıcı oturumu ve hata durumları test edilmedi. Demo oturum gerçek kimlik doğrulaması değil. |
-| Telegram | **Konfigürasyon doğrulandı; E2E/read receipt sınırlı** | Son üretim outbox: pending 0, failed 0, sent 1 önceki kayıt. Bu, kullanıcı okuma/aksiyon veya iOS E2E kanıtı değildir. |
-| Deploy / HTTPS | **Doğrulandı (fb commit); 673 deploy bekliyor** | #111 deploy, HTTPS health, 3 DB kontrolü, SHA ve Certbot dry-run doğruladı. #112 (6738) deploy step'i snapshot anında sürüyor. |
-| Türkiye geneli kaynak kapsamı | **Açık — MVP kapsam eksiği** | Üretimde yalnız 3 canlı kaynak. EKAP, ilan.gov.tr, Resmî Gazete, KİK, USHAŞ, TİKA, Cumhurbaşkanlığı, Kızılay, belediyeler, şehir hastaneleri, vakıf/özel hastaneler ve diğer kurumların tamamı aktif taranmıyor. |
+| Telegram | **Konfigürasyon doğrulandı; E2E/read receipt sınırlı** | Son üretim outbox: pending 0, failed 0; sent 1 önceki kayıt. Bu, kullanıcı okuma/aksiyon veya iOS E2E kanıtı değildir. |
+| Deploy / HTTPS | **Doğrulandı** | Deploy #112, SHA 6738; public HTTPS, DB kontrolleri, Certbot renewal dry-run ve container durumu doğrulandı. |
+| Türkiye geneli kaynak kapsamı | **Açık — MVP kapsam eksiği** | Üretimde yalnız 3 canlı kaynak. EKAP, ilan.gov.tr, Resmî Gazete, KİK, USHAŞ, TİKA, Cumhurbaşkanlığı, Kızılay, belediyeler, şehir/vakıf/özel hastaneler ve diğer kurumlar bütünü aktif taranmıyor. |
 
 ## Son üretim taraması
 
-[Five-minute live collection #30](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004419) — 29 Kasım 2026, 02:42:05 UTC (05:42 TRT). VPS üzerinde:
+[Five-minute live collection #31](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46221290205) — 29 Kasım 2026, 06:38 TRT civarı. VPS üzerinde:
 
 - KHGM Merkezi Satın Alma: success, 187 link, 1 ilgili, 0 yeni, 1 unchanged.
 - DMO: success, 86 link, 0 ilgili.
@@ -32,7 +33,7 @@
 
 [Official source smoke #26](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004423) başarılı; izolasyonlu CI DB:
 
-| Kaynak | Son smoke sonucu | Not |
+| Kaynak | Smoke sonucu | Not |
 |---|---|---|
 | KHGM Merkezi Satın Alma | success; 187 link; 1 ilgili; 1 new | CI DB'ye aday kaydedildi, üretim DB'si değil |
 | DMO | success; 86 link; 0 ilgili | İlgili aday yok |
@@ -44,16 +45,16 @@
 
 ## CI / deploy
 
-- Backend tests [#416](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004420): **196 passed, 3 warnings**; operational scripts ve Docker build başarılı.
-- Deploy [#111](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46216316069): SHA `fb11f8411d5fa18e43f68813f3a7ebae8d4c72d8` başarıyla deploy edildi; public HTTPS health/DB/SHA doğrulandı.
-- Deploy #112: kod commit `6738eef2`; test başarılı, deploy/health doğrulaması snapshot anında sürüyor.
+- Backend tests [#417](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217153494): **196 passed, 3 warnings**; operational scripts ve Docker build başarılı.
+- Deploy [#112](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004438): code SHA `6738eef2f38269b38a82de2510ae90293b94a21c` başarıyla deploy edildi; public HTTPS health, storage checks ve Certbot dry-run doğrulandı.
+- Autonomous repository maintenance [#117](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217153495): başarılı; 196 test ve Docker build.
 - iOS build #12: `BUILD SUCCEEDED`; simulator, fiziksel cihaz değil.
 
 ## Kaynak kapsamı genişlemesi (katalog / discovery only)
 
-Private target API inventory şimdi 35 hedef içeriyor: 7 göz hastanesi/merkezi, 11 özel hastane grubu ve 17 vakıf üniversitesi sağlık hedefi. Alias arama planları eklendi; Güven, Hisar, Bayındır ve Koru grupları ile Başkent, Bezmiâlem/Vakıf Gureba, Yeditepe, Koç, Acıbadem, Medipol, Biruni, İstinye, Lokman Hekim, Aydın, Okan, Maltepe, Nuh Naci Yazgan, TOBB ETÜ, Ufuk, KTO Karatay ve Demiroğlu Bilim hedefleri kapsama alındı. Tüm bu hedefler `procurement_channel_unverified`; aktif adapter veya tarama iddiası yok.
+Private target inventory 35 hedef içeriyor: 7 göz hastanesi/merkezi, 11 özel hastane grubu ve 17 vakıf üniversitesi sağlık hedefi. Alias arama planları eklendi; Güven, Hisar, Bayındır, Koru grupları ve Başkent, Bezmiâlem/Vakıf Gureba, Yeditepe, Koç, Acıbadem, Medipol, Biruni, İstinye, Lokman Hekim, Aydın, Okan, Maltepe, Nuh Naci Yazgan, TOBB ETÜ, Ufuk, KTO Karatay ve Demiroğlu Bilim hedefleri kapsamda. Bu hedefler `procurement_channel_unverified`; aktif adapter veya tarama iddiası yok.
 
-Source coverage audit artık allowlist'i process environment, backend/.env veya setup defaults üzerinden okuyabiliyor; runtime-configured ve catalog-only ayrımı korunuyor.
+Source coverage audit kodu allowlist'i process environment, backend/.env veya setup defaults üzerinden okumayı destekliyor ve runtime-configured ile catalog-only ayrımını koruyor. Bu çalışmada audit CLI'nin production runtime üzerinde yeniden çalıştırılması ayrıca doğrulanmadı.
 
 ## Faz 1 için kalan blocker / kapsam
 
