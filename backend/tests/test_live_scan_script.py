@@ -70,3 +70,9 @@ def test_request_json_long_timeout_without_retry(monkeypatch):
     else:
         raise AssertionError("Expected timeout")
     assert calls["count"]==1
+
+
+def test_live_scan_includes_all_four_reviewed_sources():
+    assert run_live_scan.SOURCE_KEYS == (
+        "khgm_central_notices", "dmo", "pau_hospital_purchase", "kizilay"
+    )
