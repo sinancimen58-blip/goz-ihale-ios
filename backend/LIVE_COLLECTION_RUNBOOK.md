@@ -1,6 +1,6 @@
 # Live-source activation on the VPS
 
-The collector is opt-in. This helper configures four reviewed official HTML sources: KHGM central notices, DMO, Pamukkale University Hospital procurement listings, and Türk Kızılay. It preserves unrelated .env entries, generates a write token if none exists, rebuilds Docker Compose and runs all three scans.
+The collector is opt-in. The current deployment helper configures **six reviewed official HTML listing sources**: KHGM central notices, DMO, Pamukkale University Hospital, Türk Kızılay, Bezmialem Vakıf University and İstanbul Yeni Yüzyıl University. It preserves unrelated .env entries, generates a write token if none exists, rebuilds Docker Compose and runs all six configured scans. The two foundation-university listings use conservative public-list extraction; protected documents are not fetched.
 
 From the repository backend folder on the VPS:
 
@@ -18,7 +18,10 @@ After the run, inspect:
 - `/api/collected-notices`
 - `/api/priority-notices`
 
-The script does not configure a public HTTPS domain, iOS signing, push-notification credentials or GitHub Actions secrets. Those remain separate deployment tasks. Do not expose the write token or the plain HTTP API to the internet.
+## Post-merge verification note — 29 Nov 2026
 
+PR #3 merged as `e3449df874cf95b2f8af714a5eb6c0c78d3f261e`, adding Bezmialem and Yeni Yüzyıl to the deployment configuration. Production deployment of that commit and a successful scan-ledger record for each source must be checked separately. The previous confirmed production scan was the four-source run; it is not evidence for these two new sources. In the current check, GitHub commit-status retrieval returned no entries and public health retrieval failed through the available fetch proxy, so six-source production activation is **not verified** here.
+
+The script does not configure iOS signing, push-notification credentials or user authentication. Do not expose the write token or the plain HTTP API to the internet.
 
 Each scheduled live scan also checks the Telegram outbox. If server-side Telegram credentials are configured, it calls the protected `/api/dispatch-alerts` endpoint to attempt delivery of retained alerts and prints delivery counts. If credentials are absent, it skips dispatch and reports the retained pending count; no alert is discarded. The scheduled runner never prints token or chat-ID values.
