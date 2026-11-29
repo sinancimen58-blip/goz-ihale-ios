@@ -72,3 +72,26 @@ Yönetici kontrollü manuel dağıtım: ilan yönetici ekranında seçilip onayl
 ## Teslim kararı
 
 **Faz 1 tamamlandı olarak işaretlenemez.** Backend CI, dedup/filter/persistence, 3 kaynaklı live collection, Telegram konfigürasyonu, VPS health ve simulator build doğrulanmıştır. Türkiye geneli kaynak kapsaması, fiziksel iPhone E2E, gerçek kullanıcı authentication ve notification/read-receipt E2E açık kalmaktadır.
+
+
+## Sonraki doğrulama — 29 Kasım 2026, 11:47–11:39 TRT
+
+Bu ek, önceki snapshot'ın tarihsel verisini korur ve daha yeni deployment/scan kanıtını kaydeder.
+
+- **Production deployment:** Deploy VPS #137 başarılı. Public HTTPS health kontrolü `deployment_sha=6006d8c7d521cfc9e914de762378ecf82ff12d57` değerini döndürdü; primary, ingestion ve scan-ledger SQLite kontrolleri `ok`; live collection configured true; 1 kalıcı notice.
+- **Dört-source live scan:** Five-minute live collection #48 başarılı (29 Kasım 2026 11:39 TRT). KHGM: 187 fetched, 1 relevant, 0 new, 0 updated, 1 unchanged. DMO: 86 fetched, 0 relevant. PAÜ: 151 fetched, 0 relevant. Kızılay: 28 fetched, 0 relevant. Ledger: 4 source runs, 4 success. API: 1 priority notice.
+- **Alert outbox:** Telegram configured true; pending 0, sending 0, sent 1 (önceden gönderilmiş kayıt), failed 0. Son scan dispatch 0 yeni gönderim. Bu, iPhone/APNs teslimi, kullanıcı açılışı veya read receipt E2E kanıtı değildir.
+- **Source coverage audit (deploy #137):** Runtime-configured 4; public access verified 7; adapter implemented 6; adapter configured 4; catalog-only 38; latest scan successful 4. Audit metadata/local ledger raporudur; katalog girdileri aktif tarama olarak sayılmaz.
+- **Public erişimi doğrulanmış ama aktif taranmayan örnekler:** Bezmialem ihale, Sivas Cumhuriyet CÜBAP satın alma ve Hacettepe hastaneleri; bu snapshot'ta adapter/config/scan tamamlanmış sayılmaz.
+- **CI:** Backend tests #449, five-minute collection push #47/#48 ve deploy #137 başarılı. iOS simulator build #17 de başarılı; fiziksel iPhone E2E yok.
+
+### Güncel teslim kararı
+
+Faz 1 hâlâ **tamamlandı** olarak işaretlenemez. Dört kaynaklı production taraması, 4/4 scan ledger success, 6006 deployment SHA ve storage health doğrulandı. Türkiye geneli katalogdaki 38 catalog-only hedef, gerçek kullanıcı auth, iPhone API E2E ve remote APNs E2E açık kapsam/blocker olarak kalır.
+
+### Kanıt bağlantıları
+
+- [Five-minute live collection #48](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46243655153)
+- [Backend tests #449](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46243587122)
+- [Deploy VPS #137](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46243585036)
+- [iOS simulator build #17](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46238891438)
