@@ -135,13 +135,16 @@ jobs:
           DEPLOY_HOST: ${{ steps.check.outputs.host }}
           DEPLOY_USER: ${{ steps.check.outputs.user }}
           DEPLOY_PATH: ${{ steps.check.outputs.path }}
+          DEPLOY_SHA: ${{ github.sha }}
           DEPLOY_PORT: ${{ steps.check.outputs.port }}
         run: |
           set -euo pipefail
 
           PORT="${DEPLOY_PORT:-22}"
 
-          REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}'; git pull --ff-only origin main; cd backend; scan_exit=0; tls_exit=0; if [ \$(id -u) -eq 0 ]; then bash scripts/enable_live_collection.sh || scan_exit=\$?; bash scripts/configure_ip_https.sh || tls_exit=\$?; else sudo -n bash scripts/enable_live_collection.sh || scan_exit=\$?; sudo -n bash scripts/configure_ip_https.sh || tls_exit=\$?; fi; docker exec gozihale-api python3 scripts/source_coverage_audit.py; docker compose ps; curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/health; curl -fsS http://127.0.0.1:8000/api/scan-summary; exit \$((scan_exit + tls_exit))"
+          if [[ ! "$DEPLOY_SHA" =~ ^[0-9a-f]{40}$ ]]; then echo "Invalid deployment SHA."; exit 1; fi
+
+          REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}'; git fetch origin main --no-tags; git checkout --detach '${DEPLOY_SHA}'; cd backend; scan_exit=0; tls_exit=0; if [ \$(id -u) -eq 0 ]; then bash scripts/enable_live_collection.sh || scan_exit=\$?; bash scripts/configure_ip_https.sh || tls_exit=\$?; else sudo -n bash scripts/enable_live_collection.sh || scan_exit=\$?; sudo -n bash scripts/configure_ip_https.sh || tls_exit=\$?; fi; docker exec gozihale-api python3 scripts/source_coverage_audit.py; docker compose ps; curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/health; curl -fsS http://127.0.0.1:8000/api/scan-summary; exit \$((scan_exit + tls_exit))"
 
           ssh -p "$PORT" \
             -o StrictHostKeyChecking=yes \
