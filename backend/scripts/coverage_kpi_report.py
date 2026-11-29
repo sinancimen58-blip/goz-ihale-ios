@@ -16,17 +16,22 @@ def pct(n, d):
     return None if not d else round(100.0 * n / d, 2)
 
 def source_metrics(rows):
+    success_statuses={"success","success_empty"}
+    def blank():
+        return {"discovered":0,"public_verified":0,"adapter_implemented":0,
+                "adapter_configured":0,"latest_scan_success":0,
+                "latest_scan_failed":0,"not_recorded":0}
     total=len(rows)
     verified=sum(r["public_access_status"]=="verified" for r in rows)
     implemented=sum(bool(r["adapter_implemented"]) for r in rows)
     configured=sum(bool(r["adapter_configured"]) for r in rows)
-    successful=sum(r["scan_status"] in {"success","success_empty"} for r in rows)
+    successful=sum(r["scan_status"] in success_statuses for r in rows)
+    failed=sum(r["scan_status"] not in success_statuses and r["scan_status"]!="not_recorded" for r in rows)
+    not_recorded=sum(r["scan_status"]=="not_recorded" for r in rows)
     result={"discovered":total,"public_verified":verified,"adapter_implemented":implemented,
             "adapter_configured":configured,"latest_scan_success":successful,
+            "latest_scan_failed":failed,"not_recorded":not_recorded,
             "catalog_only":sum(r["status"]=="catalog-only" for r in rows)}
-    def blank():
-        return {"discovered":0,"public_verified":0,"adapter_implemented":0,
-                "adapter_configured":0,"latest_scan_success":0}
     groups={}
     report_groups={}
     for r in rows:
@@ -35,12 +40,20 @@ def source_metrics(rows):
         values={"discovered":1,"public_verified":int(r["public_access_status"]=="verified"),
                 "adapter_implemented":int(bool(r["adapter_implemented"])),
                 "adapter_configured":int(bool(r["adapter_configured"])),
-                "latest_scan_success":int(r["scan_status"] in {"success","success_empty"})}
+                "latest_scan_success":int(r["scan_status"] in success_statuses),
+                "latest_scan_failed":int(r["scan_status"] not in success_statuses and r["scan_status"]!="not_recorded"),
+                "not_recorded":int(r["scan_status"]=="not_recorded")}
         for k,v in values.items():
             g[k]+=v
             rg[k]+=v
     result["by_group"]=groups
     result["by_report_group"]=report_groups
+    result["failure_sources"]=[{"key":r.get("key"),"name":r.get("name"),"group":r.get("report_group",r.get("group")),
+                               "status":r["scan_status"],"finished_at":r.get("latest_scan_at"),
+                               "message":r.get("scan_message"),"url":r.get("url")}
+                              for r in rows if r["scan_status"] not in success_statuses and r["scan_status"]!="not_recorded"]
+    result["configured_unscanned"]=[{"key":r.get("key"),"name":r.get("name"),"group":r.get("report_group",r.get("group")),"url":r.get("url")}
+                                    for r in rows if r.get("status")=="runtime-configured" and r["scan_status"]=="not_recorded"]
     return result
 
 def _bool(value, field, row_number):
@@ -122,6 +135,11 @@ def main():
     print("\nBy requested source category:")
     for group,counts in sorted(s["by_report_group"].items()):
         print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))
+    print(f"\nRecorded failures: {s['latest_scan_failed']} | not recorded: {s['not_recorded']} | configured but unscanned: {len(s['configured_unscanned'])}")
+    for item in s["failure_sources"]:
+        print(f"  FAIL {item['key']} ({item['status']}): {item['message'] or 'no failure message recorded'}")
+    for item in s["configured_unscanned"]:
+        print(f"  UNRECORDED {item['key']}: configured but no scan-ledger entry")
     print("\nLegacy registry groups:")
     for group,counts in sorted(s["by_group"].items()):
         print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))

@@ -46,7 +46,7 @@ def adapter_keys():
     return html | rss
 
 def latest_scans():
-    """Read latest source statuses from a local scan ledger, without creating a DB or making network calls."""
+    """Read latest source statuses/messages from a local ledger, without network calls."""
     path = Path(_value("GOZ_IHALE_SCAN_DB", str(DEFAULT_SCAN_DB)))
     if not path.exists():
         return {}
@@ -56,15 +56,17 @@ def latest_scans():
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if "scan_runs" not in tables:
                 return {}
-            rows = db.execute("SELECT source_key,status,finished_at FROM scan_runs ORDER BY id DESC LIMIT 500").fetchall()
+            columns = {row[1] for row in db.execute("PRAGMA table_info(scan_runs)")}
+            message_expr = "message" if "message" in columns else "NULL"
+            rows = db.execute(f"SELECT source_key,status,finished_at,{message_expr} FROM scan_runs ORDER BY id DESC LIMIT 500").fetchall()
         finally:
             db.close()
     except (OSError, sqlite3.Error, ValueError):
         return {}
     result = {}
-    for key, status, finished_at in rows:
+    for key, status, finished_at, message in rows:
         if key not in result:
-            result[key] = {"scan_status": status, "latest_scan_at": finished_at}
+            result[key] = {"scan_status": status, "latest_scan_at": finished_at, "scan_message": message}
     return result
 
 # Stable reporting buckets for the requested nationwide source categories.
@@ -148,6 +150,7 @@ def audit():
             "adapter_configured": source.key in implemented,
             "scan_status": scan.get("scan_status", "not_recorded"),
             "latest_scan_at": scan.get("latest_scan_at"),
+            "scan_message": scan.get("scan_message"),
             "url": source.url,
             "notes": source.notes,
         })
