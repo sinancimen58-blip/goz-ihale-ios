@@ -1,7 +1,7 @@
 from app.collector import source_coverage
 from app.collector.source_coverage import audit, runtime_keys
 
-BASELINE = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay"
+BASELINE = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale"
 
 def test_runtime_keys_prefer_environment(monkeypatch):
     monkeypatch.setenv("GOZ_IHALE_ENABLED_SOURCE_KEYS", "dmo,ekap")
