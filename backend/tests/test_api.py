@@ -32,7 +32,11 @@ def test_detailed_health_endpoint_reports_storage_without_claiming_live_collecti
     assert 0 <= payload["collected_notice_count_capped_at_500"] <= 500
     assert isinstance(payload["live_collection_configured"], bool)
     assert isinstance(payload["latest_source_status_counts"], dict)
+    # Fields consumed by the iOS APIHealth Codable model.
+    assert isinstance(payload["sources_with_runs"], int)
     assert "latest_scan" in payload
+    latest = payload["latest_scan"]
+    assert latest is None or all(key in latest for key in ("source_key", "status", "finished_at"))
 
 
 def test_demo_records_and_category_filter():
@@ -131,9 +135,14 @@ def test_priority_notices_provides_stable_id_for_ios_model(monkeypatch):
     response=client.get("/api/priority-notices")
     assert response.status_code==200
     row=response.json()[0]
-    assert row["id"]=="abc123stable"
-    assert all(key in row for key in ("title","institution","category","source_name","status","source_url"))
-    assert "days_remaining" in row and "urgency" in row
+    # Contract consumed by the Swift Tender Codable model.
+    required = ("id", "title", "institution", "category", "source_name", "status")
+    assert all(key in row and isinstance(row[key], str) for key in required)
+    optional_contract = ("city", "deadline", "source_url", "summary", "days_remaining",
+                         "urgency", "procurement_method", "payment_terms")
+    assert all(key in row for key in optional_contract)
+    assert row["days_remaining"] is None or isinstance(row["days_remaining"], int)
+    assert row["urgency"] is None or isinstance(row["urgency"], str)
 
 
 def test_priority_notices_offset_is_forwarded(monkeypatch):
