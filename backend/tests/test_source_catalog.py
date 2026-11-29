@@ -22,3 +22,15 @@ def test_discovery_catalog_adds_verified_university_hospital_portal_targets():
 
 def test_discovery_aggregators_are_non_official():
     assert all(source.official is False for source in AGGREGATORS)
+
+
+def test_trakya_university_portal_is_catalog_only():
+    by_key = {source.key: source for source in SOURCES}
+    key = "trakya_university_procurement"
+    assert key in by_key
+    assert by_key[key].official is True
+    assert by_key[key].url == "https://ihale.trakya.edu.tr/"
+    registry = {source.key: source for source in list_sources()}
+    assert key in registry
+    assert registry[key].enabled is False
+    assert "timed out" in registry[key].notes
