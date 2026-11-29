@@ -7,9 +7,20 @@ python scripts/source_coverage_audit.py
 # production deployment executes this inside gozihale-api
 ```
 
-The audit is metadata-only and makes no HTTP requests. The runtime allowlist is read from the process environment, then `backend/.env`, then the deployment setup defaults. It separates:
+The audit is metadata-only and makes no HTTP requests. The runtime allowlist is read from the process environment, then `backend/.env`, then the deployment setup defaults. The report separates:
 
-- **runtime-configured**: a key present in the source allowlist
-- **catalog-only**: a registry entry not in the allowlist
+- **catalog**: source exists in the registry
+- **public access verified**: a source-specific public-access probe or live scan was recorded in the registry; this is not a bidding-access claim
+- **adapter implemented**: a generic collector adapter kind is available in code for the source
+- **adapter configured**: source is present in the live environment adapter configuration
+- **runtime-configured**: source key is in the runtime allowlist
+- **catalog-only**: source is not in the runtime allowlist
+- **successful scan**: the latest ledger record is successful (reported separately)
 
 The CLI reports keys missing from the registry and exits non-zero for that mismatch. It does not prove that a source adapter is constructed, that the page is publicly accessible, or that a scan succeeded. Verify those separately in `/api/sources`, `/api/scan-summary`, the scan ledger, and the official-source/live-collection workflow. Review endpoint, terms, access, rate limits, adapter fit and filtering before enabling any source. The Istanbul University Piyasa Araştırma portal is now included as a catalog-only discovery target (public listings include medical-material requests); its adapter and scan remain unverified.
+
+## Institution aliases and deduplication
+
+A conservative, curated alias map is used for identity fingerprints, including the historical **Vakıf Gureba / Bezmialem** names and selected foundation-hospital name variants. The source observations and displayed institution names are retained; canonicalization is only for fallback identity matching. Parent-group aliases are not used to merge unrelated campuses or brands unless their equivalence is reviewed.
+
+The audit columns do not imply that an institution is actively scanned. Only the live allowlist, configured adapter, latest ledger state and deployment evidence establish runtime coverage.

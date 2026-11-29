@@ -10,23 +10,25 @@ class SourceDefinition:
     official: bool = True
     enabled: bool = False
     notes: str = ""
+    public_access_status: str = "not_verified"
+    adapter_kind: str = "none"
 
 # Planning and runner registry. Metadata only: no network access occurs from this list.
 SOURCES = [
     SourceDefinition("ekap", "EKAP", "national", "https://ekap.kik.gov.tr/ekap/ilan/bultenindirme.aspx", notes="Official public procurement bulletin; live smoke probe failed 2026-11-28, so other sources remain the fallback."),
     SourceDefinition("kik", "Kamu İhale Kurumu", "national", "https://www.ihale.gov.tr/", notes="KİK official information portal"),
-    SourceDefinition("dmo", "Devlet Malzeme Ofisi", "national", "https://www.dmo.gov.tr/Ihale/Liste?type=1", notes="Public official listing; live HTML smoke passed 2026-11-28, but that run screened no ophthalmology candidates."),
+    SourceDefinition("dmo", "Devlet Malzeme Ofisi", "national", "https://www.dmo.gov.tr/Ihale/Liste?type=1", notes="Public official listing; live HTML scan passed 2026-11-28, but that run screened no ophthalmology candidates.", public_access_status="verified", adapter_kind="official_html"),
     SourceDefinition("khgm_central", "Sağlık Bakanlığı Kamu Hastaneleri Genel Müdürlüğü", "agency", "https://khgm.saglik.gov.tr/", notes="Central procurement and hospital purchasing announcements; source discovery entry point."),
-    SourceDefinition("khgm_central_notices", "KHGM Merkezi Satın Alma İhale Duyuruları", "agency", "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html", notes="Dedicated official central purchasing page; live HTML smoke passed 2026-11-28 and screened one relevant notice."),
+    SourceDefinition("khgm_central_notices", "KHGM Merkezi Satın Alma İhale Duyuruları", "agency", "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html", notes="Dedicated official central purchasing page; live HTML scan passed 2026-11-28 and screened one relevant notice.", public_access_status="verified", adapter_kind="official_html"),
     SourceDefinition("khgm_supply", "KHGM Tedarik Yöntemleri ve Satın Alma Daire Başkanlığı", "agency", "https://khgmsatinalmadb.saglik.gov.tr/", notes="Separate procurement portal; live smoke could not configure the adapter on 2026-11-28, so no request was made."),
     SourceDefinition("deu_hospital_purchase", "Dokuz Eylül Üniversitesi Hastane Satın Alma", "university_hospital", "https://hastane.deu.edu.tr/index.php/ihaleler.html", notes="Official DEU tender index discovered on the newer host; previous hastane2.deu.edu.tr scan returned an error; adapter and current scan remain unverified."),
     SourceDefinition("uludag_esatinalma", "Bursa Uludağ Üniversitesi Hastanesi e-Satın Alma", "university_hospital", "https://hastarandevu.uludag.edu.tr/HbysWeb/ESatinAlma/DetayliArama.aspx", notes="Official interactive e-purchasing portal discovered; review terms and form behavior before implementing adapter."),
     SourceDefinition("alanya_hospital_procurement", "Alanya Eğitim ve Araştırma Hastanesi procurement portal", "university_hospital", "https://ihaleportal.antalyasm.gov.tr/IFrames/AlanyaAlKUEAH", notes="Official provincial health portal frame discovered; adapter/scan unverified."),
     SourceDefinition("trakya_university_procurement", "Trakya Üniversitesi Hastane Satın Alma ve İhale Portalı", "university_hospital", "https://ihale.trakya.edu.tr/", notes="Official procurement portal; discovery search surfaced public listings 2026-11-29, direct fetch timed out; catalog-only, adapter/scan unverified."),
     SourceDefinition("istanbul_university_piyasa", "İstanbul Üniversitesi Piyasa Araştırma Bilgi Sistemi", "university_hospital", "https://piyasa.istanbul.edu.tr/index.php", notes="Official public market-research listing; recent medical-material requests surfaced in discovery on 2026-11-29; adapter and scan unverified."),
-    SourceDefinition("pau_hospital_purchase", "Pamukkale Üniversitesi Hastane Satın Alma", "university_hospital", "https://www.pau.edu.tr/ihale/tr", notes="Official hospital purchase listing; live HTML smoke passed 2026-11-28, but that run screened no ophthalmology candidates."),
+    SourceDefinition("pau_hospital_purchase", "Pamukkale Üniversitesi Hastane Satın Alma", "university_hospital", "https://www.pau.edu.tr/ihale/tr", notes="Official hospital purchase listing; live HTML scan passed 2026-11-28, but that run screened no ophthalmology candidates.", public_access_status="verified", adapter_kind="official_html"),
     SourceDefinition("ushas", "USHAŞ Tedarik Yönetim Sistemi", "agency", "https://www.ushas.gov.tr/tedarik-yonetim-sistemi/", notes="Supplier portal and online procurement; adapter/authentication review pending"),
-    SourceDefinition("kizilay", "Türk Kızılay İhale İlanları", "institution", "https://www.kizilay.org.tr/IhaleIlanlari", notes="Direct supplier portal may be required; not governed by public procurement law"),
+    SourceDefinition("kizilay", "Türk Kızılay İhale İlanları", "institution", "https://www.kizilay.org.tr/IhaleIlanlari", notes="Public-page probe returned 28 links on 2026-11-28; adapter and scan remain unverified. Direct supplier portal may be required.", public_access_status="verified"),
     SourceDefinition("kizilay_logistics", "Kızılay Lojistik İhale Duyuruları", "institution", "https://kizilaylojistik.com.tr/ihale-duyurulari", notes="Separate logistics purchasing announcements"),
     SourceDefinition("tika", "TİKA", "agency", "https://tika.gov.tr/basin-odasi/duyurular/", notes="Duyurular and overseas project procurement; investigate specific tender page/office notices"),
     SourceDefinition("presidency_support", "Cumhurbaşkanlığı Destek Hizmetleri", "agency", "https://www.tccb.gov.tr/", notes="Presidential procurement/support-services announcements; page and tender endpoint verification pending"),

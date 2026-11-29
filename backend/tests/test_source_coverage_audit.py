@@ -61,3 +61,20 @@ def test_audit_reports_adapter_config_and_latest_local_scan(monkeypatch, tmp_pat
     assert by_key["dmo"]["latest_scan_at"] == "2026-11-29 05:05:00"
     assert by_key["pau_hospital_purchase"]["scan_status"] == "success"
     assert by_key["ekap"]["scan_status"] == "not_recorded"
+
+def test_public_access_is_separate_from_adapter_and_scan(monkeypatch):
+    monkeypatch.setenv("GOZ_IHALE_ENABLED_SOURCE_KEYS", BASELINE)
+    monkeypatch.setenv("GOZ_IHALE_HTML_SOURCE_KEYS", BASELINE)
+    rows, missing = audit()
+    assert missing == []
+    by_key = {row["key"]: row for row in rows}
+    kizilay = by_key["kizilay"]
+    assert kizilay["public_access_status"] == "verified"
+    assert kizilay["adapter_implemented"] is False
+    assert kizilay["adapter_configured"] is False
+    assert kizilay["scan_status"] == "not_recorded"
+    dmo = by_key["dmo"]
+    assert dmo["public_access_status"] == "verified"
+    assert dmo["adapter_implemented"] is True
+    assert dmo["adapter_kind"] == "official_html"
+    assert dmo["adapter_configured"] is True

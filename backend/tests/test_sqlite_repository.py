@@ -124,3 +124,19 @@ def test_search_notices_filters_and_limit(tmp_path, monkeypatch):
     assert len(repo.search_notices(limit=1)) == 1
     assert [row["title"] for row in repo.search_notices(limit=1,offset=1)] == ["Fako cihazı alımı"]
     assert repo.search_notices(offset=-5) == repo.search_notices(offset=0)
+
+def test_alias_institution_names_deduplicate_without_publisher_id(tmp_path, monkeypatch):
+    setup(tmp_path, monkeypatch)
+    first = sample()
+    first.pop("notice_id")
+    first["publication_date"] = "2026-11-29"
+    first["institution"] = "Bezmialem Vakıf Üniversitesi Hastaneleri"
+    first["source_name"] = "Source A"
+    first["source_url"] = "https://example.invalid/a"
+    second = dict(first, institution="Vakıf Gureba", source_name="Source B", source_url="https://example.invalid/b")
+    assert repo.ingest(first)["action"] == "new"
+    assert repo.ingest(second)["action"] == "unchanged"
+    assert len(repo.list_notices()) == 1
+    with repo.connection() as db:
+        observations = db.execute("SELECT COUNT(*) FROM notice_source_observations").fetchone()[0]
+    assert observations == 2

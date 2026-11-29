@@ -1,4 +1,4 @@
-from app.collector.normalize import fingerprint_notice, material_change
+from app.collector.normalize import fingerprint_notice, material_change, canonicalize_institution, notice_match_keys
 from app.collector.pipeline import NoticeStore
 
 def test_notice_id_fingerprint_stable():
@@ -18,3 +18,12 @@ def test_ingest_new_then_unchanged_then_update():
     changed=dict(item, deadline="2026-12-05")
     result=store.ingest(changed)
     assert result.action == "updated" and result.changed_fields == ["deadline"]
+
+def test_curated_institution_aliases_share_fallback_identity():
+    canonical = "Bezmialem Vakıf Üniversitesi Hastaneleri"
+    assert canonicalize_institution("Vakıf Gureba") == canonical
+    assert canonicalize_institution("Bezmiâlem Vakıf Üniversitesi") == canonical
+    left = fingerprint_notice("OCT alımı", "Vakıf Gureba", "2026-11-29")
+    right = fingerprint_notice("OCT alımı", canonical, "2026-11-29")
+    assert left == right
+    assert notice_match_keys({"title":"OCT alımı", "institution":"Vakıf Gureba", "publication_date":"2026-11-29"}) == notice_match_keys({"title":"OCT alımı", "institution":canonical, "publication_date":"2026-11-29"})

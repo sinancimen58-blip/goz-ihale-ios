@@ -15,16 +15,19 @@ def main():
     if missing:
         print("ERROR: runtime keys missing from registry:", ", ".join(missing))
     print()
-    print("| Key | Group | Config | Adapter | Latest scan | Scan time | Name |")
-    print("|---|---|---|---|---|---|---|")
+    print("| Key | Group | Public access | Adapter implemented | Configured | Latest scan | Scan time | Name |")
+    print("|---|---|---|---|---|---|---|---|")
     for row in rows:
-        adapter = "configured" if row["adapter_configured"] else "not configured"
+        implemented = row["adapter_kind"] if row["adapter_implemented"] else "none"
+        configured = "yes" if row["adapter_configured"] else "no"
         scanned = row["scan_status"]
         when = row["latest_scan_at"] or "—"
-        print(f"| {row['key']} | {row['group']} | {row['status']} | {adapter} | {scanned} | {when} | {row['name']} |")
+        print(f"| {row['key']} | {row['group']} | {row['public_access_status']} | {implemented} | {configured} | {scanned} | {when} | {row['name']} |")
     print()
     print(f"Runtime-configured: {sum(row['status'] == 'runtime-configured' for row in rows)}")
-    print(f"Adapter-configured: {sum(row['adapter_configured'] for row in rows)}")
+    print(f"Public access verified: {sum(row['public_access_status'] == 'verified' for row in rows)}")
+    print(f"Adapter implemented: {sum(row['adapter_implemented'] for row in rows)}")
+    print(f"Adapter configured: {sum(row['adapter_configured'] for row in rows)}")
     print(f"Catalog-only: {sum(row['status'] == 'catalog-only' for row in rows)}")
     print(f"Latest scan successful: {sum(row['scan_status'] in {'success','success_empty'} for row in rows)}")
     print("This audit does not prove successful scans or production state; use deployment health and production scan evidence.")

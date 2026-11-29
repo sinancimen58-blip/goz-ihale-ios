@@ -14,19 +14,51 @@ def normalize_text(value: str | None) -> str:
     return value
 
 
+# Curated, high-confidence institution-name aliases used only for identity matching.
+# Display names and source observations remain unchanged.
+INSTITUTION_ALIASES = {
+    "Vakıf Gureba": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Vakıf Gureba Hastanesi": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Bezmiâlem": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Bezmi Alem": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Bezmialem Vakıf Üniversitesi": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Bezmiâlem Vakıf Üniversitesi": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Bezmiâlem Vakıf Üniversitesi Hastaneleri": "Bezmialem Vakıf Üniversitesi Hastaneleri",
+    "Başkent Üniversitesi": "Başkent Üniversitesi Hastaneleri",
+    "Acıbadem Üniversitesi": "Acıbadem Üniversitesi Hastaneleri",
+    "Acıbadem Mehmet Ali Aydınlar Üniversitesi": "Acıbadem Üniversitesi Hastaneleri",
+    "Yeditepe Üniversitesi": "Yeditepe Üniversitesi Hastaneleri",
+    "Yeditepe Üniversitesi Hastanesi": "Yeditepe Üniversitesi Hastaneleri",
+    "Koç Üniversitesi": "Koç Üniversitesi Hastanesi",
+    "Koç University Hospital": "Koç Üniversitesi Hastanesi",
+    "İstanbul Medipol": "İstanbul Medipol Üniversitesi Hastaneleri",
+    "İstanbul Medipol Üniversitesi": "İstanbul Medipol Üniversitesi Hastaneleri",
+    "Medipol Üniversitesi": "İstanbul Medipol Üniversitesi Hastaneleri",
+    "Dünya Göz": "Dünyagöz Hastaneler Grubu",
+    "Dünyagöz": "Dünyagöz Hastaneler Grubu",
+    "Dünyagöz Göz Hastaneleri": "Dünyagöz Hastaneler Grubu",
+}
+_ALIAS_LOOKUP = {normalize_text(alias): canonical for alias, canonical in INSTITUTION_ALIASES.items()}
+
+def canonicalize_institution(value: str | None) -> str:
+    """Map a curated alias to a canonical identity name without changing display data."""
+    value = value or ""
+    return _ALIAS_LOOKUP.get(normalize_text(value), value)
+
+
 def fingerprint_notice(title: str, institution: str, publication_date: str | None = None, notice_id: str | None = None) -> str:
-    """Prefer publisher notice ID; otherwise fingerprint title/institution/date."""
+    """Prefer publisher notice ID; otherwise fingerprint title/canonical institution/date."""
     if notice_id and normalize_text(notice_id):
         seed = "id:" + normalize_text(notice_id)
     else:
-        seed = "|".join((normalize_text(title), normalize_text(institution), normalize_text(publication_date)))
+        seed = "|".join((normalize_text(title), normalize_text(canonicalize_institution(institution)), normalize_text(publication_date)))
     return hashlib.sha256(seed.encode("utf-8")).hexdigest()
 
 
 def notice_match_keys(record: dict[str, Any]) -> list[str]:
-    """Build conservative fallback identity keys for notices missing stable publisher IDs."""
+    """Build conservative fallback identity keys using canonical institution aliases."""
     title = normalize_text(record.get("title"))
-    institution = normalize_text(record.get("institution"))
+    institution = normalize_text(canonicalize_institution(record.get("institution")))
     publication_date = normalize_text(record.get("publication_date"))
     if not title or not institution:
         return []
