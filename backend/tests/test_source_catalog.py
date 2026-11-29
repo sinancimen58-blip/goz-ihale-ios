@@ -1,4 +1,5 @@
 from app.collector.source_catalog import SOURCES, AGGREGATORS
+from app.collector.registry import list_sources
 
 def test_discovery_catalog_includes_requested_agencies_and_kizilay():
     by_key = {source.key: source for source in SOURCES}
@@ -14,7 +15,10 @@ def test_discovery_catalog_adds_verified_university_hospital_portal_targets():
     assert by_key["deu_hospital_purchase"].url == "https://hastane.deu.edu.tr/index.php/ihaleler.html"
     assert by_key["uludag_esatinalma"].url == "https://hastarandevu.uludag.edu.tr/HbysWeb/ESatinAlma/DetayliArama.aspx"
     assert by_key["alanya_hospital_procurement"].url == "https://ihaleportal.antalyasm.gov.tr/IFrames/AlanyaAlKUEAH"
-    assert all(by_key[key].notes and not by_key[key].enabled for key in targets)
+    assert all(by_key[key].notes for key in targets)
+    registry = {source.key: source for source in list_sources()}
+    assert targets <= registry.keys()
+    assert all(registry[key].enabled is False for key in targets)
 
 def test_discovery_aggregators_are_non_official():
     assert all(source.official is False for source in AGGREGATORS)
