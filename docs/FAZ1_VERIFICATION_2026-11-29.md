@@ -1,66 +1,73 @@
 # Gözİhale — Faz 1 doğrulama snapshot'ı
 
-**Tarih:** 29 Kasım 2026 (02:24 TRT itibarıyla eldeki son CI/deploy kayıtları)  
-**Main commit:** `ef5044df11ee6f443ea57791cce68f607b523052`  
-**Bu belge:** CI, smoke-test ve deployment loglarına dayalı durum özeti; bu çalışma sırasında sunucuya/cihaza doğrudan yeni test yapılmış olduğu anlamına gelmez.
+**Snapshot:** 29 Kasım 2026, 05:43 TRT  
+**Kod main commit:** `6738eef2f38269b38a82de2510ae90293b94a21c`  
+**Bu belge:** GitHub Actions ve üretim tarama loglarına dayalı durum özeti. Bu snapshot, fiziksel iPhone üzerinde test yapıldığı anlamına gelmez.
 
 ## Kabul kriterleri
 
 | Kriter | Durum | Kanıt / sınır |
 |---|---|---|
-| API, backend ve depolama | **Doğrulandı (son deploy kaydı)** | Deploy workflow'su public HTTPS health kontrolünde `status=ok`, primary DB, ingestion DB ve scan ledger DB `ok`; live collection configured; deployed SHA main commit ile eşleşti. |
-| Çalışan kaynaklar ve katalog ayrımı | **Kısmi — 3 canlı kaynak** | Son canlı tarama kaydı: KHGM Merkezi Satın Alma, DMO, Pamukkale Üniversitesi Hastane Satın Alma. Kaynak katalog/registry girdilerinin çoğu yalnız keşif/planlama kaydı; aktif adapter olarak sayılmamalı. |
-| İlgililik, dedup ve kalıcı ilan kaydı | **Test suite içinde doğrulandı; sınırlı canlı örnek** | Backend CI: 189 test geçti. Live smoke test izolasyonlu SQLite üzerinde ilgili aday kaydetme akışını doğruladı. Son VPS taramasında 1 ilgili kayıt mevcut, yeni kayıt 0 (önceden kayıtlı). |
-| iOS build | **Doğrulandı — simulator** | iOS Prototype Build başarılı (`157a1fb9884e6789c5db5cd42d8004698d6a0992`). Main bu commit'ten 2 backend/workflow odaklı commit ileride; compare çıktısında iOS dosyası değişmemiş. Fiziksel cihaz E2E doğrulanmadı. |
-| iOS ↔ canlı API E2E | **Doğrulanmadı** | iOS prototipi HTTPS health ve notice API çağrısı yapacak şekilde; gerçek kullanıcı/cihaz üzerinden canlı akış teyidi yok. Demo giriş gerçek kimlik doğrulaması değil. |
-| Telegram | **Konfigürasyon doğrulandı; E2E/read receipt sınırlı** | Son canlı scan logu Telegram configured=true; outbox pending=0, failed=0, sent=1 (önceki teslim kaydı). Bu log gerçek kullanıcının mesajı gördüğünü veya iOS bildiriminin uçtan uca çalıştığını kanıtlamaz. |
-| Deploy / HTTPS | **Doğrulandı (son deploy kaydı)** | VPS deploy başarılı; public HTTPS health, SHA, 3 SQLite kontrolü ve Certbot renewal dry-run başarılı. |
-| Türkiye geneli kaynak kapsamı | **Açık / Faz 1'in en büyük eksiği** | Henüz 3 canlı üretim tarayıcısı. Ulusal, özel, belediye, diğer üniversite/şehir hastaneleri ve kurumlar için katalog girdileri ile çalışan adapter'lar birbirinden ayrılmalı. |
+| API, backend ve depolama | **Doğrulandı (son başarılı deploy)** | Deploy #111, `fb11f8411d5fa18e43f68813f3a7ebae8d4c72d8` için public HTTPS health `ok`, primary/ingestion/scan-ledger DB `ok`, deployment SHA doğrulandı. Daha yeni #112, 6738 kod commit'inde deploy doğrulamasını yürütüyor. |
+| Çalışan kaynaklar ve katalog ayrımı | **Kısmi — 3 üretim kaynak adapter'ı** | KHGM Merkezi Satın Alma, DMO ve Pamukkale Üniversitesi Hastane Satın Alma. Target/registry entries canlı adapter veya başarılı scan sayılmaz. |
+| İlgililik, dedup ve kalıcı kayıt | **CI ve canlı örnek doğrulandı** | Backend CI #416: 196 test geçti. Son üretim taramasında 1 KHGM ilgili kayıt döndü, yeni kayıt 0, kayıt değişmedi. Official smoke #26 izolasyonlu DB'de 1 ilgili KHGM adayını kaydetti. |
+| iOS build | **Doğrulandı — simulator** | iOS build #12, commit `157a1fb9884e6789c5db5cd42d8004698d6a0992` başarılı. Bu commit ile 6738 arasındaki compare iOS dosyası değişikliği göstermiyor. Fiziksel cihaz E2E yok. |
+| iOS ↔ canlı API E2E | **Doğrulanmadı** | Gerçek iPhone, pagination/search, link açma, kullanıcı oturumu ve hata durumları test edilmedi. Demo oturum gerçek kimlik doğrulaması değil. |
+| Telegram | **Konfigürasyon doğrulandı; E2E/read receipt sınırlı** | Son üretim outbox: pending 0, failed 0, sent 1 önceki kayıt. Bu, kullanıcı okuma/aksiyon veya iOS E2E kanıtı değildir. |
+| Deploy / HTTPS | **Doğrulandı (fb commit); 673 deploy bekliyor** | #111 deploy, HTTPS health, 3 DB kontrolü, SHA ve Certbot dry-run doğruladı. #112 (6738) deploy step'i snapshot anında sürüyor. |
+| Türkiye geneli kaynak kapsamı | **Açık — MVP kapsam eksiği** | Üretimde yalnız 3 canlı kaynak. EKAP, ilan.gov.tr, Resmî Gazete, KİK, USHAŞ, TİKA, Cumhurbaşkanlığı, Kızılay, belediyeler, şehir hastaneleri, vakıf/özel hastaneler ve diğer kurumların tamamı aktif taranmıyor. |
 
-## Son canlı üretim taraması
+## Son üretim taraması
 
-Workflow: [Five-minute live collection run #23](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46199725154) — 28 Kasım 2026, 23:03 UTC.
+[Five-minute live collection #30](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004419) — 29 Kasım 2026, 02:42:05 UTC (05:42 TRT). VPS üzerinde:
 
-- KHGM Merkezi Satın Alma: success, 187 link, 1 ilgili, 0 yeni.
+- KHGM Merkezi Satın Alma: success, 187 link, 1 ilgili, 0 yeni, 1 unchanged.
 - DMO: success, 86 link, 0 ilgili.
-- Pamukkale Üniversitesi Hastane Satın Alma: success, 151 link, 0 ilgili.
-- Ledger: 3 kaynak, 3 success.
-- API: 1 öncelikli kayıt döndü.
-- Telegram: configured; pending 0, failed 0.
+- Pamukkale Üniversitesi: success, 151 link, 0 ilgili.
+- Scan ledger: 3 kaynak, 3 success.
+- Priority API: 1 kayıt.
+- Telegram configured; pending 0, failed 0; dispatch 0 yeni gönderim.
 
-## Son resmi kaynak smoke testi
+## Son official source smoke
 
-[Official source live smoke run #23](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46197659279) başarılı (CI probe; VPS sürekli taraması ile karıştırılmamalı):
+[Official source smoke #26](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004423) başarılı; izolasyonlu CI DB:
 
 | Kaynak | Son smoke sonucu | Not |
 |---|---|---|
-| KHGM Merkezi Satın Alma | Başarılı; 187 link; 1 ilgili | Adayı izole test DB'ye kaydetti |
-| DMO | Başarılı; 86 link; 0 ilgili | Erişim/test başarılı, örneklemde ilgili aday yok |
-| PAÜ Hastane Satın Alma | Başarılı; 151 link; 0 ilgili | Erişim/test başarılı, örneklemde ilgili aday yok |
-| Kızılay | Başarılı; 28 link; 0 ilgili | Smoke probe; üretim aktif tarama listesinde değil |
-| KHGM Supply | Adapter missing/invalid | Endpoint/configuration review gerekir; probe request yapılmadı |
-| Dokuz Eylül | Error | Tekrar doğrulama ve adapter review gerekir |
-| EKAP | Error | Erişim/adapter engeli; bypass yok |
+| KHGM Merkezi Satın Alma | success; 187 link; 1 ilgili; 1 new | CI DB'ye aday kaydedildi, üretim DB'si değil |
+| DMO | success; 86 link; 0 ilgili | İlgili aday yok |
+| PAÜ Hastane Satın Alma | success; 151 link; 0 ilgili | İlgili aday yok |
+| Kızılay | success; 28 link; 0 ilgili | Probe; üretim allowlist'te değil |
+| KHGM Supply | adapter missing/invalid | Adapter/config review gerekli |
+| Dokuz Eylül | error | Tekrar doğrulama gerekli |
+| EKAP | error | Erişim/adapter engeli; bypass yok |
 
-## CI ve deployment kayıtları
+## CI / deploy
 
-- Backend tests: [run #405](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46197659175) — **189 passed**, 3 warning.
-- Deploy VPS: [run #102](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46197659215) — test ve deploy başarılı; HTTPS health ve SHA doğrulandı.
-- Five-minute live collection: [run #23](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46199725154) — başarılı.
-- iOS simulator build: [run #23](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46186520768) — `BUILD SUCCEEDED`.
+- Backend tests [#416](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46217004420): **196 passed, 3 warnings**; operational scripts ve Docker build başarılı.
+- Deploy [#111](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46216316069): SHA `fb11f8411d5fa18e43f68813f3a7ebae8d4c72d8` başarıyla deploy edildi; public HTTPS health/DB/SHA doğrulandı.
+- Deploy #112: kod commit `6738eef2`; test başarılı, deploy/health doğrulaması snapshot anında sürüyor.
+- iOS build #12: `BUILD SUCCEEDED`; simulator, fiziksel cihaz değil.
 
-## Faz 1 için kalan gerçek blocker / kapsam
+## Kaynak kapsamı genişlemesi (katalog / discovery only)
 
-1. **Kaynak kapsaması:** 3 canlı kaynak MVP'nin Türkiye geneli hedefini karşılamıyor. EKAP, ilan.gov.tr, Resmî Gazete, KİK, USHAŞ, TİKA, Cumhurbaşkanlığı, belediyeler, Kızılay, şehir hastaneleri ve diğer üniversiteler için endpoint/adapter/erişim doğrulaması ve aktif tarama planı sürmeli.
-2. **iOS E2E:** Gerçek cihazda HTTPS API, notice list, pagination/search, link açma ve bağlantı hatası test edilmeli.
-3. **Kimlik doğrulama:** Demo login placeholder; gerçek kullanıcı/rol sistemi Faz 1 teslimi olarak kabul edilmemeli.
-4. **Bildirim E2E:** Gerçek yeni/önemli ilan üzerinde Telegram mesajı, kullanıcı callback'i ve (uygulama içi) açılış/aksiyon zinciri doğrulanmalı. Telegram teslimi read receipt değildir.
-5. **Kaynak relevansı:** Canlı ilan örneklemi az; yanlış pozitif/negatif performansı gerçek veri üzerinde ölçülmeli.
+Private target API inventory şimdi 35 hedef içeriyor: 7 göz hastanesi/merkezi, 11 özel hastane grubu ve 17 vakıf üniversitesi sağlık hedefi. Alias arama planları eklendi; Güven, Hisar, Bayındır ve Koru grupları ile Başkent, Bezmiâlem/Vakıf Gureba, Yeditepe, Koç, Acıbadem, Medipol, Biruni, İstinye, Lokman Hekim, Aydın, Okan, Maltepe, Nuh Naci Yazgan, TOBB ETÜ, Ufuk, KTO Karatay ve Demiroğlu Bilim hedefleri kapsama alındı. Tüm bu hedefler `procurement_channel_unverified`; aktif adapter veya tarama iddiası yok.
 
-## Faz 2 — kapsam dışında, roadmap'e kayıtlı
+Source coverage audit artık allowlist'i process environment, backend/.env veya setup defaults üzerinden okuyabiliyor; runtime-configured ve catalog-only ayrımı korunuyor.
 
-Yönetici kontrollü manuel dağıtım: ilan önce yönetici ekranına gelir; otomatik saha dağıtımı yok. Yönetici bölge/personel seçip onayla gönderir, bekletir veya atlar. Telegram + iPhone; uygulama içi açılış, buton aksiyonları, zaman ve satış pipeline kayıtları. Faz 1 kapsamını büyütmemeli.
+## Faz 1 için kalan blocker / kapsam
+
+1. **Kaynak kapsamı:** 3 üretim adapter'ı Türkiye geneli kamu/özel alım hedefini karşılamıyor; erişim/adapter doğrulaması ve tarama kapsamı genişletilmeli.
+2. **iOS E2E:** Gerçek cihaz üzerinde HTTPS, ilan listesi, arama/pagination, bağlantı hataları ve kaynak linkleri test edilmeli.
+3. **Kimlik doğrulama:** Demo login gerçek kullanıcı/rol sistemi değil.
+4. **Bildirim E2E:** Yeni/önemli ilan üzerinde Telegram teslim, iOS aksiyon ve kullanıcı okuma zinciri doğrulanmalı; read receipt mevcut değil.
+5. **Relevans:** Canlı örneklem sınırlı; false positive/negative ölçümü devam etmeli.
+6. **Güvenlik/hardening:** Rate limiting, read endpoint erişim politikası, Swagger kısıtlaması, CORS, backup/restore ve gerçek auth/authorization tamamlanmalı.
+
+## Faz 2 — kapsam dışında
+
+Yönetici kontrollü manuel dağıtım: ilan yönetici ekranında seçilip onaylanmadan saha personeline otomatik gönderim yapılmaz. Telegram+iPhone; uygulama içi açılış/aksiyon kayıtları. Faz 1 kapsamı büyütülmemeli.
 
 ## Teslim kararı
 
-**Faz 1, şu an “tamamlandı” olarak işaretlenemez.** Backend, depolama, 3 kaynaklı canlı tarama, test suite, VPS deploy ve simulator build doğrulanmış. Türkiye geneli kaynak kapsaması, iOS canlı E2E, gerçek kullanıcı kimlik doğrulaması ve bildirim E2E henüz tamamlanmış/kanıtlanmış değil.
+**Faz 1 tamamlandı olarak işaretlenemez.** Backend CI, dedup/filter/persistence, 3 kaynaklı live collection, Telegram konfigürasyonu, VPS health ve simulator build doğrulanmıştır. Türkiye geneli kaynak kapsaması, fiziksel iPhone E2E, gerçek kullanıcı authentication ve notification/read-receipt E2E açık kalmaktadır.
