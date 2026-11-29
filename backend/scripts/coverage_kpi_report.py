@@ -135,6 +135,11 @@ def main():
     print("\nBy requested source category:")
     for group,counts in sorted(s["by_report_group"].items()):
         print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))
+    print(f"\nRecorded failures: {s['latest_scan_failed']} | not recorded: {s['not_recorded']} | configured but unscanned: {len(s['configured_unscanned'])}")
+    for item in s["failure_sources"]:
+        print(f"  FAIL {item['key']} ({item['status']}): {item['message'] or 'no failure message recorded'}")
+    for item in s["configured_unscanned"]:
+        print(f"  UNRECORDED {item['key']}: configured but no scan-ledger entry")
     print("\nLegacy registry groups:")
     for group,counts in sorted(s["by_group"].items()):
         print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))
