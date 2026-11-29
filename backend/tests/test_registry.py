@@ -11,6 +11,13 @@ def test_aggregators_are_not_official_sources():
     assert get_source("ihaletara").official is False
     assert get_source("ihale365").official is False
 
+def test_kizilay_has_reviewed_public_html_adapter():
+    source = get_source("kizilay")
+    assert source is not None
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "official_html"
+    assert source.enabled is False
+
 def test_group_filter():
     assert all(source.source_group == "international" for source in list_sources("international"))
 

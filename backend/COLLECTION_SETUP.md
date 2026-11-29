@@ -2,13 +2,14 @@
 
 Collection is opt-in: a source must be listed in `GOZ_IHALE_ENABLED_SOURCE_KEYS` and have an explicitly configured adapter. Do not enable an unreviewed source. The adapters reject non-HTTPS, credentials, fragments, non-public IP addresses and redirects, and cap downloaded content. These checks are defense-in-depth, not a substitute for server isolation and connection-time IP pinning.
 
-## Fast-start: official KHGM, DMO and Pamukkale HTML listings
+## Fast-start: official KHGM, DMO, Pamukkale and Kızılay HTML listings
 
-The three reviewed public listing pages are:
+The four reviewed public listing pages are:
 
 - KHGM Central Purchasing: `https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html`
 - DMO: `https://www.dmo.gov.tr/Ihale/Liste?type=1`
 - Pamukkale University Hospital: `https://www.pau.edu.tr/ihale/tr`
+- Türk Kızılay: `https://www.kizilay.org.tr/IhaleIlanlari`
 
 For a VPS, run from the backend folder:
 
@@ -16,7 +17,7 @@ For a VPS, run from the backend folder:
 bash scripts/enable_live_collection.sh
 ```
 
-The helper writes the three source allowlist values and the exact listing URLs to `.env`, generates a write token if none exists, rebuilds the API, runs all three scans, and reports the scan ledger. It preserves other .env entries. The API stays bound to loopback. When root and an active cron service are available, it installs a separate weekday 09:00/17:00 Europe/Istanbul schedule. It does not automatically skip Turkish public holidays.
+The helper writes the four source allowlist values and the exact listing URLs to `.env`, generates a write token if none exists, rebuilds the API, runs all four scans, and reports the scan ledger. It preserves other .env entries. The API stays bound to loopback. When root and an active cron service are available, it installs a separate weekday 09:00/17:00 Europe/Istanbul schedule. It does not automatically skip Turkish public holidays.
 
 ## RSS/Atom sources
 
@@ -62,6 +63,7 @@ The latest completed probe at [GitHub Actions run 46112337925](https://github.co
 - EKAP: probe failed; keep disabled.
 - Dokuz Eylül: network probe failed; keep disabled.
 - KHGM Supply: adapter/configuration missing or invalid; keep disabled.
+- Kızılay: isolated HTML smoke test fetched 28 links; production scan verification follows activation.
 
 ## Optional Telegram alert delivery
 

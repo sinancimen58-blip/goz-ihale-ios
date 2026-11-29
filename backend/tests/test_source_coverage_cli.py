@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
-BASELINE = "khgm_central_notices,dmo,pau_hospital_purchase"
+BASELINE = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay"
 
 def test_source_coverage_audit_cli_runs_from_backend_directory():
     env = os.environ.copy()
@@ -18,6 +18,6 @@ def test_source_coverage_audit_cli_runs_from_backend_directory():
         env=env,
     )
     assert result.returncode == 0, result.stderr
-    assert "Runtime-configured: 3" in result.stdout
+    assert "Runtime-configured: 4" in result.stdout
     assert "Catalog-only:" in result.stdout
     assert "does not prove successful scans" in result.stdout

@@ -17,7 +17,7 @@ The audit is metadata-only and makes no HTTP requests. The runtime allowlist is 
 - **catalog-only**: source is not in the runtime allowlist
 - **successful scan**: the latest ledger record is successful (reported separately)
 
-The CLI reports keys missing from the registry and exits non-zero for that mismatch. It does not prove that a source adapter is constructed, that the page is publicly accessible, or that a scan succeeded. Verify those separately in `/api/sources`, `/api/scan-summary`, the scan ledger, and the official-source/live-collection workflow. Review endpoint, terms, access, rate limits, adapter fit and filtering before enabling any source. The Istanbul University Piyasa Araştırma portal is now included as a catalog-only discovery target (public listings include medical-material requests); its adapter and scan remain unverified.
+The CLI reports keys missing from the registry and exits non-zero for that mismatch. It does not prove that a source adapter is constructed, that the page is publicly accessible, or that a scan succeeded. Verify those separately in `/api/sources`, `/api/scan-summary`, the scan ledger, and the official-source/live-collection workflow. Review endpoint, terms, access, rate limits, adapter fit and filtering before enabling any source. The Istanbul University Piyasa Araştırma portal is now included as a catalog-only discovery target (public listings include medical-material requests); its adapter and scan remain unverified. Kızılay is configured with the reviewed generic HTML adapter following a successful 28-link public smoke probe; production scan verification is pending the deployment run.
 
 ## Institution aliases and deduplication
 
@@ -31,5 +31,6 @@ The audit columns do not imply that an institution is actively scanned. Only the
 - **Sivas Cumhuriyet Üniversitesi CÜBAP:** public purchase/approximate-cost announcement listing verified; no live scan.
 - **Hacettepe Üniversitesi Hastaneleri:** public purchasing information page verified; it directs purchasing to EKAP rather than a separate notice list.
 - **Çukurova Üniversitesi:** official archive link found, but direct page fetch was unreachable; status remains not_verified.
+- **Türk Kızılay:** public smoke probe fetched 28 links; adapter is now configured for live deployment verification.
 
 These four entries are catalogued and disabled. Public access is not equivalent to an active adapter or a successful scan.

@@ -1,4 +1,4 @@
-"""Idempotent server .env setup for three reviewed official HTML sources."""
+"""Idempotent server .env setup for four reviewed official HTML sources."""
 from pathlib import Path
 import secrets
 import subprocess
@@ -6,11 +6,12 @@ import subprocess
 VALUES = {
     "GOZ_IHALE_PORT": "8000",
     "GOZ_IHALE_DEPLOYED_SHA": "unknown",
-    "GOZ_IHALE_ENABLED_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase",
+    "GOZ_IHALE_ENABLED_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase,kizilay",
     "GOZ_IHALE_HTML_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase",
     "GOZ_IHALE_HTML_PAGE_KHGM_CENTRAL_NOTICES": "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html",
     "GOZ_IHALE_HTML_PAGE_DMO": "https://www.dmo.gov.tr/Ihale/Liste?type=1",
     "GOZ_IHALE_HTML_PAGE_PAU_HOSPITAL_PURCHASE": "https://www.pau.edu.tr/ihale/tr",
+    "GOZ_IHALE_HTML_PAGE_KIZILAY": "https://www.kizilay.org.tr/IhaleIlanlari",
 }
 
 TOKEN_KEY = "GOZ_IHALE_API_WRITE_TOKEN"
@@ -68,7 +69,7 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         deployment_sha = "unknown"
     generated = configure_env_file(path, deployment_sha=deployment_sha)
-    print(f"Configured {path} for KHGM central notices, DMO and Pamukkale University Hospital.")
+    print(f"Configured {path} for KHGM central notices, DMO, Pamukkale University Hospital and Kızılay.")
     print("Write token generated." if generated else "Existing write token preserved.")
 
 if __name__ == "__main__":

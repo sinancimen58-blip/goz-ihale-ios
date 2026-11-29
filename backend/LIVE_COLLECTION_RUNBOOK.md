@@ -1,6 +1,6 @@
 # Live-source activation on the VPS
 
-The collector is opt-in. This helper configures three reviewed official HTML sources: KHGM central notices, DMO, and Pamukkale University Hospital procurement listings. It preserves unrelated .env entries, generates a write token if none exists, rebuilds Docker Compose and runs all three scans.
+The collector is opt-in. This helper configures four reviewed official HTML sources: KHGM central notices, DMO, Pamukkale University Hospital procurement listings, and Türk Kızılay. It preserves unrelated .env entries, generates a write token if none exists, rebuilds Docker Compose and runs all three scans.
 
 From the repository backend folder on the VPS:
 

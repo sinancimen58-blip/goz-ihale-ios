@@ -1,7 +1,7 @@
 from pathlib import Path
 from app.collector import live_config
 
-def test_configure_env_file_adds_three_reviewed_sources_and_preserves_token(tmp_path):
+def test_configure_env_file_adds_four_reviewed_sources_and_preserves_token(tmp_path):
     env=tmp_path/".env"
     env.write_text("CUSTOM=value\nGOZ_IHALE_API_WRITE_TOKEN=existing-token\nGOZ_IHALE_PORT=9000\n",encoding="utf-8")
     generated=live_config.configure_env_file(env)
@@ -11,9 +11,10 @@ def test_configure_env_file_adds_three_reviewed_sources_and_preserves_token(tmp_
     assert values["CUSTOM"]=="value"
     assert values["GOZ_IHALE_API_WRITE_TOKEN"]=="existing-token"
     assert values["GOZ_IHALE_PORT"]=="9000"
-    assert values["GOZ_IHALE_ENABLED_SOURCE_KEYS"]=="khgm_central_notices,dmo,pau_hospital_purchase"
+    assert values["GOZ_IHALE_ENABLED_SOURCE_KEYS"]=="khgm_central_notices,dmo,pau_hospital_purchase,kizilay"
     assert values["GOZ_IHALE_HTML_SOURCE_KEYS"]==values["GOZ_IHALE_ENABLED_SOURCE_KEYS"]
     assert values["GOZ_IHALE_HTML_PAGE_PAU_HOSPITAL_PURCHASE"]=="https://www.pau.edu.tr/ihale/tr"
+    assert values["GOZ_IHALE_HTML_PAGE_KIZILAY"]=="https://www.kizilay.org.tr/IhaleIlanlari"
 
 def test_configure_env_file_generates_token_when_missing(tmp_path):
     env=tmp_path/".env"
