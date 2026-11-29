@@ -71,7 +71,7 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         deployment_sha = "unknown"
     generated = configure_env_file(path, deployment_sha=deployment_sha)
-    print(f"Configured {path} for KHGM central notices, DMO, Pamukkale University Hospital and Kızılay.")
+    print(f"Configured {path} for KHGM, DMO, Pamukkale University Hospital, Kızılay, Bezmialem and Yeni Yüzyıl.")
     print("Write token generated." if generated else "Existing write token preserved.")
 
 if __name__ == "__main__":
