@@ -11,6 +11,7 @@ This discovery log records evidence separately from adapter and scan status. It 
 | `firat_hospital_purchase` | Fırat Üniversitesi Hastane Döner Sermaye | Official unit page confirms hospital purchasing, tender and direct-purchase units: https://donersermy.firat.edu.tr/calisanlarimiz.aspx . An ophthalmology direct-price research sheet is archived at https://donersermy.firat.edu/dosyalar/G%C3%96Z%20HASTALIKLARI%201215%20SONU%C3%87.pdf . The tender listing page probe timed out. | Catalog-only; listing endpoint not verified |
 | `medipol_university_procurement` | İstanbul Medipol Üniversitesi İhale ve Tedarik Yönetim Ofisi | Official tender announcements include medical-equipment acquisitions; example: https://www.medipol.edu.tr/duyurular/fizik-tedavi-cihazlari-alimi-ihale-ilani-1 . A stable procurement listing endpoint has not been verified. | Catalog-only; endpoint/adapter unverified |
 | `acibadem_university_purchase` | Acıbadem Mehmet Ali Aydınlar Üniversitesi Satın Alma | Official public tender announcement for biomedical device acquisition: https://www.acibadem.edu.tr/duyurular/2025-02-biyomedikal-cihaz-mal-alimi-ihalesi . The archive/index and adapter behavior remain unverified. | Public evidence verified; adapter not implemented |
+| `koc_university_hospital_procurement` | Koç Üniversitesi Hastanesi Online İhale Platformu | Official public online tender portal: https://ois.kuh.ku.edu.tr/ ; recent medical-gas notices are visible in public discovery. | Public evidence verified; adapter not implemented |
 
 ## Private-sector discovery aid
 
