@@ -12,7 +12,7 @@ Requirements: Docker and Docker Compose.
 
 ## Source configuration
 
-Enable only reviewed source keys and adapter URLs. The default setup script configures the three currently verified production sources (KHGM central notices, DMO and Pamukkale University Hospital). The registry and target inventories are broader than the live allowlist; catalog-only targets must not be counted as active scans.
+Enable only reviewed source keys and adapter URLs. The current VPS activation helper configures six reviewed official HTML listings: KHGM central notices, DMO, Pamukkale University Hospital, Türk Kızılay, Bezmialem and İstanbul Yeni Yüzyıl. Post-deploy verification must check both newly added sources separately; catalog-only targets must not be counted as active scans.
 
 ## Production deployment
 
