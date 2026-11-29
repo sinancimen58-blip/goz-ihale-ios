@@ -85,3 +85,12 @@ Araştırma listesi YÖK vakıf üniversiteleri listeleri, üniversitelerin resm
 ## 29 Kasım 2026 — resmi sayfa doğrulama notları
 
 - **Bezmialem Vakıf Üniversitesi:** İhale sayfası ve sayfa menüsündeki 2026 ihale numaraları kamuya açık olarak doğrulandı. Örnek sayfa: https://bezmialem.edu.tr/tr/Sayfalar/ihaleler/BVU2026037.aspx. Bu, public-page verification'dır; canlı adapter/tarama başarısı değildir.
+
+
+## 29 Kasım 2026 — vakıf üniversitesi satın alma kaynakları
+
+- **İstanbul Yeni Yüzyıl Üniversitesi E-İhale:** https://ihale.yeniyuzyil.edu.tr/ — ana ilan listesi doğrudan public olarak fetch edildi; açık ilanların detay linkleri mevcut. İhale dokümanlarının bazıları login/ücret/tedarikçi koşulları gerektirebilir; yalnız public ilan listesi verified, adapter ve tarama yok.
+- **İzmir Tınaztepe Üniversitesi:** https://tinaztepe.edu.tr/satin-alma-ve-ambar-birimi — resmî satın alma birimi sayfası ve bir public ilan sayfası doğrudan fetch edildi; adapter/tarama yok.
+- **İstanbul Atlas Üniversitesi:** https://www.atlas.edu.tr/genel-sekreterlik-ve-idari-birimler — arama sonucu satın alma duyuruları linkini gösterdi; doğrudan fetch zaman aşımına uğradı. public access not_verified olarak kalır.
+
+Bu üç hedef source registry/catalog ve özel hedef listesine eklendi; hiçbirisi canlı allowlist'e alınmadı. Alias/fingerprint eşlemesi test edildi. Atlas erişimi başarısız olarak kaydedildi, bypass denenmedi.

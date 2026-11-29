@@ -58,6 +58,10 @@ SOURCES = [
     SourceDefinition("ihale365", "İhale365", "aggregator", "https://ihale365.com/", official=False, notes="Discovery aid only; verify at original publisher"),
     SourceDefinition("mlp_care_ihale", "MLP Care Tedarik İhale Duyuruları", "private_hospital_group", "https://tedarik.mlpcare.com/tender-announcements", notes="Medical Park’s official page links to this endpoint; direct public fetch timed out on 2026-11-29. Catalog only; accessibility review required before activation."),
 ]
+    SourceDefinition("yeniyuzyil_eihale", "İstanbul Yeni Yüzyıl Üniversitesi E-İhale", "foundation_university_hospital", "https://ihale.yeniyuzyil.edu.tr/", notes="Public notice list fetched and verified 2026-11-29; some tender documents may require login/purchase; adapter and scan not verified.", public_access_status="verified"),
+    SourceDefinition("tinaztepe_purchase", "İzmir Tınaztepe Üniversitesi Satın Alma ve Ambar Birimi", "foundation_university_hospital", "https://tinaztepe.edu.tr/satin-alma-ve-ambar-birimi", notes="Official purchase-unit page and a public notice page fetched 2026-11-29; no adapter or scan.", public_access_status="verified"),
+    SourceDefinition("atlas_purchase", "İstanbul Atlas Üniversitesi Satın Alma Duyuruları", "foundation_university_hospital", "https://www.atlas.edu.tr/genel-sekreterlik-ve-idari-birimler", notes="Search discovery linked to purchasing announcements; direct page timed out 2026-11-29; public access remains unverified."),
+
 
 def list_sources(group: str | None = None):
     return [s for s in SOURCES if group is None or s.source_group == group]

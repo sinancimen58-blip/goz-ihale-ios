@@ -27,3 +27,14 @@ def test_curated_institution_aliases_share_fallback_identity():
     right = fingerprint_notice("OCT alımı", canonical, "2026-11-29")
     assert left == right
     assert notice_match_keys({"title":"OCT alımı", "institution":"Vakıf Gureba", "publication_date":"2026-11-29"}) == notice_match_keys({"title":"OCT alımı", "institution":canonical, "publication_date":"2026-11-29"})
+
+
+def test_new_foundation_aliases_canonicalize_and_dedupe():
+    cases=[
+        ("Yeni Yüzyıl Üniversitesi","İstanbul Yeni Yüzyıl Üniversitesi Gaziosmanpaşa Hastanesi"),
+        ("Tınaztepe Sağlık Grubu","İzmir Tınaztepe Üniversitesi Hastaneleri"),
+        ("Atlas Üniversitesi","İstanbul Atlas Üniversitesi Hastaneleri"),
+    ]
+    for alias,canonical in cases:
+        assert canonicalize_institution(alias) == canonical
+        assert fingerprint_notice("OCT alımı",alias,"2026-11-29") == fingerprint_notice("OCT alımı",canonical,"2026-11-29")

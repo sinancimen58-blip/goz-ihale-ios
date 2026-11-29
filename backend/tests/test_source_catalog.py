@@ -43,3 +43,18 @@ def test_researched_university_and_foundation_sources_are_catalogued():
     registry = {source.key: source for source in list_sources()}
     assert keys <= registry.keys()
     assert all(registry[key].enabled is False for key in keys)
+
+
+def test_new_foundation_procurement_channels_are_catalogued_but_disabled():
+    keys={"yeniyuzyil_eihale","tinaztepe_purchase","atlas_purchase"}
+    by_key={source.key:source for source in SOURCES}
+    assert keys <= by_key.keys()
+    assert by_key["yeniyuzyil_eihale"].url == "https://ihale.yeniyuzyil.edu.tr/"
+    assert by_key["tinaztepe_purchase"].url == "https://tinaztepe.edu.tr/satin-alma-ve-ambar-birimi"
+    assert by_key["atlas_purchase"].url == "https://www.atlas.edu.tr/genel-sekreterlik-ve-idari-birimler"
+    registry={source.key:source for source in list_sources()}
+    assert keys <= registry.keys()
+    assert registry["yeniyuzyil_eihale"].public_access_status == "verified"
+    assert registry["tinaztepe_purchase"].public_access_status == "verified"
+    assert registry["atlas_purchase"].public_access_status == "not_verified"
+    assert all(registry[key].enabled is False and registry[key].adapter_kind == "none" for key in keys)

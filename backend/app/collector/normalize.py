@@ -37,6 +37,15 @@ INSTITUTION_ALIASES = {
     "Dünya Göz": "Dünyagöz Hastaneler Grubu",
     "Dünyagöz": "Dünyagöz Hastaneler Grubu",
     "Dünyagöz Göz Hastaneleri": "Dünyagöz Hastaneler Grubu",
+    "İstanbul Yeni Yüzyıl Üniversitesi": "İstanbul Yeni Yüzyıl Üniversitesi Gaziosmanpaşa Hastanesi",
+    "Yeni Yüzyıl Üniversitesi": "İstanbul Yeni Yüzyıl Üniversitesi Gaziosmanpaşa Hastanesi",
+    "Gaziosmanpaşa Hastanesi": "İstanbul Yeni Yüzyıl Üniversitesi Gaziosmanpaşa Hastanesi",
+    "İzmir Tınaztepe Üniversitesi": "İzmir Tınaztepe Üniversitesi Hastaneleri",
+    "Tınaztepe Üniversitesi Hastanesi": "İzmir Tınaztepe Üniversitesi Hastaneleri",
+    "Tınaztepe Sağlık Grubu": "İzmir Tınaztepe Üniversitesi Hastaneleri",
+    "İstanbul Atlas Üniversitesi": "İstanbul Atlas Üniversitesi Hastaneleri",
+    "Atlas Üniversitesi": "İstanbul Atlas Üniversitesi Hastaneleri",
+    "Atlas Üniversitesi Hastanesi": "İstanbul Atlas Üniversitesi Hastaneleri",
 }
 _ALIAS_LOOKUP = {normalize_text(alias): canonical for alias, canonical in INSTITUTION_ALIASES.items()}
 

@@ -41,6 +41,10 @@ SOURCES = [
  Source("presidency_support","Cumhurbaşkanlığı destek hizmetleri","https://www.tccb.gov.tr/","agency",True,"Official entry point; procurement-specific endpoint not verified."),
 ]
 
+ Source("yeniyuzyil_eihale","İstanbul Yeni Yüzyıl Üniversitesi E-İhale","https://ihale.yeniyuzyil.edu.tr/","foundation_university_hospital",True,"Public notice list fetched and verified 2026-11-29; some tender documents may require login/purchase; adapter and scan not verified."),
+ Source("tinaztepe_purchase","İzmir Tınaztepe Üniversitesi Satın Alma ve Ambar Birimi","https://tinaztepe.edu.tr/satin-alma-ve-ambar-birimi","foundation_university_hospital",True,"Official purchase-unit page and a public notice page fetched 2026-11-29; no adapter or scan."),
+ Source("atlas_purchase","İstanbul Atlas Üniversitesi Satın Alma Duyuruları","https://www.atlas.edu.tr/genel-sekreterlik-ve-idari-birimler","foundation_university_hospital",True,"Search discovery linked to purchasing announcements; direct page timed out 2026-11-29; public access remains unverified."),
+
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
 # universities, provincial directorates, city hospitals and municipalities).
 AGGREGATORS = [
