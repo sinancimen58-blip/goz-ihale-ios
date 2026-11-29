@@ -12,6 +12,10 @@ This discovery log records evidence separately from adapter and scan status. It 
 | `medipol_university_procurement` | İstanbul Medipol Üniversitesi İhale ve Tedarik Yönetim Ofisi | Official tender announcements include medical-equipment acquisitions; example: https://www.medipol.edu.tr/duyurular/fizik-tedavi-cihazlari-alimi-ihale-ilani-1 . A stable procurement listing endpoint has not been verified. | Catalog-only; endpoint/adapter unverified |
 | `acibadem_university_purchase` | Acıbadem Mehmet Ali Aydınlar Üniversitesi Satın Alma | Official public tender announcement for biomedical device acquisition: https://www.acibadem.edu.tr/duyurular/2025-02-biyomedikal-cihaz-mal-alimi-ihalesi . The archive/index and adapter behavior remain unverified. | Public evidence verified; adapter not implemented |
 
+## Private-sector discovery aid
+
+- `medicalzone` is catalogued as a non-official aggregator. Its public landing page advertises medical/dental purchasing requests, but the institution identities and detailed tender listings are gated behind registration. Do not count it as a hospital procurement portal or rely on its notices without verifying the original publisher.
+
 ## Independent/private eye-care institution discovery backlog
 
 These are institution targets, **not** verified procurement-source records and must not be included in source-portal KPI totals until a purchasing channel is located and checked:
