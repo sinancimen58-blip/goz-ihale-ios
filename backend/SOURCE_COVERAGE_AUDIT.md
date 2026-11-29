@@ -6,9 +6,9 @@ Run from the backend directory:
 python scripts/source_coverage_audit.py
 ```
 
-The audit is deliberately metadata-only and does not make HTTP requests. It separates:
+The audit is metadata-only and makes no HTTP requests. The runtime allowlist is read from the process environment, then `backend/.env`, then the deployment setup defaults. It separates:
 
-- **runtime-configured**: a key in the deployment's reviewed source allowlist
-- **catalog-only**: a source in the registry but not enabled for runtime collection
+- **runtime-configured**: a key present in the source allowlist
+- **catalog-only**: a registry entry not in the allowlist
 
-Neither status means a scan succeeded. Confirm scan health, fetched/relevant/new counts and timestamps in the source scan ledger or the live-collection workflow. The CLI exits non-zero if a runtime key is missing from the source registry. Do not expand the production allowlist without reviewing the endpoint, access conditions, rate limits, adapter fit and relevant-notice filtering.
+The CLI reports keys missing from the registry and exits non-zero for that mismatch. It does not prove that a source adapter is constructed, that the page is publicly accessible, or that a scan succeeded. Verify those separately in `/api/sources`, `/api/scan-summary`, the scan ledger, and the official-source/live-collection workflow. Review endpoint, terms, access, rate limits, adapter fit and filtering before enabling any source.

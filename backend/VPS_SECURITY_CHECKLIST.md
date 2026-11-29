@@ -1,47 +1,58 @@
 # VPS Deployment and Security Checklist
 
-This checklist is for the GozIhale FastAPI prototype running on an Ubuntu VPS behind Nginx.
+This checklist applies to the Gözİhale FastAPI prototype deployed on an Ubuntu VPS behind Nginx.
 
-## Current status and limitations
-- API is a development prototype; demo records may be returned.
-- Live procurement collection is not yet validated or enabled.
-- No production authentication has been audited.
-- Do not use the API for sensitive or critical decisions until hardening and source validation are complete.
+## Verified deployment baseline (29 November 2026)
 
-## Docker port binding
-On a VPS behind Nginx, bind the API only to loopback:
+- Production VPS deployment and public HTTPS health verification succeeded on commit `92319a2e93f4fa7ce29ac7d636c4423ecdbbe2e4` (workflow Deploy VPS #110). A newer main commit was in the deployment queue at the snapshot time.
+- Health check returned `status=ok`; primary, ingestion and scan-ledger SQLite checks were `ok`; the deployment SHA was stamped and verified.
+- Three production HTML sources are enabled: KHGM Central Purchasing, DMO and Pamukkale University Hospital. The deployment scan recorded 187, 86 and 151 fetched links respectively; one relevant KHGM candidate was unchanged.
+- Telegram credentials were confirmed configured; the latest recorded outbox state was 0 pending, 0 failed and 1 previously sent item. A Telegram send does not prove user-read or iOS E2E.
+- API port 8000 is bound to loopback behind Nginx; HTTPS and Certbot renewal dry-run were verified.
+- The iOS simulator build has passed in CI. A real iPhone session, live iOS/API E2E, and production authentication remain unverified.
+- The active source count is three. Catalog entries and target search plans do not count as live adapters or successful scans.
+
+## Network and port binding
+
+Compose should bind the API only to loopback:
 `127.0.0.1:${GOZ_IHALE_PORT:-8000}:8000`.
-Do not expose port 8000 to the public Internet.
+Do not expose port 8000, SQLite files or the Docker socket publicly.
 
-## Host firewall
-Allow only SSH (preferably restricted to your IP), HTTP, and HTTPS. Do not expose SQLite, Docker socket, or API port 8000 publicly. Verify firewall rules before enabling them; retain a working SSH session while changing rules.
+## Host firewall and Nginx
 
-## Nginx and TLS
-- Proxy to `http://127.0.0.1:8000`.
-- Preserve Host and forwarded headers.
-- Configure TLS using a trusted certificate and automatic renewal.
-- Disable or protect Swagger/OpenAPI endpoints in production, or restrict them to trusted users/IPs.
-- Configure reasonable request size, timeout and rate limits.
+- Allow only required SSH, HTTP and HTTPS; restrict SSH if possible.
+- Proxy Nginx to `http://127.0.0.1:8000`, preserve Host/forwarded headers and use a trusted certificate.
+- TLS renewal is automated; verify the timer and renewal dry-run after changes.
+- Restrict or disable Swagger/OpenAPI endpoints in production.
+- Configure request-size, timeout and rate limits; audit public read endpoints and CORS policy.
 
-## Secrets and authentication
-- Keep tokens and credentials in a deploy-user/root-owned environment file, mode 600, not in Git. Compose passes `backend/.env` into the container; ensure the file exists before starting.
-- Use strong, unique secrets and rotate any exposed credentials.
-- Implement authenticated access and authorization before real users or sensitive data.
-- Never use a shared write token as the sole production authorization model.
+## Secrets and access control
+
+- Keep `backend/.env` outside Git, owner-controlled and mode 600. Never store tokens in iOS or source code.
+- Write/collection endpoints use a shared server-side write-token gate. This is not a user identity or role system.
+- Before production users, implement strong authentication, authorization and least privilege. The current demo-session UI is not real authentication.
+- Rotate secrets if exposed and use a protected secret store.
 
 ## Database and backup
-- Keep SQLite files on a persistent Docker volume.
-- Back up the database daily, encrypt backups, store a copy off-server, and periodically test restores.
-- Avoid copying SQLite files while writes are active unless using a safe backup method.
 
-## Automated deployment workflow\nThe repository includes `.github/workflows/deploy-vps.yml`. It deploys only when these GitHub Environment (`production`) secrets are configured: `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH`, `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` (optional `DEPLOY_PORT`, default 22). The SSH user must have access to the dedicated clone path and permission to run Docker Compose; use a restricted deploy account, not root, and verify the pinned host key. Keep `backend/.env` on the VPS, outside Git.\n\n## Validation steps
-1. `docker compose config`
-2. `docker compose up -d --build`
-3. `docker compose ps`
-4. `curl -fsS http://127.0.0.1:8000/`
-5. `nginx -t`
-6. Test HTTPS from a separate device.
-7. Confirm port 8000 is not publicly reachable.
+- Keep SQLite stores on the persistent Docker volume.
+- Set up encrypted daily backups and an off-server copy; periodically test restore.
+- Avoid copying SQLite while writes are active unless using a safe SQLite backup method.
 
-## Data integrity
-Mark records as unverified until their official source, publication date, deadline, and tender status are validated. Do not present demo records as real notices.
+## Automated deployment
+
+The repository workflow `.github/workflows/deploy-vps.yml` uses production secrets for SSH and deploys on backend changes. Verify host-key pinning, deploy-user privileges, the path and the protected GitHub Environment. Do not commit the VPS `.env`.
+
+## Validation after a change
+
+1. Run backend tests and Docker Compose validation.
+2. Check `docker compose ps` and local `/api/health`.
+3. Verify `/api/scan-summary` and the scan ledger separately from storage health.
+4. Verify Nginx configuration and public HTTPS health with the deployment SHA.
+5. Confirm source runs, relevant/new counts and Telegram outbox state.
+6. Test iOS against the deployed HTTPS API on a physical device.
+7. Confirm firewall and port exposure.
+
+## Notice integrity
+
+Treat notice records as candidates until the official source, publication date, deadline, technical attachments and current tender status are checked. Do not present demo/sample records as real notices.

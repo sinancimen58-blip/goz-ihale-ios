@@ -1,9 +1,34 @@
-"""Metadata-only source coverage audit. Runtime allowlist is distinct from registry."""
+"""Metadata-only source coverage audit; configured keys are not scan-success claims."""
+import os
+from pathlib import Path
 from .live_config import VALUES
 from .registry import list_sources
 
+ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+KEY = "GOZ_IHALE_ENABLED_SOURCE_KEYS"
+
+def _env_file_value(key: str):
+    if not ENV_FILE.exists():
+        return None
+    for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        if name.strip() == key:
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+                value = value[1:-1]
+            return value
+    return None
+
 def runtime_keys():
-    raw = VALUES.get("GOZ_IHALE_ENABLED_SOURCE_KEYS", "")
+    """Read configured keys from process env, backend/.env, then setup defaults."""
+    raw = os.getenv(KEY)
+    if raw is None:
+        raw = _env_file_value(KEY)
+    if raw is None:
+        raw = VALUES.get(KEY, "")
     return tuple(key.strip() for key in raw.split(",") if key.strip())
 
 def audit():
