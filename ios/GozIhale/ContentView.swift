@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 struct APIHealth: Codable {
     let status: String
@@ -168,6 +169,7 @@ struct ContentView: View {
     @State private var selectedTab = 0
     @State private var selectedCategory: String? = nil
     @State private var selectedTender: Tender?
+    @State private var notificationTestStatus = "Henüz test edilmedi."
 
     private var filtered: [Tender] {
         let base = selectedTab == 2 ? model.tenders.filter { model.favorites.contains($0.id) } : model.tenders
@@ -263,6 +265,12 @@ struct ContentView: View {
                         Text("Bağlantı testi /api/health uç noktasını ve SQLite durumunu kontrol eder.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
+                    Section("Yerel bildirim testi") {
+                        Button("İzin iste ve test bildirimi gönder") { Task { await testLocalNotification() } }
+                        Text(notificationTestStatus).font(.footnote).foregroundStyle(.secondary)
+                        Text("Bu test cihazda yerel bildirim iznini ve gösterimini kontrol eder; APNs uzaktan push veya backend teslimini doğrulamaz.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
                     Section("Prototip oturumu") {
                         Button("Demo oturumundan çıkış yap", role: .destructive) { UserDefaults.standard.set(false, forKey: "gozihale_demo_session") }
                         Text("Demo oturumu gerçek kullanıcı doğrulaması değildir.").font(.footnote).foregroundStyle(.secondary)
@@ -273,6 +281,31 @@ struct ContentView: View {
         .sheet(item: $selectedTender) { tender in TenderDetailView(tender: tender) }
     }
 
+
+    @MainActor
+    private func testLocalNotification() async {
+        let center = UNUserNotificationCenter.current()
+        do {
+            let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+            guard granted else {
+                notificationTestStatus = "Bildirim izni verilmedi. iPhone Ayarlar > Bildirimler bölümünden izin verilebilir."
+                return
+            }
+            let content = UNMutableNotificationContent()
+            content.title = "Gözİhale bildirim testi"
+            content.body = "Yerel bildirim başarıyla zamanlandı."
+            content.sound = .default
+            let request = UNNotificationRequest(
+                identifier: "gozihale-local-test-\\(UUID().uuidString)",
+                content: content,
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: 2, repeats: false)
+            )
+            try await center.add(request)
+            notificationTestStatus = "İzin verildi. Test bildirimi 2 saniye içinde gösterilecek."
+        } catch {
+            notificationTestStatus = "Bildirim testi başarısız: \\(error.localizedDescription)"
+        }
+    }
 
     private func infoBadge(_ title: String, _ value: String, icon: String) -> some View { VStack(alignment: .leading, spacing: 4) { Label(title, systemImage: icon).font(.caption.bold()).foregroundStyle(.secondary); Text(value).font(.caption).lineLimit(3) }.frame(maxWidth: .infinity, alignment: .leading).padding(8).background(.thinMaterial).clipShape(RoundedRectangle(cornerRadius: 10)) }
 
