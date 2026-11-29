@@ -1,4 +1,4 @@
-"""Idempotent server .env setup for six reviewed official HTML sources."""
+"""Idempotent server .env setup for seven reviewed official HTML sources."""
 from pathlib import Path
 import secrets
 import subprocess
@@ -6,14 +6,15 @@ import subprocess
 VALUES = {
     "GOZ_IHALE_PORT": "8000",
     "GOZ_IHALE_DEPLOYED_SHA": "unknown",
-    "GOZ_IHALE_ENABLED_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale",
-    "GOZ_IHALE_HTML_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale",
+    "GOZ_IHALE_ENABLED_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase",
+    "GOZ_IHALE_HTML_SOURCE_KEYS": "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase",
     "GOZ_IHALE_HTML_PAGE_KHGM_CENTRAL_NOTICES": "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html",
     "GOZ_IHALE_HTML_PAGE_DMO": "https://www.dmo.gov.tr/Ihale/Liste?type=1",
     "GOZ_IHALE_HTML_PAGE_PAU_HOSPITAL_PURCHASE": "https://www.pau.edu.tr/ihale/tr",
     "GOZ_IHALE_HTML_PAGE_KIZILAY": "https://www.kizilay.org.tr/IhaleIlanlari",
     "GOZ_IHALE_HTML_PAGE_BEZMIALEM_IHALE": "https://bezmialem.edu.tr/tr/Sayfalar/idari/satinalma-direktorlugu/ihaleler.aspx",
     "GOZ_IHALE_HTML_PAGE_YENIYUZYIL_EIHALE": "https://ihale.yeniyuzyil.edu.tr/",
+    "GOZ_IHALE_HTML_PAGE_SIVAS_CUMHURIYET_BAP_PURCHASE": "https://cubap.cumhuriyet.edu.tr/satinalma",
 }
 
 TOKEN_KEY = "GOZ_IHALE_API_WRITE_TOKEN"
@@ -71,7 +72,7 @@ def main():
     except (OSError, subprocess.CalledProcessError):
         deployment_sha = "unknown"
     generated = configure_env_file(path, deployment_sha=deployment_sha)
-    print(f"Configured {path} for KHGM, DMO, Pamukkale University Hospital, Kızılay, Bezmialem and Yeni Yüzyıl.")
+    print("Configured seven reviewed official sources, including Sivas Cumhuriyet CÜBAP.")
     print("Write token generated." if generated else "Existing write token preserved.")
 
 if __name__ == "__main__":
