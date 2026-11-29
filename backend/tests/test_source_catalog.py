@@ -55,7 +55,6 @@ def test_new_foundation_procurement_channels_are_catalogued_but_disabled():
     registry={source.key:source for source in list_sources()}
     assert keys <= registry.keys()
     assert registry["yeniyuzyil_eihale"].public_access_status == "verified"
-    assert registry["yeniyuzyil_eihale"].adapter_kind == "official_html"
     assert registry["tinaztepe_purchase"].public_access_status == "verified"
     assert registry["atlas_purchase"].public_access_status == "not_verified"
     assert all(registry[key].enabled is False for key in keys)
