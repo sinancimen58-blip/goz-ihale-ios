@@ -1,7 +1,7 @@
 from app.collector import source_coverage
 from app.collector.source_coverage import audit, runtime_keys
 
-BASELINE = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale"
+BASELINE = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase"
 
 def test_runtime_keys_prefer_environment(monkeypatch):
     monkeypatch.setenv("GOZ_IHALE_ENABLED_SOURCE_KEYS", "dmo,ekap")
@@ -41,7 +41,6 @@ def test_audit_never_claims_scan_success(monkeypatch):
     assert missing == []
     assert all(row["status"] in {"runtime-configured", "catalog-only"} for row in rows)
 
-
 def test_audit_reports_adapter_config_and_latest_local_scan(monkeypatch, tmp_path):
     import sqlite3
     db_path = tmp_path / "scan_runs.db"
@@ -69,14 +68,10 @@ def test_public_access_is_separate_from_adapter_and_scan(monkeypatch, tmp_path):
     rows, missing = audit()
     assert missing == []
     by_key = {row["key"]: row for row in rows}
-    kizilay = by_key["kizilay"]
-    assert kizilay["public_access_status"] == "verified"
-    assert kizilay["adapter_implemented"] is True
-    assert kizilay["adapter_kind"] == "official_html"
-    assert kizilay["adapter_configured"] is True
-    assert kizilay["scan_status"] == "not_recorded"
-    dmo = by_key["dmo"]
-    assert dmo["public_access_status"] == "verified"
-    assert dmo["adapter_implemented"] is True
-    assert dmo["adapter_kind"] == "official_html"
-    assert dmo["adapter_configured"] is True
+    for key in ("kizilay", "dmo", "sivas_cumhuriyet_bap_purchase"):
+        source = by_key[key]
+        assert source["public_access_status"] == "verified"
+        assert source["adapter_implemented"] is True
+        assert source["adapter_kind"] == "official_html"
+        assert source["adapter_configured"] is True
+        assert source["scan_status"] == "not_recorded"

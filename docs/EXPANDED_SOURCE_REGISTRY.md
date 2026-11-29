@@ -1,11 +1,13 @@
 # Expanded source registry
 
-The runner registry now includes national procurement portals, agencies, institutional portals, international funding/procurement portals, and discovery aggregators.
+The runner registry includes national procurement portals, agencies, institutional portals, international funding/procurement portals, and discovery aggregators.
 
-- All source entries remain disabled by default.
-- Aggregators are marked non-official and are discovery-only; every lead should be verified with the original publisher.
-- This is a metadata expansion, not live collection.
+- Main SHA `9d7cfa0` has six runtime-configured sources.
+- PR #12 adds Sivas Cumhuriyet CÜBAP as a seventh reviewed official-HTML source, with an explicit URL and config/audit regression tests.
+- PR #12 official-source smoke (#43) passed on 29 November 2026: CÜBAP fetched 95 links in isolated CI, 0 ophthalmology-relevant notices. This proves public fetch/adapter behavior in CI only; it does not prove a production scan or notice saved in the VPS database.
+- Aggregators are marked non-official and are discovery-only; every lead should be verified at the original publisher.
+- Metadata expansion is not live collection.
 - Hospital, university, city-hospital and provincial-directorate URLs can be added as configured institution-specific entries after URL/access review.
-- Kızılay public listing is included as an optional live smoke probe; supplier portal registration may be needed for bidding.
+- Kızılay public listing is included as a live smoke probe; supplier portal registration may be needed for bidding.
 - USHAŞ, TİKA and Presidency-support entries remain metadata/discovery-only until their public procurement endpoints and access conditions are reviewed.
 - Adapters must honor public access, terms, rate limits, and avoid authentication or anti-bot bypass.
