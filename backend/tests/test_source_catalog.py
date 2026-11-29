@@ -6,5 +6,15 @@ def test_discovery_catalog_includes_requested_agencies_and_kizilay():
     assert all(by_key[key].official for key in ("ushas", "kizilay", "tika", "presidency_support"))
     assert by_key["kizilay"].url == "https://www.kizilay.org.tr/IhaleIlanlari"
 
+def test_discovery_catalog_adds_verified_university_hospital_portal_targets():
+    by_key = {source.key: source for source in SOURCES}
+    targets = {"deu_hospital_purchase", "uludag_esatinalma", "alanya_hospital_procurement"}
+    assert targets <= by_key.keys()
+    assert all(by_key[key].official for key in targets)
+    assert by_key["deu_hospital_purchase"].url == "https://hastane.deu.edu.tr/index.php/ihaleler.html"
+    assert by_key["uludag_esatinalma"].url == "https://hastarandevu.uludag.edu.tr/HbysWeb/ESatinAlma/DetayliArama.aspx"
+    assert by_key["alanya_hospital_procurement"].url == "https://ihaleportal.antalyasm.gov.tr/IFrames/AlanyaAlKUEAH"
+    assert all(by_key[key].notes and not by_key[key].enabled for key in targets)
+
 def test_discovery_aggregators_are_non_official():
     assert all(source.official is False for source in AGGREGATORS)
