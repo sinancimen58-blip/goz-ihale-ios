@@ -62,9 +62,10 @@ def test_audit_reports_adapter_config_and_latest_local_scan(monkeypatch, tmp_pat
     assert by_key["pau_hospital_purchase"]["scan_status"] == "success"
     assert by_key["ekap"]["scan_status"] == "not_recorded"
 
-def test_public_access_is_separate_from_adapter_and_scan(monkeypatch):
+def test_public_access_is_separate_from_adapter_and_scan(monkeypatch, tmp_path):
     monkeypatch.setenv("GOZ_IHALE_ENABLED_SOURCE_KEYS", BASELINE)
     monkeypatch.setenv("GOZ_IHALE_HTML_SOURCE_KEYS", BASELINE)
+    monkeypatch.setenv("GOZ_IHALE_SCAN_DB", str(tmp_path / "missing_scan_ledger.db"))
     rows, missing = audit()
     assert missing == []
     by_key = {row["key"]: row for row in rows}
