@@ -60,3 +60,17 @@ def test_requested_report_groups_are_separate_and_counted():
     assert out["by_report_group"]["independent_eye_centers"]["discovered"]==1
     assert out["by_report_group"]["municipalities"]["discovered"]==1
     assert sum(v["discovered"] for v in out["by_report_group"].values())==4
+
+
+def test_scan_failures_and_configured_unscanned_are_reported():
+    rows=[
+        {"key":"dmo","name":"DMO","group":"national","report_group":"national_portals","public_access_status":"verified","adapter_implemented":True,"adapter_configured":True,"scan_status":"success","status":"runtime-configured"},
+        {"key":"bezmialem","name":"Bezmialem","group":"foundation_university_hospital","report_group":"foundation_universities","public_access_status":"verified","adapter_implemented":True,"adapter_configured":True,"scan_status":"error","scan_message":"DNS gaierror","latest_scan_at":"2026-11-29T12:00:00","url":"https://example.invalid","status":"runtime-configured"},
+        {"key":"cubap","name":"CÜBAP","group":"university","report_group":"public_hospital_sources","public_access_status":"verified","adapter_implemented":True,"adapter_configured":True,"scan_status":"not_recorded","status":"runtime-configured"},
+    ]
+    out=source_metrics(rows)
+    assert out["latest_scan_failed"]==1
+    assert out["not_recorded"]==1
+    assert out["failure_sources"][0]["message"]=="DNS gaierror"
+    assert out["configured_unscanned"][0]["key"]=="cubap"
+    assert out["by_report_group"]["foundation_universities"]["latest_scan_failed"]==1
