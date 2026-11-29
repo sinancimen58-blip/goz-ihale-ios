@@ -34,3 +34,10 @@ The audit columns do not imply that an institution is actively scanned. Only the
 - **Türk Kızılay:** public smoke probe fetched 28 links; adapter is now configured for live deployment verification.
 
 These four entries are catalogued and disabled. Public access is not equivalent to an active adapter or a successful scan.
+
+## 29 Kasım 2026 — two additional public listings (PR validation pending)
+
+- **Bezmialem Vakıf Üniversitesi:** the official purchasing-directorate public listing is at https://bezmialem.edu.tr/tr/Sayfalar/idari/satinalma-direktorlugu/ihaleler.aspx. It includes tender rows with linked notice details; generic HTML adapter probe is planned.
+- **İstanbul Yeni Yüzyıl Üniversitesi:** https://ihale.yeniyuzyil.edu.tr/ exposes an official public e-ihale list and detail links; generic HTML adapter probe is planned. Documents requiring login or purchase are not fetched.
+
+If PR #3 is merged, deployment configuration will explicitly add both source keys to the runtime allowlist. This is not yet a production scan success; CI and post-deploy scan/ledger evidence must establish it separately.
