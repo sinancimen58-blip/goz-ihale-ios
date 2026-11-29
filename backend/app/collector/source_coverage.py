@@ -68,7 +68,8 @@ def latest_scans():
         if key not in result:
             result[key] = {"scan_status": status, "latest_scan_at": finished_at, "scan_message": message}
     return result
-\n# Stable reporting buckets for the requested nationwide source categories.
+
+# Stable reporting buckets for the requested nationwide source categories.
 REPORT_GROUP_LABELS = {
     "national_portals": "EKAP / ilan.gov.tr / DMO / KİK / Resmî Gazete",
     "ushas": "USHAŞ",
