@@ -139,7 +139,7 @@ jobs:
 
           PORT="${DEPLOY_PORT:-22}"
 
-          REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}'; git pull --ff-only origin main; cd backend; scan_exit=0; tls_exit=0; if [ \$(id -u) -eq 0 ]; then bash scripts/enable_live_collection.sh || scan_exit=\$?; bash scripts/configure_ip_https.sh || tls_exit=\$?; else sudo -n bash scripts/enable_live_collection.sh || scan_exit=\$?; sudo -n bash scripts/configure_ip_https.sh || tls_exit=\$?; fi; docker compose ps; curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/health; curl -fsS http://127.0.0.1:8000/api/scan-summary; exit \$((scan_exit + tls_exit))"
+          REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}'; git pull --ff-only origin main; cd backend; scan_exit=0; tls_exit=0; if [ \$(id -u) -eq 0 ]; then bash scripts/enable_live_collection.sh || scan_exit=\$?; bash scripts/configure_ip_https.sh || tls_exit=\$?; else sudo -n bash scripts/enable_live_collection.sh || scan_exit=\$?; sudo -n bash scripts/configure_ip_https.sh || tls_exit=\$?; fi; python3 scripts/source_coverage_audit.py; docker compose ps; curl -fsS --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/api/health; curl -fsS http://127.0.0.1:8000/api/scan-summary; exit \$((scan_exit + tls_exit))"
 
           ssh -p "$PORT" \
             -o StrictHostKeyChecking=yes \
