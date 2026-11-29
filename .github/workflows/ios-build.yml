@@ -1,4 +1,5 @@
 name: iOS Prototype Build
+
 on:
   push:
     paths:
@@ -10,10 +11,42 @@ on:
       - ".github/workflows/ios-build.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
       - name: Build iOS simulator target
-        run: xcodebuild -project ios/GozIhale.xcodeproj -scheme GozIhale -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/GozIhale.xcodeproj -scheme GozIhale -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/GozIhaleDerivedData" CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Package simulator app
+        run: |
+          APP_PATH="$RUNNER_TEMP/GozIhaleDerivedData/Build/Products/Debug-iphonesimulator/GozIhale.app"
+          test -d "$APP_PATH"
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" "$RUNNER_TEMP/GozIhale-Simulator.app.zip"
+
+      - name: Upload simulator app and build log
+        uses: actions/upload-artifact@v4
+        with:
+          name: GozIhale-iOS-Simulator-Build
+          path: |
+            ${{ runner.temp }}/GozIhale-Simulator.app.zip
+            ${{ runner.temp }}/xcodebuild.log
+          retention-days: 7
+
+      - name: Build summary
+        if: always()
+        run: |
+          {
+            echo "## iOS cloud build"
+            echo "- Result: ${{ job.status }}"
+            echo "- This artifact is for the iOS Simulator and is **not installable on a physical iPhone**."
+            echo "- Physical-device/TestFlight distribution requires Apple signing credentials and provisioning."
+          } >> "$GITHUB_STEP_SUMMARY"
