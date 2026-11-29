@@ -1,0 +1,47 @@
+import csv
+from pathlib import Path
+from scripts.coverage_kpi_report import benchmark_metrics, dedup_metrics, source_metrics
+
+def test_source_metrics_group_counts():
+    rows=[
+        {"public_access_status":"verified","adapter_implemented":True,"adapter_configured":True,"scan_status":"success","status":"runtime-configured","group":"national"},
+        {"public_access_status":"not_verified","adapter_implemented":False,"adapter_configured":False,"scan_status":"not_recorded","status":"catalog-only","group":"university"},
+    ]
+    out=source_metrics(rows)
+    assert out["discovered"]==2
+    assert out["public_verified"]==1
+    assert out["latest_scan_success"]==1
+    assert out["by_group"]["national"]["adapter_configured"]==1
+
+def test_benchmark_recall_and_precision(tmp_path):
+    p=tmp_path/"benchmark.csv"
+    p.write_text("reference_id,source_key,manual_relevant,detected,system_relevant\n"
+                 "a,dmo,true,true,true\n"
+                 "b,dmo,true,false,false\n"
+                 "c,dmo,false,true,true\n"
+                 "d,dmo,false,true,false\n",encoding="utf-8")
+    m=benchmark_metrics(p)
+    assert m["reviewed_records"]==4
+    assert m["capture_recall"]==50.0
+    assert m["end_to_end_recall"]==50.0
+    assert m["precision"]==50.0
+    assert m["fn_capture"]==1
+    assert m["fp"]==1
+
+def test_empty_benchmark_reports_unmeasured(tmp_path):
+    p=tmp_path/"benchmark.csv"
+    p.write_text("reference_id,source_key,manual_relevant,detected,system_relevant,reviewed_at,notes\n",encoding="utf-8")
+    assert benchmark_metrics(p)["end_to_end_recall"] is None
+
+def test_dedup_metrics_counts_cross_source_observations(tmp_path):
+    p=tmp_path/"ingestion.db"
+    import sqlite3
+    with sqlite3.connect(p) as db:
+        db.execute("CREATE TABLE notice_source_observations (fingerprint TEXT,source_name TEXT,source_url TEXT)")
+        db.executemany("INSERT INTO notice_source_observations VALUES (?,?,?)",
+                       [("a","DMO","url1"),("a","EKAP","url2"),("b","DMO","url3")])
+    d=dedup_metrics(p)
+    assert d["observations"]==3
+    assert d["fingerprints_observed"]==2
+    assert d["extra_observations"]==1
+    assert d["multi_source_fingerprints"]==1

@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Report source-coverage and independently reviewed notice-detection KPIs.
+
+This report is local/metadata-only; it does not contact procurement websites.
+"""
+from __future__ import annotations
+import argparse, csv, json, os, sqlite3
+from pathlib import Path
+from app.collector.source_coverage import audit
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_BENCHMARK = BACKEND_DIR / "data" / "notice_recall_benchmark.csv"
+DEFAULT_INGEST_DB = Path(os.getenv("GOZ_IHALE_INGEST_DB", str(BACKEND_DIR / "ingestion.db")))
+
+def pct(n, d):
+    return None if not d else round(100.0 * n / d, 2)
+
+def source_metrics(rows):
+    total=len(rows)
+    verified=sum(r["public_access_status"]=="verified" for r in rows)
+    implemented=sum(bool(r["adapter_implemented"]) for r in rows)
+    configured=sum(bool(r["adapter_configured"]) for r in rows)
+    successful=sum(r["scan_status"] in {"success","success_empty"} for r in rows)
+    result={"discovered":total,"public_verified":verified,"adapter_implemented":implemented,
+            "adapter_configured":configured,"latest_scan_success":successful,
+            "catalog_only":sum(r["status"]=="catalog-only" for r in rows)}
+    groups={}
+    for r in rows:
+        g=groups.setdefault(r["group"],{"discovered":0,"public_verified":0,"adapter_implemented":0,
+                                       "adapter_configured":0,"latest_scan_success":0})
+        g["discovered"]+=1
+        g["public_verified"]+=int(r["public_access_status"]=="verified")
+        g["adapter_implemented"]+=int(bool(r["adapter_implemented"]))
+        g["adapter_configured"]+=int(bool(r["adapter_configured"]))
+        g["latest_scan_success"]+=int(r["scan_status"] in {"success","success_empty"})
+    result["by_group"]=groups
+    return result
+
+def _bool(value, field, row_number):
+    normalized=str(value or "").strip().casefold()
+    if normalized in {"1","true","yes","y"}: return True
+    if normalized in {"0","false","no","n"}: return False
+    raise ValueError(f"benchmark row {row_number}: {field} must be true/false")
+
+def benchmark_metrics(path):
+    rows=[]
+    if not Path(path).exists():
+        return {"reviewed_records":0,"capture_recall":None,"end_to_end_recall":None,
+                "precision":None,"tp_capture":0,"tp_end_to_end":0,"fn_capture":0,
+                "fn_end_to_end":0,"fp":0,"tn":0,"warning":"benchmark file missing"}
+    with open(path,encoding="utf-8-sig",newline="") as f:
+        reader=csv.DictReader(f)
+        required={"reference_id","source_key","manual_relevant","detected","system_relevant"}
+        if not required <= set(reader.fieldnames or []):
+            raise ValueError("benchmark CSV requires: "+", ".join(sorted(required)))
+        for row_number,row in enumerate(reader,start=2):
+            if not row.get("reference_id","").strip(): continue
+            manual=_bool(row.get("manual_relevant"),"manual_relevant",row_number)
+            detected=_bool(row.get("detected"),"detected",row_number)
+            system=_bool(row.get("system_relevant"),"system_relevant",row_number)
+            if system and not detected:
+                raise ValueError(f"benchmark row {row_number}: system_relevant cannot be true when detected is false")
+            rows.append((manual,detected,system))
+    relevant=sum(m for m,_,_ in rows)
+    capture_tp=sum(m and d for m,d,_ in rows)
+    pipeline_tp=sum(m and s for m,_,s in rows)
+    system_positive=sum(s for _,_,s in rows)
+    fp=sum((not m) and s for m,_,s in rows)
+    tn=sum((not m) and (not s) for m,_,s in rows)
+    return {"reviewed_records":len(rows),"capture_recall":pct(capture_tp,relevant),
+            "end_to_end_recall":pct(pipeline_tp,relevant),"precision":pct(pipeline_tp,system_positive),
+            "tp_capture":capture_tp,"tp_end_to_end":pipeline_tp,"fn_capture":relevant-capture_tp,
+            "fn_end_to_end":relevant-pipeline_tp,"fp":fp,"tn":tn,
+            "warning":None if rows else "benchmark empty; recall/precision not yet measurable"}
+
+def dedup_metrics(path):
+    if not Path(path).exists():
+        return {"db_available":False,"observations":None,"fingerprints_observed":None,
+                "extra_observations":None,"multi_source_fingerprints":None}
+    try:
+        db=sqlite3.connect(f"file:{Path(path).resolve()}?mode=ro",uri=True,timeout=1)
+        try:
+            tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "notice_source_observations" not in tables:
+                return {"db_available":True,"observations":0,"fingerprints_observed":0,
+                        "extra_observations":0,"multi_source_fingerprints":0}
+            observations,fp_count=db.execute("SELECT COUNT(*),COUNT(DISTINCT fingerprint) FROM notice_source_observations").fetchone()
+            multi=db.execute("SELECT COUNT(*) FROM (SELECT fingerprint FROM notice_source_observations GROUP BY fingerprint HAVING COUNT(DISTINCT source_name)>1)").fetchone()[0]
+        finally: db.close()
+    except (OSError,sqlite3.Error,ValueError):
+        return {"db_available":False,"observations":None,"fingerprints_observed":None,
+                "extra_observations":None,"multi_source_fingerprints":None}
+    return {"db_available":True,"observations":observations,"fingerprints_observed":fp_count,
+            "extra_observations":max(0,observations-fp_count),"multi_source_fingerprints":multi,
+            "note":"Extra observation count is an estimate of cross-source consolidation in the current observation table, not a historical rejected-duplicate rate."}
+
+def report(benchmark_path=DEFAULT_BENCHMARK,ingestion_db=DEFAULT_INGEST_DB):
+    rows,missing=audit()
+    return {"source_coverage":source_metrics(rows),"unregistered_runtime_keys":missing,
+            "benchmark":benchmark_metrics(benchmark_path),"dedup":dedup_metrics(ingestion_db)}
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--benchmark",default=str(DEFAULT_BENCHMARK))
+    parser.add_argument("--ingestion-db",default=str(DEFAULT_INGEST_DB))
+    parser.add_argument("--json",action="store_true",help="emit structured JSON")
+    args=parser.parse_args()
+    data=report(args.benchmark,args.ingestion_db)
+    if args.json:
+        print(json.dumps(data,ensure_ascii=False,indent=2))
+        return 2 if data["unregistered_runtime_keys"] else 0
+    s=data["source_coverage"]
+    print("Gözİhale coverage KPI report — local registry/ledger only")
+    print(f"Discovered: {s['discovered']} | Public verified: {s['public_verified']} | Adapter implemented: {s['adapter_implemented']} | Configured: {s['adapter_configured']} | Latest scan successful: {s['latest_scan_success']} | Catalog-only: {s['catalog_only']}")
+    print("\nBy source group:")
+    for group,counts in sorted(s["by_group"].items()):
+        print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))
+    b=data["benchmark"]
+    print(f"\nBenchmark: reviewed={b['reviewed_records']} | capture recall={b['capture_recall']}% | end-to-end recall={b['end_to_end_recall']}% | precision={b['precision']}%")
+    if b["warning"]: print("  "+b["warning"])
+    d=data["dedup"]
+    print(f"\nDedup observations: {d['observations']} | fingerprints observed: {d['fingerprints_observed']} | extra observations: {d['extra_observations']} | multi-source fingerprints: {d['multi_source_fingerprints']}")
+    if d.get("note"): print("  "+d["note"])
+    if data["unregistered_runtime_keys"]: print("ERROR: runtime keys missing from registry:",data["unregistered_runtime_keys"])
+    print("\nCounts describe the current local metadata/ledger; production requires deployment evidence.")
+    return 2 if data["unregistered_runtime_keys"] else 0
+
+if __name__=="__main__":
+    raise SystemExit(main())
