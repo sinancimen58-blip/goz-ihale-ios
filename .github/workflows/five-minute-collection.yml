@@ -84,4 +84,4 @@ jobs:
             -o BatchMode=yes \
             "${DEPLOY_USER}@${DEPLOY_HOST}" \
             "$REMOTE_COMMAND"
-          echo "Three-source live collection and alert-outbox dispatch completed via the VPS." >> "$GITHUB_STEP_SUMMARY"
+          echo "Four-source live collection and alert-outbox dispatch completed via the VPS." >> "$GITHUB_STEP_SUMMARY"
