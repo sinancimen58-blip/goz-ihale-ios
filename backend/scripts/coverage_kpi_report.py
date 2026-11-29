@@ -119,7 +119,10 @@ def main():
     s=data["source_coverage"]
     print("Gözİhale coverage KPI report — local registry/ledger only")
     print(f"Discovered: {s['discovered']} | Public verified: {s['public_verified']} | Adapter implemented: {s['adapter_implemented']} | Configured: {s['adapter_configured']} | Latest scan successful: {s['latest_scan_success']} | Catalog-only: {s['catalog_only']}")
-    print("\nBy source group:")
+    print("\nBy requested source category:")
+    for group,counts in sorted(s["by_report_group"].items()):
+        print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))
+    print("\nLegacy registry groups:")
     for group,counts in sorted(s["by_group"].items()):
         print(f"  {group}: "+", ".join(f"{k}={v}" for k,v in counts.items()))
     b=data["benchmark"]
