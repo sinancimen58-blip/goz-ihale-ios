@@ -43,10 +43,11 @@ FOUNDATION_HOSPITAL_TARGETS = [
     {"key":"ufuk_university","name":"Ufuk Üniversitesi Dr. Rıdvan Ege Hastanesi","url":"https://www.ufuk.edu.tr/","sector":"foundation_university_hospital","aliases":["Ufuk Üniversitesi Hastanesi"],"channel_status":"procurement_channel_unverified"},
     {"key":"kto_karatay","name":"KTO Karatay Üniversitesi sağlık birimleri","url":"https://www.karatay.edu.tr/","sector":"foundation_university_hospital","aliases":["KTO Karatay Üniversitesi"],"channel_status":"procurement_channel_unverified"},
     {"key":"demiroglu_bilim","name":"Demiroğlu Bilim Üniversitesi sağlık birimleri","url":"https://www.bilim.edu.tr/","sector":"foundation_university_hospital","aliases":["Demiroğlu Bilim Üniversitesi"],"channel_status":"procurement_channel_unverified"},
-]
     {"key":"yeniyuzyil_university","name":"İstanbul Yeni Yüzyıl Üniversitesi Gaziosmanpaşa Hastanesi","url":"https://www.yeniyuzyil.edu.tr/","procurement_url":"https://ihale.yeniyuzyil.edu.tr/","sector":"foundation_university_hospital","aliases":["İstanbul Yeni Yüzyıl Üniversitesi","Yeni Yüzyıl Üniversitesi","Gaziosmanpaşa Hastanesi"],"channel_status":"public_page_verified"},
     {"key":"tinaztepe_university","name":"İzmir Tınaztepe Üniversitesi Hastaneleri","url":"https://tinaztepe.edu.tr/","procurement_url":"https://tinaztepe.edu.tr/satin-alma-ve-ambar-birimi","sector":"foundation_university_hospital","aliases":["İzmir Tınaztepe Üniversitesi","Tınaztepe Üniversitesi Hastanesi","Tınaztepe Sağlık Grubu"],"channel_status":"public_page_verified"},
     {"key":"atlas_university","name":"İstanbul Atlas Üniversitesi Hastaneleri","url":"https://www.atlas.edu.tr/","procurement_url":"https://www.atlas.edu.tr/genel-sekreterlik-ve-idari-birimler","sector":"foundation_university_hospital","aliases":["İstanbul Atlas Üniversitesi","Atlas Üniversitesi","Atlas Üniversitesi Hastanesi"],"channel_status":"procurement_channel_unverified"},
+
+]
 
 SEARCH_TERMS = [
     "OCT", "OCT-A", "optik biyometri", "fako", "fako cihazı", "fako sarf",
