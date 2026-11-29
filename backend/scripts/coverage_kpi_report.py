@@ -24,16 +24,23 @@ def source_metrics(rows):
     result={"discovered":total,"public_verified":verified,"adapter_implemented":implemented,
             "adapter_configured":configured,"latest_scan_success":successful,
             "catalog_only":sum(r["status"]=="catalog-only" for r in rows)}
+    def blank():
+        return {"discovered":0,"public_verified":0,"adapter_implemented":0,
+                "adapter_configured":0,"latest_scan_success":0}
     groups={}
+    report_groups={}
     for r in rows:
-        g=groups.setdefault(r["group"],{"discovered":0,"public_verified":0,"adapter_implemented":0,
-                                       "adapter_configured":0,"latest_scan_success":0})
-        g["discovered"]+=1
-        g["public_verified"]+=int(r["public_access_status"]=="verified")
-        g["adapter_implemented"]+=int(bool(r["adapter_implemented"]))
-        g["adapter_configured"]+=int(bool(r["adapter_configured"]))
-        g["latest_scan_success"]+=int(r["scan_status"] in {"success","success_empty"})
+        g=groups.setdefault(r["group"],blank())
+        rg=report_groups.setdefault(r.get("report_group",r["group"]),blank())
+        values={"discovered":1,"public_verified":int(r["public_access_status"]=="verified"),
+                "adapter_implemented":int(bool(r["adapter_implemented"])),
+                "adapter_configured":int(bool(r["adapter_configured"])),
+                "latest_scan_success":int(r["scan_status"] in {"success","success_empty"})}
+        for k,v in values.items():
+            g[k]+=v
+            rg[k]+=v
     result["by_group"]=groups
+    result["by_report_group"]=report_groups
     return result
 
 def _bool(value, field, row_number):
