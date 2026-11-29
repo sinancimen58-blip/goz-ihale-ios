@@ -10,6 +10,7 @@ This discovery log records evidence separately from adapter and scan status. It 
 | `mersin_university_hospital_purchase` | Mersin Üniversitesi Hastane Kurumsal Satın Alma | Hospital homepage exposes “Kurumsal Satın Alma İlanları”; an ophthalmology/cataract purchase form was found at https://hastane.mersin.edu.tr/media/procurement_announcements/80055_SARF_MALZEME_ALIMI.pdf . | Public evidence verified; listing adapter not implemented |
 | `firat_hospital_purchase` | Fırat Üniversitesi Hastane Döner Sermaye | Official unit page confirms hospital purchasing, tender and direct-purchase units: https://donersermy.firat.edu.tr/calisanlarimiz.aspx . An ophthalmology direct-price research sheet is archived at https://donersermy.firat.edu/dosyalar/G%C3%96Z%20HASTALIKLARI%201215%20SONU%C3%87.pdf . The tender listing page probe timed out. | Catalog-only; listing endpoint not verified |
 | `medipol_university_procurement` | İstanbul Medipol Üniversitesi İhale ve Tedarik Yönetim Ofisi | Official tender announcements include medical-equipment acquisitions; example: https://www.medipol.edu.tr/duyurular/fizik-tedavi-cihazlari-alimi-ihale-ilani-1 . A stable procurement listing endpoint has not been verified. | Catalog-only; endpoint/adapter unverified |
+| `acibadem_university_purchase` | Acıbadem Mehmet Ali Aydınlar Üniversitesi Satın Alma | Official public tender announcement for biomedical device acquisition: https://www.acibadem.edu.tr/duyurular/2025-02-biyomedikal-cihaz-mal-alimi-ihalesi . The archive/index and adapter behavior remain unverified. | Public evidence verified; adapter not implemented |
 
 ## Independent/private eye-care institution discovery backlog
 
@@ -18,7 +19,7 @@ These are institution targets, **not** verified procurement-source records and m
 - Dünya Göz
 - Veni Vidi Göz
 - Ekol Göz / Ekol Hospital
-- Acıbadem
+- Acıbadem (one archived tender announcement verified; ongoing procurement feed not verified)
 - Memorial
 - Medicana
 - Liv Hospital
