@@ -53,8 +53,10 @@ class OfficialHTMLParserTests(unittest.TestCase):
 
     def test_resolve_retries_transient_dns_failure(self):
         public_dns=[(2,1,6,"",("8.8.8.8",443))]
-        with patch("socket.getaddrinfo", side_effect=[socket.gaierror("temporary DNS failure"), public_dns]) as dns, \\
-             patch("app.collector.official_html_adapter.time.sleep") as sleep:
+        with (
+            patch("socket.getaddrinfo", side_effect=[socket.gaierror("temporary DNS failure"), public_dns]) as dns,
+            patch("app.collector.official_html_adapter.time.sleep") as sleep,
+        ):
             resolved=_resolve("example.gov.tr",443)
         self.assertEqual(resolved,public_dns)
         self.assertEqual(dns.call_count,2)
