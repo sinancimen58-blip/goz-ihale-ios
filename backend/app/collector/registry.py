@@ -46,6 +46,7 @@ SOURCES = [
     SourceDefinition("ebrd", "EBRD Procurement", "international", "https://www.ebrd.com/", notes="Project procurement discovery"),
     SourceDefinition("ihaletara", "İhaleTara", "aggregator", "https://ihaletara.com/", official=False, notes="Discovery aid only; verify at original publisher"),
     SourceDefinition("ihale365", "İhale365", "aggregator", "https://ihale365.com/", official=False, notes="Discovery aid only; verify at original publisher"),
+    SourceDefinition("mlp_care_ihale", "MLP Care Tedarik İhale Duyuruları", "private_hospital_group", "https://tedarik.mlpcare.com/tender-announcements", notes="Medical Park’s official page links to this endpoint; direct public fetch timed out on 2026-11-29. Catalog only; accessibility review required before activation."),
 ]
 
 def list_sources(group: str | None = None):
