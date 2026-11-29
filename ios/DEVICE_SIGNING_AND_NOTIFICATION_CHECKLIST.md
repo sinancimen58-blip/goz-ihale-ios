@@ -46,3 +46,23 @@ Apple's free Personal Team on-device provisioning is limited and profiles expire
 - Do not commit provisioning profiles or secret files.
 - Never mark a physical-device, APNs or remote-delivery test as passed until observed on a real device.
 - Keep Phase 2 distribution administrator-controlled; no staff recipients are automatically selected.
+
+
+## Repo/Xcode configuration verified from main — 29 November 2026
+
+- Project file: `ios/GozIhale.xcodeproj/project.pbxproj`; target/scheme: `GozIhale`.
+- Bundle ID in Debug and Release: `com.sinevision.gozihale`.
+- Deployment target: iOS 17.0; target device family: iPhone/iPad.
+- Automatic signing can be enabled in Xcode; Personal Team is appropriate only for development/testing.
+- Project currently has **no remote-push entitlement/capability file**. AppDelegate sets local notification center delegate and foreground banner presentation only. APNs token registration, token backend endpoint, remote payload/deep-link handling, and provider credentials are not implemented.
+- The login is a demo-session prototype, not real authentication. Device testing must not imply production authentication or notification security.
+
+### Device test acceptance record (not yet executed)
+
+- [ ] Xcode 15.0.1 initial components finish; project opens and indexes.
+- [ ] Target Signing & Capabilities: Automatically manage signing ON; Personal Team selected; no signing error.
+- [ ] Bundle ID remains `com.sinevision.gozihale`; profile created by Xcode.
+- [ ] iPhone connected/unlocked; Trust prompt accepted; Developer Mode enabled and restart confirmed.
+- [ ] Run to device; app launches; API HTTPS health and list/search/detail link flow checked.
+- [ ] Local notification permission and foreground/background display tested.
+- [ ] Remote APNs remains blocked until membership/capability, entitlements, device-token endpoint and provider credentials exist; do not claim passed.
