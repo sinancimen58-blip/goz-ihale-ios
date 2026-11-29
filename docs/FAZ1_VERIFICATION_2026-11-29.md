@@ -126,3 +126,16 @@ Faz 1 is **not complete**. Backend CI, four-source production collection, isolat
 ### Delivery status
 
 The six-source activation remains incomplete until PR #5 passes CI, is merged/deployed, and production scan-ledger evidence separately confirms the Bezmialem and Yeni Yüzyıl results. Catalog entries are not active scan proof.
+
+
+## Deployment #143 — six-source runner verification (29 Nov 2026, 17:04 TRT)
+
+- Main/deployed SHA: `8f550a4873c0908ce2df1b539dbb5cc816bea939`; VPS fast-forward pull succeeded and the six-source runner executed.
+- Production API health returned `status=ok`, `api_version=0.2.0`, deployed SHA above; primary DB, ingestion DB and scan-ledger DB were all `ok`. Runtime collection was configured.
+- Production scan ledger: six source runs, five success and one error. KHGM, DMO, PAÜ, Kızılay and İstanbul Yeni Yüzyıl succeeded; Bezmialem failed with DNS `gaierror` after two retries. The source error is recorded; no bypass was attempted.
+- Yeni Yüzyıl fetched 25 public list items and screened zero relevant notices. KHGM retained one relevant notice (unchanged). Telegram outbox pending 0, failed 0; no new dispatch.
+- Nginx HTTPS health was verified locally through the TLS server block; Certbot renewal dry-run succeeded. The separate public HTTPS workflow step was skipped because the collection runner returned non-zero.
+- Deployment workflow #143 therefore concluded failure due the source-runner exit status, not because the git pull, container health, storage health or TLS renewal check failed. Public-from-runner HTTPS verification for this exact SHA remains pending.
+- Production source audit in the deploy log: runtime configured 6, adapter configured 6, adapter implemented 7, public access verified 9, catalog-only 39. Audit counts do not imply successful scans.
+
+**Status:** six-source production execution is confirmed, but only 5/6 sources succeeded. Bezmialem remains an open DNS/access issue; external public HTTPS verification remains unconfirmed in this run.

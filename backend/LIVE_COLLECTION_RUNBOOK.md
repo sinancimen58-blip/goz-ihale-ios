@@ -25,3 +25,8 @@ PR #3 merged as `e3449df874cf95b2f8af714a5eb6c0c78d3f261e`, adding Bezmialem and
 The script does not configure iOS signing, push-notification credentials or user authentication. Do not expose the write token or the plain HTTP API to the internet.
 
 Each scheduled live scan also checks the Telegram outbox. If server-side Telegram credentials are configured, it calls the protected `/api/dispatch-alerts` endpoint to attempt delivery of retained alerts and prints delivery counts. If credentials are absent, it skips dispatch and reports the retained pending count; no alert is discarded. The scheduled runner never prints token or chat-ID values.
+
+
+## Deployment workflow verification semantics
+
+The SSH deployment step may return non-zero when an individual source scan fails, even after the commit has been deployed and local API/storage/TLS checks succeed. The workflow now allows the public HTTPS verification step to run after that outcome and requires the public health endpoint to report the exact workflow commit SHA. A failed source scan is recorded as a warning in the summary; public health verification still fails the job if the deployed SHA or storage checks do not match.
