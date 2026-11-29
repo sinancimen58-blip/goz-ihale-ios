@@ -1,9 +1,10 @@
 # Gözİhale source coverage audit
 
-Run from the backend directory:
+Run from the backend directory (or inside the API container to read its persisted ledger):
 
 ```bash
 python scripts/source_coverage_audit.py
+# production deployment executes this inside gozihale-api
 ```
 
 The audit is metadata-only and makes no HTTP requests. The runtime allowlist is read from the process environment, then `backend/.env`, then the deployment setup defaults. It separates:
