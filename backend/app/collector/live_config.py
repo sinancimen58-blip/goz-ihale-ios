@@ -1,4 +1,4 @@
-"""Idempotent server .env setup for four reviewed official HTML sources."""
+"""Idempotent server .env setup for six reviewed official HTML sources."""
 from pathlib import Path
 import secrets
 import subprocess
