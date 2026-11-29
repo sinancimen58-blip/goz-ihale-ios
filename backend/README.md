@@ -20,10 +20,11 @@ SQLite files are created automatically or configured via environment variables. 
 - **Dokuz Eylül hospital purchase:** current network probe failed; keep disabled until successful verification.
 - **KHGM Supply portal:** current probe reports adapter missing/invalid; keep disabled until endpoint and configuration are reviewed.
 - **Türk Kızılay:** public HTML smoke probe returned 28 links on 29 Nov 2026; reviewed generic HTML adapter is configured for production scan verification.
+- **Bezmialem Vakıf University and İstanbul Yeni Yüzyıl University:** official public listing URLs and generic HTML adapters/configuration are included in main after PR #3. The deployment and scan-ledger evidence for these two sources are still pending.
 
 ## VPS live-source activation
 
-`scripts/enable_live_collection.sh` configures KHGM, DMO, Pamukkale University Hospital and Türk Kızılay, preserves the existing token if present (otherwise creates one), rebuilds Docker Compose and runs four source scans. It installs weekday 09:00/17:00 Europe/Istanbul cron only when run as root and cron is active. See `LIVE_COLLECTION_RUNBOOK.md`.
+`scripts/enable_live_collection.sh` configures KHGM, DMO, Pamukkale University Hospital, Türk Kızılay, Bezmialem and Yeni Yüzyıl, preserves the existing token if present (otherwise creates one), rebuilds Docker Compose and runs six configured source scans. It installs weekday 09:00/17:00 Europe/Istanbul cron only when run as root and cron is active. See `LIVE_COLLECTION_RUNBOOK.md`.
 
 ## Configuration
 
