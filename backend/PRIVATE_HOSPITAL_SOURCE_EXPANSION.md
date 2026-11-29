@@ -81,3 +81,7 @@ Araştırma listesi YÖK vakıf üniversiteleri listeleri, üniversitelerin resm
 - Portal, ihale ve doğrudan temin duyurularını birim ve Trakya Üniversitesi Hastanesi üzerinden listeliyor. 29.11.2026 web arama keşfinde açık ilan ve geçmiş sonuçlar görüldü; doğrudan sayfa erişimi bu turda zaman aşımına uğradı.
 - Durum: katalog kaydı; public erişim/HTML yapısı doğrudan doğrulanamadı; adapter yok; canlı scan yok. Etkin allowlist'e alınmadı.
 - İlerleme koşulu: doğrudan erişim, link/context yapısı ve kullanım şartları doğrulanınca adapter/test.
+
+## 29 Kasım 2026 — resmi sayfa doğrulama notları
+
+- **Bezmialem Vakıf Üniversitesi:** İhale sayfası ve sayfa menüsündeki 2026 ihale numaraları kamuya açık olarak doğrulandı. Örnek sayfa: https://bezmialem.edu.tr/tr/Sayfalar/ihaleler/BVU2026037.aspx. Bu, public-page verification'dır; canlı adapter/tarama başarısı değildir.

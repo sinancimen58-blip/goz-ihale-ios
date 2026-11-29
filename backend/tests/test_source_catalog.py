@@ -34,3 +34,12 @@ def test_trakya_university_portal_is_catalog_only():
     assert key in registry
     assert registry[key].enabled is False
     assert "timed out" in registry[key].notes
+
+def test_researched_university_and_foundation_sources_are_catalogued():
+    keys = {"bezmialem_ihale", "sivas_cumhuriyet_bap_purchase", "hacettepe_hospital_purchase", "cukurova_university_procurement"}
+    by_key = {source.key: source for source in SOURCES}
+    assert keys <= by_key.keys()
+    assert all(by_key[key].official is True and by_key[key].notes for key in keys)
+    registry = {source.key: source for source in list_sources()}
+    assert keys <= registry.keys()
+    assert all(registry[key].enabled is False for key in keys)

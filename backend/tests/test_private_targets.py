@@ -16,6 +16,14 @@ def test_private_search_plan_is_metadata_only_and_requires_verification():
     plan=build_private_search_plan()
     assert plan and all(row["live_search_enabled"] is False for row in plan)
     assert all(row["verification"] == "verify_at_original_publisher" for row in plan)
-    assert all(row["channel_status"] == "procurement_channel_unverified" for row in plan)
+    assert all(row["channel_status"] in {"procurement_channel_unverified", "public_page_verified"} for row in plan)
     assert all(len(row["queries"]) >= 10 for row in plan)
     assert any('"Vakıf Gureba" "satın alma"' in row["queries"] for row in plan)
+
+def test_bezmialem_public_tender_page_is_verified_but_not_live_enabled():
+    target = next(row for row in FOUNDATION_HOSPITAL_TARGETS if row["key"] == "bezmialem")
+    assert target["channel_status"] == "public_page_verified"
+    assert target["procurement_url"].endswith("BVU2026037.aspx")
+    plan = next(row for row in build_private_search_plan() if row["target"] == target["name"])
+    assert plan["live_search_enabled"] is False
+    assert plan["verification"] == "verify_at_original_publisher"

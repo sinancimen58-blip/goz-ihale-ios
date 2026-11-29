@@ -24,3 +24,12 @@ The CLI reports keys missing from the registry and exits non-zero for that misma
 A conservative, curated alias map is used for identity fingerprints, including the historical **Vakıf Gureba / Bezmialem** names and selected foundation-hospital name variants. The source observations and displayed institution names are retained; canonicalization is only for fallback identity matching. Parent-group aliases are not used to merge unrelated campuses or brands unless their equivalence is reviewed.
 
 The audit columns do not imply that an institution is actively scanned. Only the live allowlist, configured adapter, latest ledger state and deployment evidence establish runtime coverage.
+
+## 29 Kasım 2026 — yeni keşif
+
+- **Bezmialem Vakıf Üniversitesi:** public tender-page/menu pattern verified; adapter and scan remain unverified.
+- **Sivas Cumhuriyet Üniversitesi CÜBAP:** public purchase/approximate-cost announcement listing verified; no live scan.
+- **Hacettepe Üniversitesi Hastaneleri:** public purchasing information page verified; it directs purchasing to EKAP rather than a separate notice list.
+- **Çukurova Üniversitesi:** official archive link found, but direct page fetch was unreachable; status remains not_verified.
+
+These four entries are catalogued and disabled. Public access is not equivalent to an active adapter or a successful scan.

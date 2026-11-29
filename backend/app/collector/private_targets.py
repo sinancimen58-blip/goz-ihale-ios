@@ -27,7 +27,7 @@ PRIVATE_HOSPITAL_GROUPS = [
 ]
 FOUNDATION_HOSPITAL_TARGETS = [
     {"key":"baskent_university","name":"Başkent Üniversitesi Hastaneleri","url":"https://www.baskent.edu.tr/","sector":"foundation_university_hospital","aliases":["Başkent Üniversitesi sağlık kuruluşları"],"channel_status":"procurement_channel_unverified"},
-    {"key":"bezmialem","name":"Bezmialem Vakıf Üniversitesi Hastaneleri","url":"https://bezmialem.edu.tr/tr","sector":"foundation_university_hospital","aliases":["Bezmialem Vakıf Üniversitesi","Vakıf Gureba","Bezmiâlem Hastanesi"],"channel_status":"procurement_channel_unverified"},
+    {"key":"bezmialem","name":"Bezmialem Vakıf Üniversitesi Hastaneleri","url":"https://bezmialem.edu.tr/tr","procurement_url":"https://bezmialem.edu.tr/tr/Sayfalar/ihaleler/BVU2026037.aspx","sector":"foundation_university_hospital","aliases":["Bezmialem Vakıf Üniversitesi","Vakıf Gureba","Bezmiâlem Hastanesi"],"channel_status":"public_page_verified"},
     {"key":"yeditepe_university","name":"Yeditepe Üniversitesi Hastaneleri","url":"https://www.yeditepe.edu.tr/tr","sector":"foundation_university_hospital","aliases":["Yeditepe Üniversitesi sağlık kuruluşları"],"channel_status":"procurement_channel_unverified"},
     {"key":"koc_university","name":"Koç Üniversitesi Hastanesi","url":"https://www.ku.edu.tr/","sector":"foundation_university_hospital","aliases":["Koç Üniversitesi sağlık kuruluşları"],"channel_status":"procurement_channel_unverified"},
     {"key":"acibadem_university","name":"Acıbadem Üniversitesi Hastaneleri","url":"https://www.acibadem.edu.tr/","sector":"foundation_university_hospital","aliases":["Acıbadem Mehmet Ali Aydınlar Üniversitesi"],"channel_status":"procurement_channel_unverified"},
@@ -60,6 +60,7 @@ def build_private_search_plan():
         {
             "target": target["name"],
             "target_url": target["url"],
+            "procurement_url": target.get("procurement_url"),
             "sector": target["sector"],
             "channel_status": target["channel_status"],
             "queries": ([f'"{target["name"]}" "{term}"' for term in SEARCH_TERMS] + [f'"{alias}" "satın alma"' for alias in target.get("aliases", [])]),
