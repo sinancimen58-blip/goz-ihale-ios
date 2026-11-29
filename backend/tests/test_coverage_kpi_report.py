@@ -45,3 +45,18 @@ def test_dedup_metrics_counts_cross_source_observations(tmp_path):
     assert d["fingerprints_observed"]==2
     assert d["extra_observations"]==1
     assert d["multi_source_fingerprints"]==1
+
+
+def test_requested_report_groups_are_separate_and_counted():
+    rows=[
+        {"key":"ekap","group":"national","report_group":"national_portals","public_access_status":"verified","adapter_implemented":False,"adapter_configured":False,"scan_status":"not_recorded","status":"runtime-configured"},
+        {"key":"ushas","group":"agency","report_group":"ushas","public_access_status":"not_verified","adapter_implemented":False,"adapter_configured":False,"scan_status":"not_recorded","status":"catalog-only"},
+        {"key":"dunya_eye","group":"private_eye_center","report_group":"independent_eye_centers","public_access_status":"not_verified","adapter_implemented":False,"adapter_configured":False,"scan_status":"not_recorded","status":"catalog-only"},
+        {"key":"municipal","group":"municipal_hospital","report_group":"municipalities","public_access_status":"not_verified","adapter_implemented":False,"adapter_configured":False,"scan_status":"not_recorded","status":"catalog-only"},
+    ]
+    out=source_metrics(rows)
+    assert out["by_report_group"]["national_portals"]["discovered"]==1
+    assert out["by_report_group"]["ushas"]["discovered"]==1
+    assert out["by_report_group"]["independent_eye_centers"]["discovered"]==1
+    assert out["by_report_group"]["municipalities"]["discovered"]==1
+    assert sum(v["discovered"] for v in out["by_report_group"].values())==4
