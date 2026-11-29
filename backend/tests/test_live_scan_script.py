@@ -72,11 +72,14 @@ def test_request_json_long_timeout_without_retry(monkeypatch):
     assert calls["count"]==1
 
 
-def test_live_scan_includes_all_six_configured_sources():
-    assert run_live_scan.SOURCE_KEYS == (
-        "khgm_central_notices", "dmo", "pau_hospital_purchase", "kizilay",
-        "bezmialem_ihale", "yeniyuzyil_eihale"
-    )
+def test_configured_source_keys_reads_allowlist_and_deduplicates():
+    configured = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase"
+    assert run_live_scan.configured_source_keys({"GOZ_IHALE_ENABLED_SOURCE_KEYS": configured}) == tuple(configured.split(","))
+    assert run_live_scan.configured_source_keys({"GOZ_IHALE_ENABLED_SOURCE_KEYS": configured + ",dmo"}) == tuple(configured.split(","))
+
+
+def test_configured_source_keys_uses_legacy_fallback_when_missing():
+    assert run_live_scan.configured_source_keys({}) == run_live_scan.DEFAULT_SOURCE_KEYS
 
 
 def test_main_continues_after_one_source_failure(monkeypatch, tmp_path):
@@ -98,7 +101,9 @@ def test_main_continues_after_one_source_failure(monkeypatch, tmp_path):
             return {"telegram_configured":False,"outbox":{"pending":0}}
         raise AssertionError(f"Unexpected URL: {url}")
     monkeypatch.setattr(run_live_scan,"request_json",fake_request_json)
-    monkeypatch.setattr(run_live_scan,"read_env",lambda path:{"GOZ_IHALE_API_WRITE_TOKEN":"test-token","GOZ_IHALE_PORT":"8000"})
+    configured = "khgm_central_notices,dmo,pau_hospital_purchase,kizilay,bezmialem_ihale,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase"
+    monkeypatch.setattr(run_live_scan,"read_env",lambda path:{"GOZ_IHALE_API_WRITE_TOKEN":"test-token","GOZ_IHALE_PORT":"8000","GOZ_IHALE_ENABLED_SOURCE_KEYS":configured})
     monkeypatch.setattr(run_live_scan,"BACKEND_DIR",tmp_path)
     assert run_live_scan.main()==1
-    assert calls==list(run_live_scan.SOURCE_KEYS)
+    assert calls==list(run_live_scan.configured_source_keys({"GOZ_IHALE_ENABLED_SOURCE_KEYS":configured}))
+    assert "sivas_cumhuriyet_bap_purchase" in calls
