@@ -38,3 +38,29 @@ def test_new_foundation_aliases_canonicalize_and_dedupe():
     for alias,canonical in cases:
         assert canonicalize_institution(alias) == canonical
         assert fingerprint_notice("OCT alımı",alias,"2026-11-29") == fingerprint_notice("OCT alımı",canonical,"2026-11-29")
+
+
+def test_private_hospital_group_and_foundation_aliases_dedupe():
+    cases = [
+        ("Başkent Üniversitesi Hastanesi", "Başkent Üniversitesi Hastaneleri"),
+        ("Yeditepe Üniversitesi Hastanesi", "Yeditepe Üniversitesi Hastaneleri"),
+        ("Koç Üniversitesi Hastaneleri", "Koç Üniversitesi Hastanesi"),
+        ("Biruni Üniversitesi sağlık kuruluşları", "Biruni Üniversitesi Hastanesi"),
+        ("İstinye Üniversitesi Hastanesi", "İstinye Üniversitesi Hastaneleri"),
+        ("Lokman Hekim Üniversitesi Hastanesi", "Lokman Hekim Üniversitesi Hastaneleri"),
+        ("Okan Üniversitesi Hastanesi", "İstanbul Okan Üniversitesi Hastanesi"),
+        ("Maltepe Üniversitesi Tıp Fakültesi Hastanesi", "Maltepe Üniversitesi Hastanesi"),
+        ("TOBB Ekonomi ve Teknoloji Üniversitesi", "TOBB ETÜ sağlık birimleri"),
+        ("Medical Park", "Medical Park Hastaneler Grubu"),
+        ("MLP Care", "Medical Park Hastaneler Grubu"),
+        ("Florence Nightingale", "Grup Florence Nightingale"),
+        ("Hisar Hospital", "Hisar Hospital Intercontinental"),
+        ("Veni Vidi Göz Hastaneleri", "Veni Vidi Göz"),
+        ("Maya Göz Hastanesi", "Maya Göz"),
+        ("Kudret Göz Hastanesi", "Kudret Göz"),
+        ("Troya Göz Hastanesi", "Troya Göz"),
+        ("Çukurova Göz", "Çukurova Göz Hastanesi"),
+    ]
+    for alias, canonical in cases:
+        assert canonicalize_institution(alias) == canonical
+        assert fingerprint_notice("OCT alımı", alias, "2026-11-29") == fingerprint_notice("OCT alımı", canonical, "2026-11-29")
