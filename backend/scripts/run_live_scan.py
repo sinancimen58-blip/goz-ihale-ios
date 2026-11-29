@@ -6,7 +6,7 @@ from urllib.error import HTTPError, URLError
 import json, sys, time
 
 BACKEND_DIR=Path(__file__).resolve().parents[1]
-SOURCE_KEYS=(
+DEFAULT_SOURCE_KEYS=(
     "khgm_central_notices",
     "dmo",
     "pau_hospital_purchase",
@@ -14,6 +14,18 @@ SOURCE_KEYS=(
     "bezmialem_ihale",
     "yeniyuzyil_eihale",
 )
+
+def configured_source_keys(env):
+    """Read the server allowlist; preserve order and remove duplicate keys."""
+    raw=env.get("GOZ_IHALE_ENABLED_SOURCE_KEYS")
+    if raw is None:
+        return DEFAULT_SOURCE_KEYS
+    keys=[]
+    for key in raw.split(","):
+        key=key.strip()
+        if key and key not in keys:
+            keys.append(key)
+    return tuple(keys)
 
 def read_env(path):
     values={}
@@ -75,9 +87,13 @@ def main():
     if not health or health.get("status")!="ok":
         print("API health check failed.",file=sys.stderr)
         return 2
+    source_keys=configured_source_keys(env)
+    if not source_keys:
+        print("Missing or empty GOZ_IHALE_ENABLED_SOURCE_KEYS in backend/.env",file=sys.stderr)
+        return 2
     outcomes=[]
     failed_sources=[]
-    for key in SOURCE_KEYS:
+    for key in source_keys:
         try:
             result=request_json(base+"/api/run-source/"+key,token=token,method="POST",timeout=120,retries=0)
             outcomes.append(result)
