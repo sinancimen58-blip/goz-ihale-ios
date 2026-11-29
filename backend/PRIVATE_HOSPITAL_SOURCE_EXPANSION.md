@@ -73,3 +73,11 @@ Bu doküman kaynak hedef listesini ve keşif standardını tanımlar. Yeni hedef
 - Demiroğlu Bilim Üniversitesi ve diğer vakıf üniversitelerinin tıp fakültesi hastaneleri/klinikleri
 
 Araştırma listesi YÖK vakıf üniversiteleri listeleri, üniversitelerin resmi sağlık kuruluşu sayfaları, kamuya açık SGK/kurum listeleri ve hastane resmî siteleriyle düzenli olarak güncellenir. Hedef kurum eklenmesi, aktif tarama adapter'ı olarak doğrulandığı anlamına gelmez; kaynak statüsü ayrı tutulur.
+
+
+## Yeni keşif — Trakya Üniversitesi
+
+- Resmî ihale portalı: https://ihale.trakya.edu.tr/
+- Portal, ihale ve doğrudan temin duyurularını birim ve Trakya Üniversitesi Hastanesi üzerinden listeliyor. 29.11.2026 web arama keşfinde açık ilan ve geçmiş sonuçlar görüldü; doğrudan sayfa erişimi bu turda zaman aşımına uğradı.
+- Durum: katalog kaydı; public erişim/HTML yapısı doğrudan doğrulanamadı; adapter yok; canlı scan yok. Etkin allowlist'e alınmadı.
+- İlerleme koşulu: doğrudan erişim, link/context yapısı ve kullanım şartları doğrulanınca adapter/test.
