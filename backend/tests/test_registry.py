@@ -23,9 +23,11 @@ def test_group_filter():
 
 def test_researched_sources_are_disabled_and_statuses_are_distinct():
     by_key = {source.key: source for source in SOURCES}
-    assert all(by_key[key].enabled is False for key in ("bezmialem_ihale", "sivas_cumhuriyet_bap_purchase", "hacettepe_hospital_purchase", "cukurova_university_procurement"))
+    assert all(by_key[key].enabled is False for key in ("bezmialem_ihale", "yeniyuzyil_eihale", "sivas_cumhuriyet_bap_purchase", "hacettepe_hospital_purchase", "cukurova_university_procurement"))
     assert by_key["bezmialem_ihale"].public_access_status == "verified"
     assert by_key["bezmialem_ihale"].adapter_kind == "official_html"
+    assert by_key["yeniyuzyil_eihale"].public_access_status == "verified"
+    assert by_key["yeniyuzyil_eihale"].adapter_kind == "official_html"
     assert by_key["sivas_cumhuriyet_bap_purchase"].public_access_status == "verified"
     assert by_key["sivas_cumhuriyet_bap_purchase"].adapter_kind == "official_html"
     assert by_key["hacettepe_hospital_purchase"].public_access_status == "verified"
