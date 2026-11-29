@@ -1,8 +1,9 @@
 """Unit tests for the official HTML adapter parser and URL guard."""
 import io
+import socket
 import unittest
 from unittest.mock import patch
-from .official_html_adapter import OfficialHTMLAdapter, _Links, _validate
+from .official_html_adapter import OfficialHTMLAdapter, _Links, _validate, _resolve
 
 class _FakeOpener:
     def __init__(self, data):
@@ -48,6 +49,18 @@ class OfficialHTMLParserTests(unittest.TestCase):
     @patch("socket.getaddrinfo", return_value=[(2,1,6,"",("127.0.0.1",443))])
     def test_url_guard_rejects_non_public_ip(self, mocked_dns):
         with self.assertRaises(ValueError): _validate("https://example.gov.tr/list","example.gov.tr")
+
+
+    def test_resolve_retries_transient_dns_failure(self):
+        public_dns=[(2,1,6,"",("8.8.8.8",443))]
+        with (
+            patch("socket.getaddrinfo", side_effect=[socket.gaierror("temporary DNS failure"), public_dns]) as dns,
+            patch("app.collector.official_html_adapter.time.sleep") as sleep,
+        ):
+            resolved=_resolve("example.gov.tr",443)
+        self.assertEqual(resolved,public_dns)
+        self.assertEqual(dns.call_count,2)
+        sleep.assert_called_once_with(0.25)
 
     def test_link_limit(self):
         parser=_Links()

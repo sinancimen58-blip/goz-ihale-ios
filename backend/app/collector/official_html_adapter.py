@@ -6,13 +6,14 @@ This adapter does not bypass authentication, JavaScript challenges or access con
 from html.parser import HTMLParser
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlparse, urljoin
-import socket, ipaddress
+import socket, ipaddress, time
 from .adapter import SourceAdapter
 from .models import NoticeCandidate
 
 MAX_BYTES=2_000_000
 MAX_LINKS=300
 MAX_CONTEXT_CHARS=2000
+DNS_RETRY_DELAYS_SECONDS=(0.25,0.5)
 GENERIC_LINK_LABELS={"detay","incele","görüntüle","indir","download","click here","devamı"}
 
 class _Links(HTMLParser):
@@ -94,6 +95,16 @@ class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         raise ValueError("Redirect blocked; configure the official final URL.")
 
+def _resolve(host,port):
+    """Resolve a public source host with bounded retry for transient DNS failures."""
+    for attempt in range(len(DNS_RETRY_DELAYS_SECONDS)+1):
+        try:
+            return socket.getaddrinfo(host,port,type=socket.SOCK_STREAM)
+        except socket.gaierror:
+            if attempt >= len(DNS_RETRY_DELAYS_SECONDS):
+                raise
+            time.sleep(DNS_RETRY_DELAYS_SECONDS[attempt])
+
 def _validate(url,allowed_host,dns_cache=None):
     p=urlparse(url)
     if p.scheme!="https" or not p.hostname or p.username or p.password or p.fragment:
@@ -107,7 +118,7 @@ def _validate(url,allowed_host,dns_cache=None):
     if dns_cache is not None and cache_key in dns_cache:
         resolved=dns_cache[cache_key]
     else:
-        resolved=socket.getaddrinfo(host,port,type=socket.SOCK_STREAM)
+        resolved=_resolve(host,port)
         if dns_cache is not None:
             dns_cache[cache_key]=resolved
     for item in resolved:
