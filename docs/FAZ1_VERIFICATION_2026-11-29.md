@@ -112,3 +112,17 @@ Faz 1 hâlâ **tamamlandı** olarak işaretlenemez. Dört kaynaklı production t
 ### Current acceptance decision
 
 Faz 1 is **not complete**. Backend CI, four-source production collection, isolated official-source smoke, source catalogue/alias expansion and simulator build are verified. Deployment #139 and public HTTPS health for commit `7124d871a25e1bd0a30c61eb78b597c70ad864ab` remain pending. Physical iPhone and remote APNs E2E, real authentication and broader active source coverage remain blockers.
+
+
+## 29 Kasım 2026 — 16:57 TRT source-runner audit
+
+- **Main/deployment:** documentation merge PR #4 landed as `1d8ad381cd73e581fc291b69fe14f9943dbf0232`. Deploy VPS #142 succeeded; public HTTPS health returned that SHA and primary, ingestion and scan-ledger storage checks were `ok`.
+- **Source configuration vs scan:** production audit reports six runtime-configured sources and six adapter-configured entries, but the production scan ledger still has only four latest successful sources. Bezmialem and İstanbul Yeni Yüzyıl have no scan-ledger record.
+- **Root cause confirmed in code:** `backend/scripts/run_live_scan.py` had a hard-coded four-source `SOURCE_KEYS` tuple, so it did not invoke the two newly configured sources. This is a runner bug, not proof that either source scanned successfully.
+- **Fix proposed:** PR #5 expands the runner to all six keys, continues after source-level failures, performs summary/outbox checks, and exits non-zero if any source fails. Regression tests cover the six-key list and continuation after one source failure.
+- **CI for PR #5:** Backend tests step passed in run #467; Docker image build is still in progress. PR is not merged and no production scan is claimed for the new keys.
+- **Current production scan evidence:** four sources only (KHGM, DMO, PAÜ, Kızılay), 4/4 success; one existing relevant KHGM notice, no new record in the latest scan. Telegram outbox pending/failed are zero; no new delivery in that scan.
+
+### Delivery status
+
+The six-source activation remains incomplete until PR #5 passes CI, is merged/deployed, and production scan-ledger evidence separately confirms the Bezmialem and Yeni Yüzyıl results. Catalog entries are not active scan proof.

@@ -1,6 +1,6 @@
 # Live-source activation on the VPS
 
-The collector is opt-in. The current deployment helper configures **six reviewed official HTML listing sources**: KHGM central notices, DMO, Pamukkale University Hospital, Türk Kızılay, Bezmialem Vakıf University and İstanbul Yeni Yüzyıl University. It preserves unrelated .env entries, generates a write token if none exists, rebuilds Docker Compose and runs all six configured scans. The two foundation-university listings use conservative public-list extraction; protected documents are not fetched.
+The collector is opt-in. The current deployment helper configures **six reviewed official HTML listing sources**: KHGM central notices, DMO, Pamukkale University Hospital, Türk Kızılay, Bezmialem Vakıf University and İstanbul Yeni Yüzyıl University. The scan runner iterates all six keys; a source-level error is logged and does not prevent later sources or outbox/summary checks from running, but the script returns a non-zero exit status if any source failed. It preserves unrelated .env entries, generates a write token if none exists, rebuilds Docker Compose and runs all six configured scans. The two foundation-university listings use conservative public-list extraction; protected documents are not fetched.
 
 From the repository backend folder on the VPS:
 

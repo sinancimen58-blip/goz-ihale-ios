@@ -6,7 +6,14 @@ from urllib.error import HTTPError, URLError
 import json, sys, time
 
 BACKEND_DIR=Path(__file__).resolve().parents[1]
-SOURCE_KEYS=("khgm_central_notices","dmo","pau_hospital_purchase","kizilay")
+SOURCE_KEYS=(
+    "khgm_central_notices",
+    "dmo",
+    "pau_hospital_purchase",
+    "kizilay",
+    "bezmialem_ihale",
+    "yeniyuzyil_eihale",
+)
 
 def read_env(path):
     values={}
@@ -69,13 +76,20 @@ def main():
         print("API health check failed.",file=sys.stderr)
         return 2
     outcomes=[]
+    failed_sources=[]
     for key in SOURCE_KEYS:
-        result=request_json(base+"/api/run-source/"+key,token=token,method="POST",timeout=120,retries=0)
-        outcomes.append(result)
-        print(f"{key}: {result.get('status')} | fetched={result.get('fetched_count',0)} | relevant={result.get('relevant_count',0)} | new={result.get('new_count',0)} | updated={result.get('updated_count',0)}")
-        if result.get("status") not in {"success","success_empty"}:
-            print(f"Source run failed: {key}",file=sys.stderr)
-            return 1
+        try:
+            result=request_json(base+"/api/run-source/"+key,token=token,method="POST",timeout=120,retries=0)
+            outcomes.append(result)
+            status=result.get("status")
+            print(f"{key}: {status} | fetched={result.get('fetched_count',0)} | relevant={result.get('relevant_count',0)} | new={result.get('new_count',0)} | updated={result.get('updated_count',0)}")
+            if status not in {"success","success_empty"}:
+                failed_sources.append(key)
+                print(f"Source returned non-success status: {key} ({status})",file=sys.stderr)
+        except (HTTPError,URLError,TimeoutError,OSError,ValueError) as exc:
+            failed_sources.append(key)
+            print(f"{key}: error | {type(exc).__name__}",file=sys.stderr)
+            continue
     summary=request_json(base+"/api/scan-summary")
     notices=request_json(base+"/api/priority-notices?limit=200")
     notification_status=request_json(base+"/api/notification-status")
@@ -88,6 +102,9 @@ def main():
     print(f"Priority notices API: {len(notices)} records returned")
     print(f"Telegram configured: {bool(notification_status.get('telegram_configured'))}; outbox before dispatch: {outbox}")
     print(f"Telegram dispatch: configured={dispatch_result.get('configured')}; sent={dispatch_result.get('sent',0)}; failed={dispatch_result.get('failed',0)}; pending={dispatch_result.get('pending',0)}")
+    if failed_sources:
+        print("Failed sources: "+", ".join(failed_sources),file=sys.stderr)
+        return 1
     return 0
 
 if __name__=="__main__":
