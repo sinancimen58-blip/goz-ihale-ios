@@ -1,5 +1,6 @@
 """Unit tests for the official HTML adapter parser and URL guard."""
 import io
+import socket
 import unittest
 from unittest.mock import patch
 from .official_html_adapter import OfficialHTMLAdapter, _Links, _validate
@@ -45,7 +46,7 @@ class OfficialHTMLParserTests(unittest.TestCase):
         with self.assertRaises(ValueError): _validate("https://user:pass@example.gov.tr/list","example.gov.tr")
         with self.assertRaises(ValueError): _validate("https://example.gov.tr/list#x","example.gov.tr")
 
-    @patch("socket.getaddrinfo", return_value=[(2,1,6,"",("127.0.0.1",443))])
+    @patch("socket.getaddrinfo", return_value=[(2,1,6,"",("127.0.0.1",443)])
     def test_url_guard_rejects_non_public_ip(self, mocked_dns):
         with self.assertRaises(ValueError): _validate("https://example.gov.tr/list","example.gov.tr")
 
