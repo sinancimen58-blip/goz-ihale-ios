@@ -215,3 +215,11 @@ These six records were checked against the existing registry and target inventor
 
 - Existing source key `selcuk_university_hospital_purchase` remains `not_verified`. Official search-index results show the hospital's current “İhaleler” list and an ophthalmology clinic purchase entry, but direct fetch of the canonical listing returned 502 and a linked notice timed out. Do not promote its public-access status or implement an adapter until direct listing behavior is independently verified.
 - Evidence: https://hastane.selcuk.edu.tr/ihaleler and indexed eye-related notice https://hastane.selcuk.edu.tr/index.php/portfolio/yrd-doc-omer-faruk-cicek/assets/img/panel/uploads/ihaleler/2026-09-08_10-15-46_105545.rtf
+
+
+## Kilis Devlet Hastanesi direct-purchase listing verified — 30 November 2026
+
+- `kilis_state_hospital_purchase`: https://kilisism.saglik.gov.tr/TR-39787/dogrudan-temin.html — the official Kilis İl Sağlık Müdürlüğü site tree links a Kilis Devlet Hastanesi direct-purchase page. The direct listing was opened and displays dated purchase notices. The page is publicly accessible; item-level ophthalmology relevance has not been confirmed.
+- Status: added to registry and official discovery catalog as public-listing-verified, disabled and adapter-free; reconciled to the target inventory. No production scan or adapter is claimed.
+- Duplicate check: current main registry, source catalog, target inventory and open PR list were checked after PR #45 merged. No Kilis State Hospital source or target key was found.
+- Evidence: https://kilisism.saglik.gov.tr/TR-49740/kilis-devlet-hastanesi.html and https://kilisism.saglik.gov.tr/TR-39787/dogrudan-temin.html
