@@ -108,3 +108,13 @@ def test_5ocak_hospital_purchase_listing_is_in_official_discovery_catalog():
     source = by_key["adan_5ocak_hospital_purchase"]
     assert source.official is True
     assert source.url == "https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html"
+
+
+def test_ktu_purchase_listing_is_official_and_catalogued_without_adapter():
+    source = {item.key: item for item in SOURCES}["ktu_purchase_system"]
+    registry = {item.key: item for item in list_sources()}["ktu_purchase_system"]
+    assert source.official is True
+    assert source.url == "https://online.ktu.edu.tr/ilanListesi.aspx"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
