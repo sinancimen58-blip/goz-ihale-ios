@@ -119,7 +119,7 @@ def report_group_for(source):
         return "private_hospitals"
     if group == "private_eye_center":
         return "independent_eye_centers"
-    if group in {"university_hospital", "university"} or key in PUBLIC_HOSPITAL_KEYS:
+    if group in {"university_hospital", "university", "public_hospital", "city_hospital", "eye_hospital"} or key in PUBLIC_HOSPITAL_KEYS:
         return "public_hospital_sources"
     if group == "international":
         return "international"
