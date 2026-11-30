@@ -232,3 +232,35 @@ def test_baskent_target_reconciles_to_source_registry():
     assert target["registry_status"] == "source_catalogued"
     assert target["registry_key"] == "baskent_university_procurement"
     assert target["candidate_url"] == source.url
+
+
+
+def test_okan_and_yeditepe_hospital_listings_are_public_verified_but_unimplemented():
+    sources = {item.key: item for item in list_sources()}
+    keys = ("okan_university_hospital_procurement", "yeditepe_university_hospital_procurement")
+    for key in keys:
+        source = sources[key]
+        assert source.public_access_status == "verified"
+        assert source.adapter_kind == "none"
+        assert source.enabled is False
+        assert report_group_for(source) == "foundation_universities"
+
+
+def test_okan_yeditepe_sources_and_biruni_target_reconcile():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    sources = {item.key: item for item in list_sources()}
+    for target_id, key in (
+        ("okan_university_hospital", "okan_university_hospital_procurement"),
+        ("yeditepe_university_hospital", "yeditepe_university_hospital_procurement"),
+    ):
+        target = targets[target_id]
+        source = sources[key]
+        assert target["registry_status"] == "source_catalogued"
+        assert target["registry_key"] == key
+        assert target["candidate_url"] == source.url
+    biruni = targets["biruni_university_hospital"]
+    assert biruni["registry_status"] == "target_only"
+    assert biruni["registry_key"] == ""
+    assert biruni["url_status"] == "purchase_unit_only"
