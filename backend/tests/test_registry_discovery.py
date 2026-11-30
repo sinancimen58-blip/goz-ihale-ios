@@ -218,7 +218,7 @@ def test_baskent_university_hospital_purchase_listing_is_catalogued_public_verif
     assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
-    assert report_group_for(source) == "public_hospital_sources"
+    assert report_group_for(source) == "foundation_universities"
 
 
 def test_baskent_target_reconciles_to_source_registry():
