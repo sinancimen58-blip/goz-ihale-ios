@@ -70,17 +70,26 @@ def test_corum_erololcok_purchase_menu_is_catalog_only():
     assert report_group_for(source) == "public_hospital_sources"
 
 
-def test_5ocak_hospital_site_tree_remains_unverified_catalog_only():
+def test_5ocak_hospital_public_purchase_listing_is_verified_but_adapter_unimplemented():
     source = {item.key: item for item in list_sources()}["adan_5ocak_hospital_purchase"]
-    assert source.public_access_status == "not_verified"
+    assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
+    assert source.enabled is False
     assert report_group_for(source) == "public_hospital_sources"
+
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["adan_5ocak_hospital"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == "adan_5ocak_hospital_purchase"
+    assert target["candidate_url"] == source.url
 
 
 def test_november_30_public_hospital_discovery_sources_are_categorized():
     sources = {source.key: source for source in list_sources()}
     expected = {
-        "bozok_hospital_purchase": "not_verified",
+        "bozok_hospital_purchase": "verified",
         "bursa_city_hospital_purchase": "not_verified",
         "adanakarsiyaka_hospital_purchase": "verified",
         "cerkezkoy_hospital_purchase": "verified",
@@ -115,6 +124,7 @@ def test_new_public_hospital_targets_reconcile_to_registry():
         "dr_ekrem_tok": "dr_ekrem_tok_purchase",
         "yuregir_hospital": "yuregir_hospital_purchase",
         "sincan_eah": "sincan_eah_purchase",
+        "ksu_hospital": "ksu_hospital_purchase",
     }
     for target_id, key in expected.items():
         row = targets[target_id]
@@ -140,6 +150,22 @@ def test_medipol_and_akdeniz_public_listing_pages_are_verified():
         assert source.adapter_kind == "none"
         assert source.enabled is False
 
+
+
+def test_yozgat_bozok_hospital_public_listing_verified_but_adapter_unimplemented():
+    source = {item.key: item for item in list_sources()}["bozok_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_ksu_hospital_public_listing_verified_but_adapter_unimplemented():
+    source = {item.key: item for item in list_sources()}["ksu_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
 
 def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
@@ -264,3 +290,18 @@ def test_okan_yeditepe_sources_and_biruni_target_reconcile():
     assert biruni["registry_status"] == "target_only"
     assert biruni["registry_key"] == ""
     assert biruni["url_status"] == "purchase_unit_only"
+
+def test_kizilay_logistics_public_listing_is_verified_and_reconciled():
+    source = {item.key: item for item in list_sources()}["kizilay_logistics"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "kizilay"
+
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["kizilay_logistics"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == "kizilay_logistics"
+    assert target["candidate_url"] == source.url

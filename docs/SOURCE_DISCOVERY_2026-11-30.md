@@ -183,3 +183,22 @@ These six records were checked against the existing registry and target inventor
 - EKAP probe: `ekap.kik.gov.tr` DNS resolved in the CI probe to `94.55.123.183`, but TLS handshakes failed for the default, TLS 1.2 and TLS 1.3 probe modes with `SSLV3_ALERT_HANDSHAKE_FAILURE`. The official bulletin-download page is browser-accessible and displays the 30 November 2026 bulletin page, but this does not prove the collector endpoint can be fetched from the VPS. EKAP remains unconfigured and no scan/adapter success is claimed.
 - Bezmialem probe: CI DNS resolved `bezmialem.edu.tr` to `84.51.3.104`; default/TLS 1.2 negotiation succeeded, while TLS 1.3 failed. The production scan ledger in the deployment/collection workflow logs records `gaierror errno=-2 (Name or service not known)` for `bezmialem_ihale`, with two retries and zero fetched notices. This indicates a resolver failure in the VPS collection context, not proof that the public site is unavailable; the root cause remains unconfirmed. Do not pin the IP or claim a fix until the VPS resolver/container DNS is diagnosed and retested.
 - Production scan workflow evidence: repeated six-source success/one-source-error summaries (the single error is Bezmialem) are limited to workflow log evidence; direct SSH and independent live-ledger access from this environment are not available. CI source smoke is not production scan evidence.
+
+
+## Yozgat Bozok public listing verification and KSU source discovery — 30 November 2026
+
+- `bozok_hospital_purchase`: https://hastane.bozok.edu.tr/ — the official hospital homepage directly opened. Its current direct-purchase section shows dated notices (including 30 November 2026); official individual eye-related notices are independently accessible (autorefractor/keratometer with non-contact tonometer, eye surgery table, lens and other diagnostic/device purchases). Public listing access is verified; no adapter, runtime configuration or production scan is claimed. The existing target is reconciled and promoted from catalog-only to public-listing-verified.
+- `ksu_hospital_purchase`: https://hastane.ksu.edu.tr/satinalma-ilanlar/ — the official Kahramanmaraş Sütçü İmam University hospital page directly opened. It exposes separate Döner Sermaye Doğrudan Temin, İhale and Hospital Budget sections with dated entries; public-listing access verified. A new source and target are catalogued, with adapter/configuration/production scan disabled. Ophthalmology-specific item relevance is not confirmed.
+- Duplicate check: current main registry, target inventory and open PR list checked; no KSU source key or target row found. Existing Bozok source/target was updated rather than duplicated.
+- KPI delta: registry 84 -> 85; public verified 42 -> 44; adapter/configured 7 -> 7; target inventory 59 -> 60; source-catalogued targets 24 -> 25; target-only 35 unchanged. Scan-ledger, recall and dedup benchmark metrics unchanged.
+
+## Kızılay Lojistik public announcement listing verified — 30 November 2026
+
+- `kizilay_logistics`: https://kizilaylojistik.com.tr/ihale-duyurulari — the official Kızılay Lojistik page directly opened; a dated October 2026 purchase announcement for Sahra Hastanesi supplies is visible. This verifies public access to the announcement page, not a continuously current feed or ophthalmology relevance.
+- Status: existing source registry key promoted to public-listing-verified and reconciled to target inventory. Adapter, runtime configuration and production scan remain unimplemented.
+- Duplicate check: the existing source key was reused; no duplicate source was created.
+
+## Adana 5 Ocak Devlet Hastanesi public purchasing index verified — 30 November 2026
+
+- `adan_5ocak_hospital_purchase`: https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html — official paginated purchasing index opened directly on 2026-11-30; dated entries and page navigation are visible. Search-indexed entries show ophthalmology-related purchases, but this pass did not independently confirm item-level relevance from the live listing page.
+- Status: existing registry source promoted to public-listing-verified, URL updated to the purchase index, and a target-inventory row reconciled. Adapter, runtime configuration and production scan remain unimplemented.

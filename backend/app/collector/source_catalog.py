@@ -37,6 +37,7 @@ SOURCES = [
  Source("cukurova_university_procurement","Çukurova Üniversitesi İhale Arşivi","https://arsiv.cukurova.edu.tr/ihaleler/20260001","university",True,"Official archive link found, but direct fetch returned target_unreachable 2026-11-29; catalog-only."),
  Source("ushas","USHAŞ Tedarik Yönetim Sistemi","https://www.ushas.gov.tr/tedarik-yonetim-sistemi/","agency",True,"Supplier portal; public listing/access requirements remain to be reviewed."),
  Source("kizilay","Türk Kızılay İhale İlanları","https://www.kizilay.org.tr/IhaleIlanlari","institution",True,"Public listing page verified; supplier portal may be required for bidding."),
+ Source("kizilay_logistics","Kızılay Lojistik İhale Duyuruları","https://kizilaylojistik.com.tr/ihale-duyurulari","institution",True,"Official public announcements page opened 2026-11-30; a dated 2026 purchase notice is visible. Current feed continuity and adapter not verified."),
  Source("tika","TİKA satın alma duyuruları","https://tika.gov.tr/","agency",True,"Official entry point; procurement-specific endpoint not verified."),
  Source("presidency_support","Cumhurbaşkanlığı destek hizmetleri","https://www.tccb.gov.tr/","agency",True,"Official entry point; procurement-specific endpoint not verified."),
  Source("yeniyuzyil_eihale","İstanbul Yeni Yüzyıl Üniversitesi E-İhale","https://ihale.yeniyuzyil.edu.tr/","foundation_university_hospital",True,"Public notice list verified; generic HTML adapter enabled for title/context extraction, while some documents may require login."),
@@ -45,6 +46,8 @@ SOURCES = [
  Source("baskent_university_procurement","Başkent Üniversitesi Hastaneleri ve Üniversite Satın Alma","https://satinalma.baskent.edu.tr/kw/","foundation_university_hospital",True,"Official public purchase page with current medical-device notices; ophthalmology relevance not confirmed, adapter and scan not implemented."),
  Source("okan_university_hospital_procurement","İstanbul Okan Üniversitesi Hastanesi İhale Duyuruları","https://www.okan.edu.tr/ihale/","foundation_university_hospital",True,"Official public tender index fetched 2026-11-30; current/dated hospital procurement listing includes medical consumables. No adapter or scan."),
  Source("yeditepe_university_hospital_procurement","Yeditepe Üniversitesi Hastaneleri İhale Duyuruları","https://yeditepe.edu.tr/tr/ihale-duyurulari","foundation_university_hospital",True,"Official public hospital tender list verified 2026-11-30; medical-device procurement entries are visible. No adapter or scan."),
+ Source("ksu_hospital_purchase","Kahramanmaraş Sütçü İmam Üniversitesi Sağlık Uygulama ve Araştırma Hastanesi Satın Alma İlanları","https://hastane.ksu.edu.tr/satinalma-ilanlar/","university_hospital",True,"Official public direct-purchase and tender listing fetched 2026-11-30; dated notices are visible. No adapter or production scan."),
+ Source("adan_5ocak_hospital_purchase","Adana 5 Ocak Devlet Hastanesi Satın Alma İlanları","https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html","public_hospital",True,"Official paginated public purchasing listing fetched 2026-11-30; dated entries and pagination are visible. No adapter or production scan."),
 
 ]
 
