@@ -43,6 +43,8 @@ SOURCES = [
  Source("tinaztepe_purchase","İzmir Tınaztepe Üniversitesi Satın Alma ve Ambar Birimi","https://tinaztepe.edu.tr/satin-alma-ve-ambar-birimi","foundation_university_hospital",True,"Official purchase-unit page and a public notice page fetched 2026-11-29; no adapter or scan."),
  Source("atlas_purchase","İstanbul Atlas Üniversitesi Satın Alma Duyuruları","https://www.atlas.edu.tr/genel-sekreterlik-ve-idari-birimler","foundation_university_hospital",True,"Search discovery linked to purchasing announcements; direct page timed out 2026-11-29; public access remains unverified."),
  Source("baskent_university_procurement","Başkent Üniversitesi Hastaneleri ve Üniversite Satın Alma","https://satinalma.baskent.edu.tr/kw/","foundation_university_hospital",True,"Official public purchase page with current medical-device notices; ophthalmology relevance not confirmed, adapter and scan not implemented."),
+ Source("okan_university_hospital_procurement","İstanbul Okan Üniversitesi Hastanesi İhale Duyuruları","https://www.okan.edu.tr/ihale/","foundation_university_hospital",True,"Official public tender index fetched 2026-11-30; current/dated hospital procurement listing includes medical consumables. No adapter or scan."),
+ Source("yeditepe_university_hospital_procurement","Yeditepe Üniversitesi Hastaneleri İhale Duyuruları","https://yeditepe.edu.tr/tr/ihale-duyurulari","foundation_university_hospital",True,"Official public hospital tender list verified 2026-11-30; medical-device procurement entries are visible. No adapter or scan."),
 
 ]
 

@@ -166,3 +166,20 @@ These six records were checked against the existing registry and target inventor
 - Status: public listing access verified; ophthalmology item-level relevance remains unconfirmed. Adapter, runtime configuration and production scan are not implemented or claimed.
 - Duplicate check: neither this source key nor a Başkent target row was present in main registry or target inventory before this change.
 - Inventory delta: 55 -> 56 targets; source-catalogued 21 -> 22; target-only remains 34. Registry delta: 81 -> 82; public verified 39 -> 40. Adapter/configured/production scan counts unchanged.
+
+
+## Okan and Yeditepe university-hospital procurement listings; Biruni target-only — 30 November 2026
+
+- `okan_university_hospital_procurement`: https://www.okan.edu.tr/ihale/ — official public tender index directly opened. The index lists dated hospital procurement entries, including a 413-item medical-consumables tender and a 130-item medicine/serum procurement. Ophthalmology-specific relevance is not confirmed.
+- `yeditepe_university_hospital_procurement`: https://yeditepe.edu.tr/tr/ihale-duyurulari — official public tender listing directly opened; dated hospital and medical-device procurement entries are visible. Ophthalmology-specific relevance is not confirmed.
+- Both listing sources are catalogued and public-access verified; adapters, runtime configuration and production scans are not implemented or claimed.
+- `biruni_university_hospital`: official purchasing-directorate page https://www.biruni.edu.tr/idari-birimler/satinalma-direktorlugu was found, but no stable public notice-list endpoint was located. It remains target-only, not a source/adapter.
+- Duplicate check: main registry, target inventory and open PR list were checked before branch creation; no Okan, Yeditepe or Biruni target/source keys were present. No adapter or allowlist changes.
+- Inventory delta from post-Başkent main: 56 -> 59 targets; source-catalogued 22 -> 24; target-only 34 -> 35. Registry: 82 -> 84; public verified 40 -> 42. Adapter/configured/production-scan counts unchanged.
+
+
+## EKAP and Bezmialem probe blockers — 30 November 2026
+
+- EKAP probe: `ekap.kik.gov.tr` DNS resolved in the CI probe to `94.55.123.183`, but TLS handshakes failed for the default, TLS 1.2 and TLS 1.3 probe modes with `SSLV3_ALERT_HANDSHAKE_FAILURE`. The official bulletin-download page is browser-accessible and displays the 30 November 2026 bulletin page, but this does not prove the collector endpoint can be fetched from the VPS. EKAP remains unconfigured and no scan/adapter success is claimed.
+- Bezmialem probe: CI DNS resolved `bezmialem.edu.tr` to `84.51.3.104`; default/TLS 1.2 negotiation succeeded, while TLS 1.3 failed. The production scan ledger in the deployment/collection workflow logs records `gaierror errno=-2 (Name or service not known)` for `bezmialem_ihale`, with two retries and zero fetched notices. This indicates a resolver failure in the VPS collection context, not proof that the public site is unavailable; the root cause remains unconfirmed. Do not pin the IP or claim a fix until the VPS resolver/container DNS is diagnosed and retested.
+- Production scan workflow evidence: repeated six-source success/one-source-error summaries (the single error is Bezmialem) are limited to workflow log evidence; direct SSH and independent live-ledger access from this environment are not available. CI source smoke is not production scan evidence.
