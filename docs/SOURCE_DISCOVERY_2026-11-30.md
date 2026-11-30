@@ -146,3 +146,8 @@ These six records were checked against the existing registry and target inventor
 
 - `ege_university_dsim_purchase`: https://donersermaye.ege.edu.tr/ — official Ege University Döner Sermaye homepage and indexed page content show a `SATINALMA İLANLARI` menu under the purchasing unit. Exact listing URL and public listing behavior remain unresolved; direct page fetch timed out during this pass.
 - Status: catalog-only discovery candidate and target inventory entry. Public-access status remains not verified; no adapter, configuration or production scan is claimed. Evidence references: https://donersermaye.ege.edu.tr/ and https://donersermaye.ege.edu.tr/tr-13067/ihale_birimi.html
+
+## Adana Dr. Ekrem Tok Ruh Sağlığı ve Hastalıkları Hastanesi — public direct-purchase listing verified — 30 November 2026
+
+- `dr_ekrem_tok_purchase`: https://ekremtokrsh.saglik.gov.tr/TR-402815/dogrudan-temin-ilanlari.html — the official page was directly opened on 2026-11-30 and displays dated direct-purchase PDF entries, including current November 2026 notices. A historical `Göz Acil Yıkama Kiti` entry is also visible in the listing archive (January 2026).
+- Status: source and target catalogued; public listing verified. The eye-related item is historical and does not establish current ophthalmology-specific relevance. Adapter, runtime configuration and production scan remain unimplemented.
