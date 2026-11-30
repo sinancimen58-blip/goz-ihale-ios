@@ -184,10 +184,10 @@ def main():
     print(f"\nBenchmark: reviewed={b['reviewed_records']} | capture recall={b['capture_recall']}% | end-to-end recall={b['end_to_end_recall']}% | precision={b['precision']}%")
     if b["warning"]: print("  "+b["warning"])
     t=data["target_inventory"]
-    print(f\"\\nTarget inventory: total={t['targets_total']} | source-catalogued={t['source_catalogued']} | target-only={t['target_only']} | reference issues={len(t['missing_registry_reference'])+len(t['url_mismatch'])}\")
+    print(f"\nTarget inventory: total={t['targets_total']} | source-catalogued={t['source_catalogued']} | target-only={t['target_only']} | reference issues={len(t['missing_registry_reference'])+len(t['url_mismatch'])}")
     for issue in t['missing_registry_reference']+t['url_mismatch']:
-        print(\"  TARGET ISSUE: \"+issue)
-    d=data[\"dedup\"]
+        print("  TARGET ISSUE: "+issue)
+    d=data["dedup"]
     print(f"\nDedup observations: {d['observations']} | fingerprints observed: {d['fingerprints_observed']} | extra observations: {d['extra_observations']} | multi-source fingerprints: {d['multi_source_fingerprints']}")
     if d.get("note"): print("  "+d["note"])
     if data["unregistered_runtime_keys"]: print("ERROR: runtime keys missing from registry:",data["unregistered_runtime_keys"])
