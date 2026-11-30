@@ -202,3 +202,16 @@ These six records were checked against the existing registry and target inventor
 
 - `adan_5ocak_hospital_purchase`: https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html — official paginated purchasing index opened directly on 2026-11-30; dated entries and page navigation are visible. Search-indexed entries show ophthalmology-related purchases, but this pass did not independently confirm item-level relevance from the live listing page.
 - Status: existing registry source promoted to public-listing-verified, URL updated to the purchase index, and a target-inventory row reconciled. Adapter, runtime configuration and production scan remain unimplemented.
+
+
+## Karadeniz Teknik Üniversitesi official direct-purchase listing verified — 30 November 2026
+
+- `ktu_purchase_system`: https://online.ktu.edu.tr/ilanListesi.aspx — official “Satın Alma İlan Listesi” directly opened. The public table shows current dated notices (including 30 November 2026 entries); public listing access is verified. This is the university's general direct-purchase list, not a hospital-only or ophthalmology feed. Offer/login access and item-level ophthalmology relevance are not verified.
+- Status: added to the source registry and discovery catalog as public-listing-verified, disabled, adapter-free; reconciled to a university target row. No production scan or adapter is claimed.
+- Duplicate check: main registry, source catalog, target inventory and open PR list checked; no KTU source or target row existed.
+- KPI delta proposed by this PR: registry 85 -> 86; public verified 46 -> 47; target inventory 62 -> 63; source-catalogued targets 27 -> 28; target-only remains 35. Adapter/configured/production scan counts unchanged.
+
+## Selçuk Üniversitesi hospital listing — search-index evidence only, direct fetch remains blocked — 30 November 2026
+
+- Existing source key `selcuk_university_hospital_purchase` remains `not_verified`. Official search-index results show the hospital's current “İhaleler” list and an ophthalmology clinic purchase entry, but direct fetch of the canonical listing returned 502 and a linked notice timed out. Do not promote its public-access status or implement an adapter until direct listing behavior is independently verified.
+- Evidence: https://hastane.selcuk.edu.tr/ihaleler and indexed eye-related notice https://hastane.selcuk.edu.tr/index.php/portfolio/yrd-doc-omer-faruk-cicek/assets/img/panel/uploads/ihaleler/2026-09-08_10-15-46_105545.rtf
