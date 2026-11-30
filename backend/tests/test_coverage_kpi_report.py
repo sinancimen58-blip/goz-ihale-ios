@@ -1,6 +1,8 @@
 import csv
 from pathlib import Path
 from scripts.coverage_kpi_report import benchmark_metrics, dedup_metrics, source_metrics
+from app.collector.registry import list_sources
+from app.collector.source_coverage import report_group_for
 
 def test_source_metrics_group_counts():
     rows=[
