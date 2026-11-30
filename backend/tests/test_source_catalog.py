@@ -84,3 +84,15 @@ def test_okan_and_yeditepe_hospital_procurement_sources_are_official_catalogued(
     assert by_key[keys[1]].url == "https://yeditepe.edu.tr/tr/ihale-duyurulari"
     assert all(key in registry and registry[key].enabled is False for key in keys)
     assert all(registry[key].adapter_kind == "none" for key in keys)
+
+
+def test_ksu_hospital_purchase_listing_is_official_catalogued_and_disabled():
+    key = "ksu_hospital_purchase"
+    by_key = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    assert key in by_key and by_key[key].official is True
+    assert by_key[key].url == "https://hastane.ksu.edu.tr/satinalma-ilanlar/"
+    assert key in registry
+    assert registry[key].public_access_status == "verified"
+    assert registry[key].enabled is False
+    assert registry[key].adapter_kind == "none"
