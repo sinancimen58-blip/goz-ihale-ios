@@ -191,3 +191,9 @@ These six records were checked against the existing registry and target inventor
 - `ksu_hospital_purchase`: https://hastane.ksu.edu.tr/satinalma-ilanlar/ — the official Kahramanmaraş Sütçü İmam University hospital page directly opened. It exposes separate Döner Sermaye Doğrudan Temin, İhale and Hospital Budget sections with dated entries; public-listing access verified. A new source and target are catalogued, with adapter/configuration/production scan disabled. Ophthalmology-specific item relevance is not confirmed.
 - Duplicate check: current main registry, target inventory and open PR list checked; no KSU source key or target row found. Existing Bozok source/target was updated rather than duplicated.
 - KPI delta: registry 84 -> 85; public verified 42 -> 44; adapter/configured 7 -> 7; target inventory 59 -> 60; source-catalogued targets 24 -> 25; target-only 35 unchanged. Scan-ledger, recall and dedup benchmark metrics unchanged.
+
+## Kızılay Lojistik public announcement listing verified — 30 November 2026
+
+- `kizilay_logistics`: https://kizilaylojistik.com.tr/ihale-duyurulari — the official Kızılay Lojistik page directly opened; a dated October 2026 purchase announcement for Sahra Hastanesi supplies is visible. This verifies public access to the announcement page, not a continuously current feed or ophthalmology relevance.
+- Status: existing source registry key promoted to public-listing-verified and reconciled to target inventory. Adapter, runtime configuration and production scan remain unimplemented.
+- Duplicate check: the existing source key was reused; no duplicate source was created.
