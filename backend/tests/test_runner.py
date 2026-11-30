@@ -110,3 +110,20 @@ def test_optional_html_dns_failure_does_not_abort_other_sources(monkeypatch):
     adapters = runner.configured_adapters()
     assert "primary" in adapters
     assert "secondary" not in adapters
+
+ 
+def test_safe_collection_error_summary_reports_dns_without_host():
+    error = socket.gaierror(-2, "Name or service not known")
+    summary = runner.safe_collection_error_summary(error)
+    assert "gaierror" in summary
+    assert "errno=-2" in summary
+    assert "Name or service not known" in summary
+    assert "bezmialem.edu.tr" not in summary
+
+
+def test_safe_collection_error_summary_reports_http_status_without_url():
+    error = HTTPError("https://example.invalid/private?token=secret", 503, "Unavailable", None, None)
+    summary = runner.safe_collection_error_summary(error)
+    assert summary == "HTTP 503"
+    assert "example.invalid" not in summary
+    assert "secret" not in summary
