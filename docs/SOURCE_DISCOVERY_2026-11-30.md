@@ -103,3 +103,9 @@ These are source-discovery records, not adapter or live-scan claims. Gazi's own 
 | cukurova_state_hospital_purchase | https://cukurovadh.saglik.gov.tr/TR-1479436/diger-dogrudan-temin-alimlar-2025-veoncesi.html — official historic direct-purchase archive with public PDF links. | Public archive verified; historic (2025 and earlier), not a current feed; adapter/scan not implemented. |
 
 These six records were checked against the existing registry and target inventory before promotion. They are source records, not production scan claims. No adapter was enabled.
+
+
+## Kayseri City Hospital — public ophthalmology purchasing archive verified — 30 November 2026
+
+- `kayseri_city_hospital_purchase`: https://kayserisehir.saglik.gov.tr/TR-199366/dogrudan-temin-alimlari.html is the official monthly 22/D direct-purchase archive index. The index currently links 2026 monthly notices. Public eye-related examples were verified in the February archive (eye sponge and ophthalmic solution), June archive (eye-clinic supplies and SF6 intraocular gas), and July archive (25-gauge chandelier illumination probe): https://kayserisehir.saglik.gov.tr/TR-1467962/2026-yili-subat-ayi-22d-dogrudan-temin-alimlari.html?Sayfa=7 ; https://kayserisehir.saglik.gov.tr/TR-1548693/2026-yili-haziran-ayi-22-d-dogrudan-temin-alimlari.html?Sayfa=4 ; https://kayserisehir.saglik.gov.tr/TR-1565855/2026-yili-temmuz-ayi-22d-dogrudan-temin-alimlari.html?Sayfa=6 .
+- Status: public listing verified; source registry and target inventory updated. The endpoint is a month-index/archive pattern requiring multi-page collection. No source-specific adapter, runtime configuration, or production scan is claimed.

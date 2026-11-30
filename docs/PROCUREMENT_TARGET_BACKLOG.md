@@ -1,6 +1,6 @@
 # Procurement source discovery target backlog (30 November 2026)
 
-This is a **target-institution backlog**, not a source registry. These 30 metropolitan municipality targets and 8 private hospital/eye-care targets do not increase the discovered-source KPI until a real purchasing channel has been located and verified.
+This is a **target-institution backlog**, not a source registry. Target-only institutions do not increase the discovered-source KPI until a real purchasing channel has been located and verified. The inventory currently contains 30 metropolitan municipality targets, 8 private hospital/eye-care targets and 7 public/city-hospital source targets.
 
 - `registry_status=target_only`: no stable, independently verified purchasing portal is recorded for this target.
 - `candidate_url`: a lead only, not a public-access claim. Review the URL and record evidence before promotion to the source registry.
@@ -8,7 +8,7 @@ This is a **target-institution backlog**, not a source registry. These 30 metrop
 - Search the target's official purchasing/contracting page and cross-check EKAP where applicable. Do not infer endpoints from general homepages or enable adapters without a listing-page probe.
 - Keep target counts separate from source-portal KPIs and production scan ledger.
 
-Inventory includes 30 metropolitan municipality health/medical purchasing targets, five private hospital groups, and three independent eye-care chains. Four municipality targets (Ankara, Kahramanmaraş, Bursa and Mersin) have since been promoted to `source_catalogued` with a registry key and verified public-listing URL. This does not imply adapter or ophthalmology-item coverage. The remaining 26 municipality targets and all eight private/independent targets are still target-only.
+Inventory includes 30 metropolitan municipality health/medical purchasing targets, 8 private hospital/independent eye-care targets, and 7 public/city-hospital source targets. Four municipality targets (Ankara, Kahramanmaraş, Bursa and Mersin) and all seven public/city-hospital targets are `source_catalogued` with registry keys and public-listing evidence. This does not imply adapter or production scan coverage. The remaining 26 municipality targets and all eight private/independent targets are still target-only. Total inventory: 45 targets; 11 source-catalogued and 34 target-only.
 
 
 ## Reconciliation rules
