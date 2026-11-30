@@ -51,7 +51,7 @@ jobs:
           os.environ["GOZ_IHALE_HTML_PAGE_BEZMIALEM_IHALE"] = "https://bezmialem.edu.tr/tr/Sayfalar/idari/satinalma-direktorlugu/ihaleler.aspx"
           os.environ["GOZ_IHALE_HTML_PAGE_YENIYUZYIL_EIHALE"] = "https://ihale.yeniyuzyil.edu.tr/"
           os.environ["GOZ_IHALE_HTML_PAGE_SIVAS_CUMHURIYET_BAP_PURCHASE"] = "https://cubap.cumhuriyet.edu.tr/satinalma"
-          os.environ["GOZ_IHALE_HTML_PAGE_SIVAS_STATE_HOSPITAL_PURCHASE"] = "https://sivasdh.saglik.gov.tr/TR-524990/dogrudan-temin.html"
+          os.environ["GOZ_IHALE_HTML_PAGE_SIVAS_STATE_HOSPITAL_PURCHASE"] = "https://sivasdh.saglik.gov.tr/TR,524990/dogrudan-temin.html"
           os.environ["GOZ_IHALE_INGEST_DB"] = os.path.join(temp, "ingestion.db")
           os.environ["GOZ_IHALE_SCAN_DB"] = os.path.join(temp, "scan.db")
 
