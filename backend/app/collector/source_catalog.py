@@ -49,6 +49,7 @@ SOURCES = [
  Source("ksu_hospital_purchase","Kahramanmaraş Sütçü İmam Üniversitesi Sağlık Uygulama ve Araştırma Hastanesi Satın Alma İlanları","https://hastane.ksu.edu.tr/satinalma-ilanlar/","university_hospital",True,"Official public direct-purchase and tender listing fetched 2026-11-30; dated notices are visible. No adapter or production scan."),
  Source("adan_5ocak_hospital_purchase","Adana 5 Ocak Devlet Hastanesi Satın Alma İlanları","https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html","public_hospital",True,"Official paginated public purchasing listing fetched 2026-11-30; dated entries and pagination are visible. No adapter or production scan."),
 
+ Source("ktu_purchase_system","Karadeniz Teknik Üniversitesi Satın Alma İlan Listesi","https://online.ktu.edu.tr/ilanListesi.aspx","university",True,"Official public direct-purchase list opened 2026-11-30; dated entries are visible. Offer/login access and ophthalmology relevance not verified; no adapter or production scan."),
 ]
 
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
