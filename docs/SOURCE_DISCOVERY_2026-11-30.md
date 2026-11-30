@@ -197,3 +197,8 @@ These six records were checked against the existing registry and target inventor
 - `kizilay_logistics`: https://kizilaylojistik.com.tr/ihale-duyurulari — the official Kızılay Lojistik page directly opened; a dated October 2026 purchase announcement for Sahra Hastanesi supplies is visible. This verifies public access to the announcement page, not a continuously current feed or ophthalmology relevance.
 - Status: existing source registry key promoted to public-listing-verified and reconciled to target inventory. Adapter, runtime configuration and production scan remain unimplemented.
 - Duplicate check: the existing source key was reused; no duplicate source was created.
+
+## Adana 5 Ocak Devlet Hastanesi public purchasing index verified — 30 November 2026
+
+- `adan_5ocak_hospital_purchase`: https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html — official paginated purchasing index opened directly on 2026-11-30; dated entries and page navigation are visible. Search-indexed entries show ophthalmology-related purchases, but this pass did not independently confirm item-level relevance from the live listing page.
+- Status: existing registry source promoted to public-listing-verified, URL updated to the purchase index, and a target-inventory row reconciled. Adapter, runtime configuration and production scan remain unimplemented.
