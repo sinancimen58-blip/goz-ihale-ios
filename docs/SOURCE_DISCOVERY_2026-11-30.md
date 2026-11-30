@@ -159,3 +159,10 @@ These six records were checked against the existing registry and target inventor
 - `yuregir_hospital_purchase` already exists in the registry and was directly verified at https://yuregirdh.saglik.gov.tr/TR-1580608/dogrudan-temin-ilanlar.html; the page includes dated ophthalmology-related purchases, including eye lenses. This change reconciles it into target inventory rather than creating a duplicate source.
 - Duplicate check: registry and target inventory were inspected before branch creation; no Sincan target/source or Yüreğir target row existed. Sincan is a new registry record; Yüreğir is inventory reconciliation only.
 - Inventory change: 53 -> 55 targets, source-catalogued 19 -> 21, target-only remains 34. No adapter or runtime configuration changed.
+
+## Başkent Üniversitesi purchasing portal — 30 November 2026
+
+- `baskent_university_procurement`: https://satinalma.baskent.edu.tr/kw/ — official public purchasing page with current direct-purchase notices. The public listing includes medical-device acquisitions (examples shown on the current listing include patient-heating and handheld pulse-oximeter devices). A separate official search result also surfaces hospital purchases such as dermatology products, but an ophthalmology-specific notice was not confirmed in this pass.
+- Status: public listing access verified; ophthalmology item-level relevance remains unconfirmed. Adapter, runtime configuration and production scan are not implemented or claimed.
+- Duplicate check: neither this source key nor a Başkent target row was present in main registry or target inventory before this change.
+- Inventory delta: 55 -> 56 targets; source-catalogued 21 -> 22; target-only remains 34. Registry delta: 81 -> 82; public verified 39 -> 40. Adapter/configured/production scan counts unchanged.

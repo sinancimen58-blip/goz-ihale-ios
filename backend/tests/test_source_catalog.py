@@ -61,3 +61,15 @@ def test_new_foundation_procurement_channels_are_catalogued_but_disabled():
     assert registry["yeniyuzyil_eihale"].adapter_kind == "official_html"
     assert registry["tinaztepe_purchase"].adapter_kind == "none"
     assert registry["atlas_purchase"].adapter_kind == "none"
+
+
+def test_baskent_purchase_portal_is_catalogued_official_and_disabled():
+    key = "baskent_university_procurement"
+    by_key = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    assert key in by_key and by_key[key].official is True
+    assert by_key[key].url == "https://satinalma.baskent.edu.tr/kw/"
+    assert key in registry
+    assert registry[key].public_access_status == "verified"
+    assert registry[key].enabled is False
+    assert registry[key].adapter_kind == "none"

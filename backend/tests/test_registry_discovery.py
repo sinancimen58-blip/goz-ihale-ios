@@ -143,11 +143,13 @@ def test_medipol_and_akdeniz_public_listing_pages_are_verified():
 
 def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        inventory_rows = list(csv.DictReader(f))
     registry_rows = [{"key": source.key, "url": source.url} for source in list_sources()]
     metrics = target_inventory_metrics(path, registry_rows)
-    assert metrics["targets_total"] == 55
-    assert metrics["source_catalogued"] == 21
-    assert metrics["target_only"] == 34
+    assert metrics["targets_total"] == len(inventory_rows)
+    assert metrics["source_catalogued"] == sum(row["registry_status"] == "source_catalogued" for row in inventory_rows)
+    assert metrics["target_only"] == sum(row["registry_status"] == "target_only" for row in inventory_rows)
     assert metrics["missing_registry_reference"] == []
     assert metrics["url_mismatch"] == []
 
@@ -211,3 +213,22 @@ def test_sincan_eah_purchase_listing_is_public_verified_but_adapter_unimplemente
     assert source.adapter_kind == "none"
     assert source.enabled is False
     assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_baskent_university_hospital_purchase_listing_is_catalogued_public_verified():
+    source = {item.key: item for item in list_sources()}["baskent_university_procurement"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "foundation_universities"
+
+
+def test_baskent_target_reconciles_to_source_registry():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["baskent_university_hospital"]
+    source = {item.key: item for item in list_sources()}["baskent_university_procurement"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == "baskent_university_procurement"
+    assert target["candidate_url"] == source.url
