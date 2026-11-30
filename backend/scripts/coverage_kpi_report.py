@@ -114,18 +114,55 @@ def dedup_metrics(path):
             "extra_observations":max(0,observations-fp_count),"multi_source_fingerprints":multi,
             "note":"Extra observation count is an estimate of cross-source consolidation in the current observation table, not a historical rejected-duplicate rate."}
 
-def report(benchmark_path=DEFAULT_BENCHMARK,ingestion_db=DEFAULT_INGEST_DB):
+
+DEFAULT_TARGET_INVENTORY = BACKEND_DIR / "data" / "procurement_target_inventory.csv"
+
+
+def target_inventory_metrics(path, registry_rows):
+    """Reconcile institution targets promoted into the source registry."""
+    if not Path(path).exists():
+        return {"targets_total": 0, "source_catalogued": 0, "target_only": 0,
+                "missing_registry_reference": [], "url_mismatch": [],
+                "warning": "target inventory missing"}
+    registry = {row["key"]: row for row in registry_rows}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = list(csv.DictReader(f))
+    promoted = [row for row in targets if row.get("registry_status") == "source_catalogued"]
+    target_only = [row for row in targets if row.get("registry_status") == "target_only"]
+    missing = []
+    mismatches = []
+    for row in targets:
+        key = (row.get("registry_key") or "").strip()
+        if row.get("registry_status") == "source_catalogued" and not key:
+            missing.append(row.get("target_id", "unknown") + ": missing registry_key")
+        if key and key not in registry:
+            missing.append(row.get("target_id", "unknown") + ": unknown registry_key=" + key)
+        elif key:
+            canonical = registry[key].get("url") or ""
+            candidate = (row.get("candidate_url") or "").strip()
+            if candidate and canonical and candidate != canonical:
+                mismatches.append(row.get("target_id", "unknown") + ": URL differs from registry")
+            if row.get("registry_status") != "source_catalogued":
+                missing.append(row.get("target_id", "unknown") + ": registry_key present but status not promoted")
+    return {"targets_total": len(targets), "source_catalogued": len(promoted),
+            "target_only": len(target_only), "missing_registry_reference": missing,
+            "url_mismatch": mismatches,
+            "warning": None if not missing and not mismatches else "target/source registry reconciliation issues"}
+
+def report(benchmark_path=DEFAULT_BENCHMARK,ingestion_db=DEFAULT_INGEST_DB,target_inventory=DEFAULT_TARGET_INVENTORY):
     rows,missing=audit()
     return {"source_coverage":source_metrics(rows),"unregistered_runtime_keys":missing,
-            "benchmark":benchmark_metrics(benchmark_path),"dedup":dedup_metrics(ingestion_db)}
+            "benchmark":benchmark_metrics(benchmark_path),"dedup":dedup_metrics(ingestion_db),
+            "target_inventory":target_inventory_metrics(target_inventory,rows)}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--benchmark",default=str(DEFAULT_BENCHMARK))
     parser.add_argument("--ingestion-db",default=str(DEFAULT_INGEST_DB))
+    parser.add_argument("--target-inventory",default=str(DEFAULT_TARGET_INVENTORY))
     parser.add_argument("--json",action="store_true",help="emit structured JSON")
     args=parser.parse_args()
-    data=report(args.benchmark,args.ingestion_db)
+    data=report(args.benchmark,args.ingestion_db,args.target_inventory)
     if args.json:
         print(json.dumps(data,ensure_ascii=False,indent=2))
         return 2 if data["unregistered_runtime_keys"] else 0
@@ -146,6 +183,10 @@ def main():
     b=data["benchmark"]
     print(f"\nBenchmark: reviewed={b['reviewed_records']} | capture recall={b['capture_recall']}% | end-to-end recall={b['end_to_end_recall']}% | precision={b['precision']}%")
     if b["warning"]: print("  "+b["warning"])
+    t=data["target_inventory"]
+    print(f"\nTarget inventory: total={t['targets_total']} | source-catalogued={t['source_catalogued']} | target-only={t['target_only']} | reference issues={len(t['missing_registry_reference'])+len(t['url_mismatch'])}")
+    for issue in t['missing_registry_reference']+t['url_mismatch']:
+        print("  TARGET ISSUE: "+issue)
     d=data["dedup"]
     print(f"\nDedup observations: {d['observations']} | fingerprints observed: {d['fingerprints_observed']} | extra observations: {d['extra_observations']} | multi-source fingerprints: {d['multi_source_fingerprints']}")
     if d.get("note"): print("  "+d["note"])
