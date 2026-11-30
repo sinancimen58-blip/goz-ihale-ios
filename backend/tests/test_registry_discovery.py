@@ -147,10 +147,10 @@ def test_full_target_inventory_reconciliation_after_discovery():
     assert metrics["url_mismatch"] == []
 
 
-def test_sivas_state_hospital_public_listing_and_generic_adapter_are_verified_but_disabled():
+def test_sivas_state_hospital_public_listing_is_verified_but_adapter_unimplemented():
     source = {item.key: item for item in list_sources()}["sivas_state_hospital_purchase"]
     assert source.public_access_status == "verified"
-    assert source.adapter_kind == "official_html"
+    assert source.adapter_kind == "none"
     assert source.enabled is False
     assert report_group_for(source) == "public_hospital_sources"
 
