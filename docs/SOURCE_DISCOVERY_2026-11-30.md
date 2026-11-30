@@ -131,3 +131,8 @@ These six records were checked against the existing registry and target inventor
 
 - `adiyaman_eah_purchase`: https://adiyamaneah.saglik.gov.tr/TR-1028420/satinalma--ihale-duyurulari.html — the official index displays recurring dated direct-purchase notices, including 30 November, 23 November, 16 November and earlier 2026 entries. Public listing access verified from the page; ophthalmology-specific item relevance has not been established in this discovery pass.
 - Status: source catalogued and public-access verified; adapter remains unimplemented, disabled and unconfigured. No production scan is claimed.
+
+## Selçuk University Faculty of Medicine Hospital — official indexed procurement listing — 30 November 2026
+
+- `selcuk_university_hospital_purchase`: https://hastane.selcuk.edu.tr/ihaleler — official hospital tender index. Search-indexed current notice entries are visible, including dated medical-device unit purchasing notices. Direct fetch of the index timed out during this pass.
+- Status: source and target catalogued, but public-listing access remains **not verified** because the page could not be directly fetched. Adapter, runtime configuration and production scan are not implemented or claimed.
