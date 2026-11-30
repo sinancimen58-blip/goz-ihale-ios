@@ -50,4 +50,5 @@ SOURCES = [
 AGGREGATORS = [
  Source("ihaletara","İhaleTara","https://ihaletara.com/","aggregator",False,"Discovery aid only; verify at original publisher."),
  Source("ihale365","İhale365","https://ihale365.com/","aggregator",False,"Discovery aid only; verify at original publisher."),
+ Source("baskent_university_procurement","Başkent Üniversitesi Hastaneleri ve Üniversite Satın Alma","https://satinalma.baskent.edu.tr/kw/","foundation_university_hospital",True,"Official public purchase page with current medical-device notices; ophthalmology relevance not confirmed, adapter and scan not implemented."),
 ]
