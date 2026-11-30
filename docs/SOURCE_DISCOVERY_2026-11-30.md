@@ -55,3 +55,16 @@ No stable public purchasing channel was verified for these targets in this pass.
 - `bursa_municipal_purchase`: https://www.bursa.bel.tr/ihale — official live public tender listing; adapter and item-level ophthalmology relevance unverified.
 - `mersin_municipal_purchase`: https://www.mersin.bel.tr/ihaleler — official current tender/archive listing; adapter and item-level ophthalmology relevance unverified.
 
+
+
+## Additional university-hospital source discovery — 30 November 2026
+
+| Source key | Official/public page | Evidence and boundary |
+|---|---|---|
+| `gazi_hospital_purchase` | https://ihale.gazi.edu.tr/Public/Index | Public hospital list; current ophthalmology and biomedical notices are visible. Page disclaimer says the online information is for vendor information and not an official legal notice; confirm details with the institution. Adapter not implemented. |
+| `esogu_hospital_purchase` | https://hastaneihale.ogu.edu.tr/ | Public hospital tender/direct-purchase index; current dated notices visible. Adapter and ophthalmology relevance not verified. |
+| `ankara_tipsarf_procurement` | https://tipsarf.medicine.ankara.edu.tr/home/directsupply | Public direct-purchase listings for Ankara University Health Application and Research Hospitals, with current entries and separate notice categories. Adapter not implemented. |
+| `ankara_university_procurement` | https://ihale.ankara.edu.tr/ | Official public institutional tender portal; archive is accessible, while active count is currently displayed as zero. Adapter not implemented. |
+| `erciyes_hospital_purchase` | https://hastaneler.erciyes.edu.tr/c/47-1/satin-alma | Public purchasing-unit information confirms tender/direct-purchase responsibilities for medical devices and supplies, but no public notice-list endpoint was located. Catalog-only; public notice access remains unverified. |
+
+These are source-discovery records, not adapter or live-scan claims. Gazi's own portal disclaimer is retained in the source notes to avoid treating its listing as a legally authoritative notice.
