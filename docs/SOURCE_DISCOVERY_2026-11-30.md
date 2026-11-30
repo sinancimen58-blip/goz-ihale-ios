@@ -74,3 +74,8 @@ These are source-discovery records, not adapter or live-scan claims. Gazi's own 
 
 - `deu_hospital_purchase`: `https://hastane.deu.edu.tr/index.php/ihaleler.html` and linked year archives were fetched and display dated official hospital purchase/direct-purchase entries, including equipment and ophthalmology-adjacent notices. Marked public-access verified; adapter and production scan remain unverified. Evidence: https://hastane.deu.edu.tr/index.php/ihaleler.html
 - `istanbul_university_piyasa`: `https://piyasa.istanbul.edu.tr/index.php` was fetched and displays current market-research entries from İstanbul Üniversitesi İstanbul Hastanesi, including medical-material supply and device-repair requests. Public listing access is verified; detailed specification documents may require login, and no adapter/production scan is claimed. Evidence: https://piyasa.istanbul.edu.tr/index.php
+
+
+## Public hospital source discovery — 30 November 2026
+
+- `yuregir_hospital_purchase`: https://yuregirdh.saglik.gov.tr/TR-1580608/dogrudan-temin-ilanlar.html — official Yüreğir State Hospital direct-purchase listing fetched; current PDF notices are visible, including an ophthalmology-adjacent eye-lens purchase. Separate tender and 22/F listings are linked from the hospital purchase menu. Listing public access verified; adapter and production scan not implemented. Source remains catalog-only.
