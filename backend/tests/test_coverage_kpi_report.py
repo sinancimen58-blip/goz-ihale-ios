@@ -74,3 +74,16 @@ def test_scan_failures_and_configured_unscanned_are_reported():
     assert out["failure_sources"][0]["message"]=="DNS gaierror"
     assert out["configured_unscanned"][0]["key"]=="cubap"
     assert out["by_report_group"]["foundation_universities"]["latest_scan_failed"]==1
+
+
+def test_new_university_hospital_discovery_sources_are_categorized():
+    sources={source.key:source for source in list_sources()}
+    verified_keys={"gazi_hospital_purchase","esogu_hospital_purchase",
+                   "ankara_tipsarf_procurement","ankara_university_procurement"}
+    for key in verified_keys:
+        assert key in sources
+        assert sources[key].public_access_status == "verified"
+        assert report_group_for(sources[key]) == "public_hospital_sources"
+    erciyes=sources["erciyes_hospital_purchase"]
+    assert erciyes.public_access_status == "not_verified"
+    assert report_group_for(erciyes) == "public_hospital_sources"
