@@ -107,6 +107,8 @@ def test_new_public_hospital_targets_reconcile_to_registry():
         "ulucanlar_eye": "ulucanlar_eye_hospital_purchase",
         "cukurova_state": "cukurova_state_hospital_purchase",
         "kayseri_city_hospital": "kayseri_city_hospital_purchase",
+        "medipol_university": "medipol_university_procurement",
+        "akdeniz_university_hospital": "akdeniz_hospital_procurement",
     }
     for target_id, key in expected.items():
         row = targets[target_id]
@@ -124,12 +126,21 @@ def test_kayseri_city_hospital_public_listing_and_ophthalmology_archive_are_veri
     assert report_group_for(source) == "public_hospital_sources"
 
 
+def test_medipol_and_akdeniz_public_listing_pages_are_verified():
+    sources = {source.key: source for source in list_sources()}
+    for key in ("medipol_university_procurement", "akdeniz_hospital_procurement"):
+        source = sources[key]
+        assert source.public_access_status == "verified"
+        assert source.adapter_kind == "none"
+        assert source.enabled is False
+
+
 def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
     registry_rows = [{"key": source.key, "url": source.url} for source in list_sources()]
     metrics = target_inventory_metrics(path, registry_rows)
-    assert metrics["targets_total"] == 45
-    assert metrics["source_catalogued"] == 11
+    assert metrics["targets_total"] == 47
+    assert metrics["source_catalogued"] == 13
     assert metrics["target_only"] == 34
     assert metrics["missing_registry_reference"] == []
     assert metrics["url_mismatch"] == []
