@@ -96,3 +96,9 @@ def test_ksu_hospital_purchase_listing_is_official_catalogued_and_disabled():
     assert registry[key].public_access_status == "verified"
     assert registry[key].enabled is False
     assert registry[key].adapter_kind == "none"
+
+def test_kizilay_logistics_is_in_the_official_discovery_catalog():
+    by_key = {source.key: source for source in SOURCES}
+    source = by_key["kizilay_logistics"]
+    assert source.official is True
+    assert source.url == "https://kizilaylojistik.com.tr/ihale-duyurulari"
