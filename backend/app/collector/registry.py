@@ -72,6 +72,8 @@ SOURCES = [
     SourceDefinition("kahramanmaras_municipal_purchase", "Kahramanmaraş Büyükşehir Belediyesi İhale İlanları", "municipal_hospital", "https://kahramanmaras.bel.tr/ihale-ilanlari", notes="Official public tender listing with current dated notices verified 2026-11-30; item-level medical relevance and adapter not implemented.", public_access_status="verified"),
     SourceDefinition("kizilay_supplier_portal", "Türk Kızılay Tedarikçi Portalı", "institution", "http://tedarikciportali.kizilay.org.tr/", notes="Official Kızılay notice pages link this e-tender portal; direct public access and adapter not verified.", public_access_status="not_verified"),
     SourceDefinition("saglikbank", "Sağlıkbank SABSİS Tıbbi İhale Takip", "aggregator", "https://www.saglikbank.com/Home.aspx", official=False, notes="Public landing page advertises health-only purchasing notice aggregation and search; third-party discovery aid, verify original issuer before relying on any notice.", public_access_status="verified"),
+    SourceDefinition("bursa_municipal_purchase", "Bursa Büyükşehir Belediyesi İhale İlanları", "municipal_hospital", "https://www.bursa.bel.tr/ihale", notes="Official public live tender listing verified 2026-11-30; current listings visible. Item-level ophthalmology relevance and adapter not implemented.", public_access_status="verified"),
+    SourceDefinition("mersin_municipal_purchase", "Mersin Büyükşehir Belediyesi Güncel İhaleler", "municipal_hospital", "https://www.mersin.bel.tr/ihaleler", notes="Official public current tender and archive index verified 2026-11-30. Medical/ophthalmology relevance and adapter not implemented.", public_access_status="verified"),
 ]
 
 
