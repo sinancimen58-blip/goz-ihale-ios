@@ -151,3 +151,11 @@ These six records were checked against the existing registry and target inventor
 
 - `dr_ekrem_tok_purchase`: https://ekremtokrsh.saglik.gov.tr/TR-402815/dogrudan-temin-ilanlari.html — the official page was directly opened on 2026-11-30 and displays dated direct-purchase PDF entries, including current November 2026 notices. A historical `Göz Acil Yıkama Kiti` entry is also visible in the listing archive (January 2026).
 - Status: source and target catalogued; public listing verified. The eye-related item is historical and does not establish current ophthalmology-specific relevance. Adapter, runtime configuration and production scan remain unimplemented.
+
+
+## Sincan EAH and Yüreğir target reconciliation — 30 November 2026
+
+- `sincan_eah_purchase`: https://sincaneah.saglik.gov.tr/TR-1302310/dogrudan-temin-ilanlari.html — official SBÜ Sincan EAH purchase page; official menu links the direct-purchase list and the 22-F patient-based purchase list. The pages are public, but the direct-purchase page currently exposes an archive link for 2025; current 2026 notice content was not confirmed in this pass. Public-page access verified, no adapter or production scan claimed.
+- `yuregir_hospital_purchase` already exists in the registry and was directly verified at https://yuregirdh.saglik.gov.tr/TR-1580608/dogrudan-temin-ilanlar.html; the page includes dated ophthalmology-related purchases, including eye lenses. This change reconciles it into target inventory rather than creating a duplicate source.
+- Duplicate check: registry and target inventory were inspected before branch creation; no Sincan target/source or Yüreğir target row existed. Sincan is a new registry record; Yüreğir is inventory reconciliation only.
+- Inventory change: 53 -> 55 targets, source-catalogued 19 -> 21, target-only remains 34. No adapter or runtime configuration changed.
