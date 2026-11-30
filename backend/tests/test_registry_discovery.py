@@ -54,3 +54,10 @@ def test_medicana_supplier_registration_lead_remains_target_only():
     assert target["registry_key"] == ""
     assert target["url_status"] == "supplier_registration_only"
     assert target["candidate_url"] == "https://www.medicana.com.tr/sizi-dinliyoruz/tedarikcimiz-olun"
+
+
+def test_yuregir_hospital_purchase_listing_is_public_verified_catalog_only():
+    source = {item.key: item for item in list_sources()}["yuregir_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert report_group_for(source) == "public_hospital_sources"
