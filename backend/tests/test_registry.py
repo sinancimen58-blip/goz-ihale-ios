@@ -33,3 +33,12 @@ def test_researched_sources_are_disabled_and_statuses_are_distinct():
     assert by_key["hacettepe_hospital_purchase"].public_access_status == "verified"
     assert by_key["hacettepe_hospital_purchase"].adapter_kind == "none"
     assert by_key["cukurova_university_procurement"].public_access_status == "not_verified"
+
+
+def test_ktu_purchase_listing_is_public_verified_but_disabled():
+    source = get_source("ktu_purchase_system")
+    assert source is not None
+    assert source.url == "https://online.ktu.edu.tr/ilanListesi.aspx"
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
