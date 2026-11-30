@@ -70,11 +70,20 @@ def test_corum_erololcok_purchase_menu_is_catalog_only():
     assert report_group_for(source) == "public_hospital_sources"
 
 
-def test_5ocak_hospital_site_tree_remains_unverified_catalog_only():
+def test_5ocak_hospital_public_purchase_listing_is_verified_but_adapter_unimplemented():
     source = {item.key: item for item in list_sources()}["adan_5ocak_hospital_purchase"]
-    assert source.public_access_status == "not_verified"
+    assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
+    assert source.enabled is False
     assert report_group_for(source) == "public_hospital_sources"
+
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["adan_5ocak_hospital"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == "adan_5ocak_hospital_purchase"
+    assert target["candidate_url"] == source.url
 
 
 def test_november_30_public_hospital_discovery_sources_are_categorized():
