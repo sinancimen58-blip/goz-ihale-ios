@@ -102,3 +102,9 @@ def test_kizilay_logistics_is_in_the_official_discovery_catalog():
     source = by_key["kizilay_logistics"]
     assert source.official is True
     assert source.url == "https://kizilaylojistik.com.tr/ihale-duyurulari"
+
+def test_5ocak_hospital_purchase_listing_is_in_official_discovery_catalog():
+    by_key = {source.key: source for source in SOURCES}
+    source = by_key["adan_5ocak_hospital_purchase"]
+    assert source.official is True
+    assert source.url == "https://5ocakdh.saglik.gov.tr/TR-1054227/satin-alma.html"
