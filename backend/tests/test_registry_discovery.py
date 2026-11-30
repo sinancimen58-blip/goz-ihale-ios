@@ -1,3 +1,4 @@
+import csv
 from app.collector.registry import list_sources
 from app.collector.source_coverage import report_group_for
 
@@ -33,3 +34,14 @@ def test_initial_gazi_source_coverage_benchmark_records_eight_misses():
     assert metrics["fn_capture"] == 8
     assert metrics["fn_end_to_end"] == 8
     assert metrics["precision"] is None
+
+
+def test_medicana_supplier_registration_lead_remains_target_only():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["medicana"]
+    assert target["registry_status"] == "target_only"
+    assert target["registry_key"] == ""
+    assert target["url_status"] == "supplier_registration_only"
+    assert target["candidate_url"] == "https://www.medicana.com.tr/sizi-dinliyoruz/tedarikcimiz-olun"
