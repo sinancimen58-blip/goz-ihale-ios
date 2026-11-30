@@ -71,9 +71,12 @@ jobs:
                   "new": int(result.get("new_count", 0)),
                   "updated": int(result.get("updated_count", 0)),
                   "unchanged": int(result.get("unchanged_count", 0)),
+                  "message": result.get("message", ""),
               }
               rows.append(row)
               print(f"Source {key}: status={row['status']}, fetched={row['fetched']}, relevant={row['relevant']}, new={row['new']}")
+              if row["status"] == "error":
+                  print(f"Safe diagnostic: {row['message']}")
               if key in required and (row["status"] not in {"success", "success_empty"} or row["fetched"] < 1):
                   print(f"Required source probe failed: {key}")
                   break
@@ -88,10 +91,11 @@ jobs:
               with open(summary, "a", encoding="utf-8") as stream:
                   stream.write("### Official-source smoke results\n\n")
                   stream.write(f"Probe date: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}\n\n")
-                  stream.write("| Source | Status | Fetched | Relevant | New | Updated | Unchanged |\n")
-                  stream.write("|---|---|---:|---:|---:|---:|---:|\n")
+                  stream.write("| Source | Status | Fetched | Relevant | New | Updated | Unchanged | Diagnostic |\n")
+                  stream.write("|---|---|---:|---:|---:|---:|---:|---|\n")
                   for row in rows:
-                      stream.write(f"| {row['key']} | {row['status']} | {row['fetched']} | {row['relevant']} | {row['new']} | {row['updated']} | {row['unchanged']} |\n")
+                      diagnostic=(row.get("message", "") if row["status"] == "error" else "").replace("|", "\\|")
+                      stream.write(f"| {row['key']} | {row['status']} | {row['fetched']} | {row['relevant']} | {row['new']} | {row['updated']} | {row['unchanged']} | {diagnostic} |\n")
                   stream.write("\n### Screened notices persisted in isolated CI SQLite\n\n")
                   if not notices:
                       stream.write("No relevant notices persisted in this run.\n")

@@ -23,6 +23,20 @@ def is_retryable_collection_error(exc):
         return isinstance(reason,(TimeoutError,socket.timeout,ConnectionError,socket.gaierror))
     return isinstance(exc,(TimeoutError,socket.timeout,ConnectionError,socket.gaierror))
 
+def safe_collection_error_summary(exc):
+    """Expose transport diagnostics without echoing hostnames, URLs or secrets."""
+    if isinstance(exc, HTTPError):
+        return f"HTTP {exc.code}"
+    reason=exc.reason if isinstance(exc,URLError) else exc
+    parts=[type(reason).__name__]
+    errno=getattr(reason,"errno",None)
+    if errno is not None:
+        parts.append(f"errno={errno}")
+    strerror=getattr(reason,"strerror",None)
+    if strerror:
+        parts.append(f"reason={strerror}")
+    return " ".join(parts)
+
 def collect_with_retries(adapter):
     retries=0
     while True:
@@ -116,7 +130,7 @@ def run_source(source_key: str):
     except Exception as exc:
         retries=max(retries,int(getattr(exc,"retry_count",0)))
         duration_ms=int((time.perf_counter()-started)*1000)
-        return record_run(source,"error",f"Collection failed ({type(exc).__name__}); details withheld to avoid leaking configuration or URLs.",0,
+        return record_run(source,"error",f"Collection failed ({safe_collection_error_summary(exc)}); host and URL details withheld.",0,
                           {"duration_ms":duration_ms,"retry_count":retries},source_url=actual_source_url)
 
 def run_enabled_sources():
