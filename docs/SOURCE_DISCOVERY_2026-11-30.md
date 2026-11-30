@@ -68,3 +68,9 @@ No stable public purchasing channel was verified for these targets in this pass.
 | `erciyes_hospital_purchase` | https://hastaneler.erciyes.edu.tr/c/47-1/satin-alma | Public purchasing-unit information confirms tender/direct-purchase responsibilities for medical devices and supplies, but no public notice-list endpoint was located. Catalog-only; public notice access remains unverified. |
 
 These are source-discovery records, not adapter or live-scan claims. Gazi's own portal disclaimer is retained in the source notes to avoid treating its listing as a legally authoritative notice.
+
+
+## Public listing verification — 30 November 2026
+
+- `deu_hospital_purchase`: `https://hastane.deu.edu.tr/index.php/ihaleler.html` and linked year archives were fetched and display dated official hospital purchase/direct-purchase entries, including equipment and ophthalmology-adjacent notices. Marked public-access verified; adapter and production scan remain unverified. Evidence: https://hastane.deu.edu.tr/index.php/ihaleler.html
+- `istanbul_university_piyasa`: `https://piyasa.istanbul.edu.tr/index.php` was fetched and displays current market-research entries from İstanbul Üniversitesi İstanbul Hastanesi, including medical-material supply and device-repair requests. Public listing access is verified; detailed specification documents may require login, and no adapter/production scan is claimed. Evidence: https://piyasa.istanbul.edu.tr/index.php

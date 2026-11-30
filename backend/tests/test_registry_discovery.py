@@ -33,3 +33,12 @@ def test_initial_gazi_source_coverage_benchmark_records_eight_misses():
     assert metrics["fn_capture"] == 8
     assert metrics["fn_end_to_end"] == 8
     assert metrics["precision"] is None
+
+
+def test_deu_and_istanbul_university_listing_pages_are_public_verified():
+    sources = {source.key: source for source in list_sources()}
+    for key in ("deu_hospital_purchase", "istanbul_university_piyasa"):
+        source = sources[key]
+        assert source.public_access_status == "verified"
+        assert source.adapter_kind == "none"
+        assert report_group_for(source) == "public_hospital_sources"
