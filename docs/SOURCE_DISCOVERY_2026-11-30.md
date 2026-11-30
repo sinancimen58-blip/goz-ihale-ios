@@ -166,3 +166,13 @@ These six records were checked against the existing registry and target inventor
 - Status: public listing access verified; ophthalmology item-level relevance remains unconfirmed. Adapter, runtime configuration and production scan are not implemented or claimed.
 - Duplicate check: neither this source key nor a Başkent target row was present in main registry or target inventory before this change.
 - Inventory delta: 55 -> 56 targets; source-catalogued 21 -> 22; target-only remains 34. Registry delta: 81 -> 82; public verified 39 -> 40. Adapter/configured/production scan counts unchanged.
+
+
+## Okan and Yeditepe university-hospital procurement listings; Biruni target-only — 30 November 2026
+
+- `okan_university_hospital_procurement`: https://www.okan.edu.tr/ihale/ — official public tender index directly opened. The index lists dated hospital procurement entries, including a 413-item medical-consumables tender and a 130-item medicine/serum procurement. Ophthalmology-specific relevance is not confirmed.
+- `yeditepe_university_hospital_procurement`: https://yeditepe.edu.tr/tr/ihale-duyurulari — official public tender listing directly opened; dated hospital and medical-device procurement entries are visible. Ophthalmology-specific relevance is not confirmed.
+- Both listing sources are catalogued and public-access verified; adapters, runtime configuration and production scans are not implemented or claimed.
+- `biruni_university_hospital`: official purchasing-directorate page https://www.biruni.edu.tr/idari-birimler/satinalma-direktorlugu was found, but no stable public notice-list endpoint was located. It remains target-only, not a source/adapter.
+- Duplicate check: main registry, target inventory and open PR list were checked before branch creation; no Okan, Yeditepe or Biruni target/source keys were present. No adapter or allowlist changes.
+- Inventory delta from post-Başkent main: 56 -> 59 targets; source-catalogued 22 -> 24; target-only 34 -> 35. Registry: 82 -> 84; public verified 40 -> 42. Adapter/configured/production-scan counts unchanged.
