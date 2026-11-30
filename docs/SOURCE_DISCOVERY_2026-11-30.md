@@ -126,3 +126,8 @@ These six records were checked against the existing registry and target inventor
 
 - `sivas_state_hospital_purchase`: https://sivasdh.saglik.gov.tr/TR,524990/dogrudan-temin.html — official public direct-purchase list was directly opened and its linked PDF list inspected. Relevant eye-related examples on the page include Göz Cerrahi Bıçakları (November 2026), Binoküler Mikroskop (July 2026), İntraoküler Lens (July 2026), and Optik Cihazı Bakım Onarım (July/October 2026).
 - Status: public listing verified. The generic adapter smoke attempt returned `ValueError`; the root cause is not confirmed and the adapter is not implemented/configured for this source. The source remains disabled by default and is not in the VPS runtime allowlist. No production scan is claimed.
+
+## Adıyaman Eğitim ve Araştırma Hastanesi public procurement index — 30 November 2026
+
+- `adiyaman_eah_purchase`: https://adiyamaneah.saglik.gov.tr/TR-1028420/satinalma--ihale-duyurulari.html — the official index displays recurring dated direct-purchase notices, including 30 November, 23 November, 16 November and earlier 2026 entries. Public listing access verified from the page; ophthalmology-specific item relevance has not been established in this discovery pass.
+- Status: source catalogued and public-access verified; adapter remains unimplemented, disabled and unconfigured. No production scan is claimed.
