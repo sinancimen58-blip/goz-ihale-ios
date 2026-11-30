@@ -78,9 +78,9 @@ def test_scan_failures_and_configured_unscanned_are_reported():
 
 def test_target_inventory_reconciles_promoted_targets(tmp_path):
     p=tmp_path/"targets.csv"
-    p.write_text("target_id,registry_status,registry_key,candidate_url\\n"
-                 "bb_ankara,source_catalogued,ankara_municipal_purchase,https://example.org/list\\n"
-                 "bb_adana,target_only,,\\n",encoding="utf-8")
+    p.write_text("target_id,registry_status,registry_key,candidate_url\n"
+                 "bb_ankara,source_catalogued,ankara_municipal_purchase,https://example.org/list\n"
+                 "bb_adana,target_only,,\n",encoding="utf-8")
     registry=[{"key":"ankara_municipal_purchase","url":"https://example.org/list"}]
     m=target_inventory_metrics(p,registry)
     assert m["targets_total"]==2
@@ -92,8 +92,8 @@ def test_target_inventory_reconciles_promoted_targets(tmp_path):
 
 def test_target_inventory_flags_missing_registry_key_and_url_mismatch(tmp_path):
     p=tmp_path/"targets.csv"
-    p.write_text("target_id,registry_status,registry_key,candidate_url\\n"
-                 "bb_ankara,source_catalogued,missing_key,https://wrong.example\\n",encoding="utf-8")
+    p.write_text("target_id,registry_status,registry_key,candidate_url\n"
+                 "bb_ankara,source_catalogued,missing_key,https://wrong.example\n",encoding="utf-8")
     registry=[{"key":"ankara_municipal_purchase","url":"https://example.org/list"}]
     m=target_inventory_metrics(p,registry)
     assert m["missing_registry_reference"]
