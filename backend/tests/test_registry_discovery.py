@@ -75,3 +75,41 @@ def test_5ocak_hospital_site_tree_remains_unverified_catalog_only():
     assert source.public_access_status == "not_verified"
     assert source.adapter_kind == "none"
     assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_november_30_public_hospital_discovery_sources_are_categorized():
+    sources = {source.key: source for source in list_sources()}
+    expected = {
+        "bozok_hospital_purchase": "not_verified",
+        "bursa_city_hospital_purchase": "not_verified",
+        "adanakarsiyaka_hospital_purchase": "verified",
+        "cerkezkoy_hospital_purchase": "verified",
+        "ulucanlar_eye_hospital_purchase": "not_verified",
+        "cukurova_state_hospital_purchase": "verified",
+    }
+    for key, status in expected.items():
+        source = sources[key]
+        assert source.public_access_status == status
+        assert source.adapter_kind == "none"
+        assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_new_public_hospital_targets_reconcile_to_registry():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    source_by_key = {source.key: source for source in list_sources()}
+    expected = {
+        "bozok_hospital": "bozok_hospital_purchase",
+        "bursa_city_hospital": "bursa_city_hospital_purchase",
+        "adanakarsiyaka": "adanakarsiyaka_hospital_purchase",
+        "cerkezkoy": "cerkezkoy_hospital_purchase",
+        "ulucanlar_eye": "ulucanlar_eye_hospital_purchase",
+        "cukurova_state": "cukurova_state_hospital_purchase",
+    }
+    for target_id, key in expected.items():
+        row = targets[target_id]
+        source = source_by_key[key]
+        assert row["registry_status"] == "source_catalogued"
+        assert row["registry_key"] == key
+        assert row["candidate_url"] == source.url
