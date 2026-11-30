@@ -74,3 +74,18 @@ These are source-discovery records, not adapter or live-scan claims. Gazi's own 
 
 - `deu_hospital_purchase`: `https://hastane.deu.edu.tr/index.php/ihaleler.html` and linked year archives were fetched and display dated official hospital purchase/direct-purchase entries, including equipment and ophthalmology-adjacent notices. Marked public-access verified; adapter and production scan remain unverified. Evidence: https://hastane.deu.edu.tr/index.php/ihaleler.html
 - `istanbul_university_piyasa`: `https://piyasa.istanbul.edu.tr/index.php` was fetched and displays current market-research entries from İstanbul Üniversitesi İstanbul Hastanesi, including medical-material supply and device-repair requests. Public listing access is verified; detailed specification documents may require login, and no adapter/production scan is claimed. Evidence: https://piyasa.istanbul.edu.tr/index.php
+
+
+## Public hospital source discovery — 30 November 2026
+
+- `yuregir_hospital_purchase`: https://yuregirdh.saglik.gov.tr/TR-1580608/dogrudan-temin-ilanlar.html — official Yüreğir State Hospital direct-purchase listing fetched; current PDF notices are visible, including an ophthalmology-adjacent eye-lens purchase. Separate tender and 22/F listings are linked from the hospital purchase menu. Listing public access verified; adapter and production scan not implemented. Source remains catalog-only.
+
+
+## Catalog-only discovery lead — 30 November 2026
+
+- `corum_erololcok_purchase`: https://corumeah.saglik.gov.tr/TR-803399/ — official Çorum Erol Olçok Eğitim ve Araştırma Hastanesi page displays external/internal purchase-tracking and tender-announcement menu items. Exact linked endpoints have not yet been resolved, so this is not marked public-listing verified and no adapter or scan is claimed.
+
+
+## Catalog-only ophthalmology purchasing discovery — 30 November 2026
+
+- `adan_5ocak_hospital_purchase`: https://5ocakdh.saglik.gov.tr/siteagaci — search-indexed official site-tree content lists multiple eye-related purchases (IOL, eye-lens, and ophthalmic laser-lens items). Direct fetch of the site-tree page timed out. The hospital purchase-unit page https://5ocakdh.saglik.gov.tr/TR-1472285/satin-alma-birimi.html and historical eye-lens notice https://5ocakdh.saglik.gov.tr/TR-1321635/goz-ameliyatlari-icin-cok-acil-tek-parca-goz-lensi-alimi.html are accessible. The stable public listing endpoint remains unverified; catalog-only, no adapter or scan.
