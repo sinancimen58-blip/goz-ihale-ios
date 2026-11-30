@@ -113,6 +113,8 @@ def test_new_public_hospital_targets_reconcile_to_registry():
         "adiyaman_eah": "adiyaman_eah_purchase",
         "selcuk_university_hospital": "selcuk_university_hospital_purchase",
         "dr_ekrem_tok": "dr_ekrem_tok_purchase",
+        "yuregir_hospital": "yuregir_hospital_purchase",
+        "sincan_eah": "sincan_eah_purchase",
     }
     for target_id, key in expected.items():
         row = targets[target_id]
@@ -143,8 +145,8 @@ def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
     registry_rows = [{"key": source.key, "url": source.url} for source in list_sources()]
     metrics = target_inventory_metrics(path, registry_rows)
-    assert metrics["targets_total"] == 53
-    assert metrics["source_catalogued"] == 19
+    assert metrics["targets_total"] == 55
+    assert metrics["source_catalogued"] == 21
     assert metrics["target_only"] == 34
     assert metrics["missing_registry_reference"] == []
     assert metrics["url_mismatch"] == []
@@ -197,6 +199,14 @@ def test_ege_university_dsim_purchase_is_catalog_only_unverified():
 
 def test_dr_ekrem_tok_hospital_public_listing_verified_but_adapter_unimplemented():
     source = {item.key: item for item in list_sources()}["dr_ekrem_tok_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_sincan_eah_purchase_listing_is_public_verified_but_adapter_unimplemented():
+    source = {item.key: item for item in list_sources()}["sincan_eah_purchase"]
     assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
