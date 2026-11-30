@@ -124,5 +124,5 @@ These six records were checked against the existing registry and target inventor
 
 ## Sivas State Hospital — ophthalmology purchasing list verified — 30 November 2026
 
-- `sivas_state_hospital_purchase`: https://sivasdh.saglik.gov.tr/TR-524990/dogrudan-temin.html — official public direct-purchase list was directly opened and its linked PDF list inspected. Relevant eye-related examples on the page include Göz Cerrahi Bıçakları (November 2026), Binoküler Mikroskop (July 2026), İntraoküler Lens (July 2026), and Optik Cihazı Bakım Onarım (July/October 2026).
+- `sivas_state_hospital_purchase`: https://sivasdh.saglik.gov.tr/TR,524990/dogrudan-temin.html — official public direct-purchase list was directly opened and its linked PDF list inspected. Relevant eye-related examples on the page include Göz Cerrahi Bıçakları (November 2026), Binoküler Mikroskop (July 2026), İntraoküler Lens (July 2026), and Optik Cihazı Bakım Onarım (July/October 2026).
 - Status: public listing verified. The generic `official_html` adapter is available and added to isolated CI source smoke; the source remains disabled by default and is not in the VPS runtime allowlist. No production scan is claimed.
