@@ -115,3 +115,8 @@ These six records were checked against the existing registry and target inventor
 
 - `medipol_university_procurement`: https://www.medipol.edu.tr/universite/ihaleler — official public tender listing with dated current entries. Historical ophthalmology-device notices: 2024 Göz OCT Anjiografi Kombine Cihazı (https://www.medipol.edu.tr/duyurular/goz-oct-anjiografi-kombine-cihazi-alimi-ihale-ilani) and 2023 Göz Ultrason/Kornea Topografi/Biyometri (https://www.medipol.edu.tr/duyurular/tc-istanbul-medipol-universitesi-goz-ultrason-cihazi-ile-kornea-topografi-ve-biyometri). Public access verified; adapter/production scan not implemented.
 - `akdeniz_hospital_procurement`: https://hastanelab.akdeniz.edu.tr/HbysWeb/ESatinalma/Ihaleler.aspx — official e-MIA-MED public tender index; public DetayliArama page also verified. A public 2024 ophthalmology purchase detail (https://hastanelab.akdeniz.edu.tr/HbysWeb/ESatinalma/IhaleDetayi.aspx?ihaleno=46172) lists 19 ophthalmic items. Public access verified; adapter/production scan not implemented.
+
+
+## Trakya University hospital purchasing listing — 30 November 2026
+
+- `trakya_university_procurement`: https://ihale.trakya.edu.tr/ihale-ilanlari/tumu/2 — official search-indexed listing displays dated procurement entries (including 18 September and 28 August 2026 notices). Direct fetch of the listing timed out during this pass, so this verification is limited to the official indexed page content; the portal endpoint is recorded as public-access verified, but no adapter, configuration, or production scan is claimed.

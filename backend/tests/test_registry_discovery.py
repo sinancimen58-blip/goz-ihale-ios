@@ -144,3 +144,11 @@ def test_full_target_inventory_reconciliation_after_discovery():
     assert metrics["target_only"] == 34
     assert metrics["missing_registry_reference"] == []
     assert metrics["url_mismatch"] == []
+
+
+def test_trakya_university_public_listing_is_verified_but_adapter_disabled():
+    source = {item.key: item for item in list_sources()}["trakya_university_procurement"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
