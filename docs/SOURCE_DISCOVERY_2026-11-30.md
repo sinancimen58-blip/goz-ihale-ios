@@ -89,3 +89,17 @@ These are source-discovery records, not adapter or live-scan claims. Gazi's own 
 ## Catalog-only ophthalmology purchasing discovery — 30 November 2026
 
 - `adan_5ocak_hospital_purchase`: https://5ocakdh.saglik.gov.tr/siteagaci — search-indexed official site-tree content lists multiple eye-related purchases (IOL, eye-lens, and ophthalmic laser-lens items). Direct fetch of the site-tree page timed out. The hospital purchase-unit page https://5ocakdh.saglik.gov.tr/TR-1472285/satin-alma-birimi.html and historical eye-lens notice https://5ocakdh.saglik.gov.tr/TR-1321635/goz-ameliyatlari-icin-cok-acil-tek-parca-goz-lensi-alimi.html are accessible. The stable public listing endpoint remains unverified; catalog-only, no adapter or scan.
+
+
+## Additional public-hospital discovery — 30 November 2026
+
+| Source key | Official evidence | Status / boundary |
+|---|---|---|
+| bozok_hospital_purchase | https://hastane.bozok.edu.tr/ — individually accessible ophthalmology purchases include lens, surgical instruments and diagnostic-device notices. | Catalog-only; stable public listing endpoint not verified. |
+| bursa_city_hospital_purchase | https://bursasehir.saglik.gov.tr/TR-482743/dogrudan-temin-ilanlari.html and https://bursasehir.saglik.gov.tr/TR-482741/22f-hasta-basi-toplu-alim-ilanlari.html — official purchasing pages and menu links are public. | Catalog-only; listing contents/feed behavior not yet verified. |
+| adanakarsiyaka_hospital_purchase | https://adanakarsiyakadh.saglik.gov.tr/TR-1190556/dogrudan-temin-ilanlar.html — current public direct-purchase list, including a Fako market-cost request. | Public listing verified; adapter/production scan not implemented. |
+| cerkezkoy_hospital_purchase | https://cerkezkoydh.saglik.gov.tr/TR-1407840/oftalmik-tekli-goz-ortusu--alimi.html — official 2026 list includes ophthalmic drape and eye-related purchase notices. | Public notice/archive verified; adapter/production scan not implemented. |
+| ulucanlar_eye_hospital_purchase | https://ulucanlargozeah.saglik.gov.tr/TR-67565/satin-alma.html — official purchase-unit page. | Catalog-only; no public listing endpoint confirmed. |
+| cukurova_state_hospital_purchase | https://cukurovadh.saglik.gov.tr/TR-1479436/diger-dogrudan-temin-alimlar-2025-veoncesi.html — official historic direct-purchase archive with public PDF links. | Public archive verified; historic (2025 and earlier), not a current feed; adapter/scan not implemented. |
+
+These six records were checked against the existing registry and target inventory before promotion. They are source records, not production scan claims. No adapter was enabled.
