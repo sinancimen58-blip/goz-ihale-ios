@@ -335,3 +335,18 @@ def test_mersin_university_hospital_target_reconciles_to_existing_source():
     assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
+
+
+def test_konya_city_hospital_target_is_catalog_only_and_reconciles_to_registry():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    source = {item.key: item for item in list_sources()}["konya_city_hospital_purchase"]
+    target = targets["konya_city_hospital"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == source.key
+    assert target["candidate_url"] == source.url
+    assert target["url_status"] == "catalog_only"
+    assert source.public_access_status == "not_verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
