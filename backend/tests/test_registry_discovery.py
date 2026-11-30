@@ -18,3 +18,18 @@ def test_new_university_hospital_discovery_sources_are_categorized():
     erciyes = sources["erciyes_hospital_purchase"]
     assert erciyes.public_access_status == "not_verified"
     assert report_group_for(erciyes) == "public_hospital_sources"
+
+
+from pathlib import Path
+from scripts.coverage_kpi_report import benchmark_metrics
+
+
+def test_initial_gazi_source_coverage_benchmark_records_eight_misses():
+    path = Path(__file__).resolve().parents[1] / "data" / "notice_recall_benchmark.csv"
+    metrics = benchmark_metrics(path)
+    assert metrics["reviewed_records"] == 8
+    assert metrics["capture_recall"] == 0.0
+    assert metrics["end_to_end_recall"] == 0.0
+    assert metrics["fn_capture"] == 8
+    assert metrics["fn_end_to_end"] == 8
+    assert metrics["precision"] is None
