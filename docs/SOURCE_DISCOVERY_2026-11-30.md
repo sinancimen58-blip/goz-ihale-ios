@@ -141,3 +141,8 @@ These six records were checked against the existing registry and target inventor
 
 - `seyhan_state_hospital_purchase`: https://seyhandh.saglik.gov.tr/TR-345048/dogrudan-temin--satin-alma.html — official Seyhan State Hospital purchasing list. The public page includes a “GÖZ CERRAHİ SETİ YAKLAŞIK MALİYET” entry and dated purchase notices. Listing access verified from the directly opened official page.
 - Status: source and target catalogued; public listing verified. No adapter, runtime configuration, or production scan is claimed.
+
+## Ege University Hospital DSIM purchasing-menu discovery — 30 November 2026
+
+- `ege_university_dsim_purchase`: https://donersermaye.ege.edu.tr/ — official Ege University Döner Sermaye homepage and indexed page content show a `SATINALMA İLANLARI` menu under the purchasing unit. Exact listing URL and public listing behavior remain unresolved; direct page fetch timed out during this pass.
+- Status: catalog-only discovery candidate and target inventory entry. Public-access status remains not verified; no adapter, configuration or production scan is claimed. Evidence references: https://donersermaye.ege.edu.tr/ and https://donersermaye.ege.edu.tr/tr-13067/ihale_birimi.html
