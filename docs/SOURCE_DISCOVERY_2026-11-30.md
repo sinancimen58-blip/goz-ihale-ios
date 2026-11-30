@@ -48,3 +48,10 @@ No stable public purchasing channel was verified for these targets in this pass.
 - `saglikbank`: public landing page advertises health procurement notice aggregation; catalogued as a non-official discovery aid, not a source of record.
 - USHAŞ supplier-system information/registration page is publicly accessible; supplier/tender detail access and adapter are still unverified. Public-page status is not a claim of open notice listing access.
 
+
+
+## Additional municipal source discovery — 30 November 2026
+
+- `bursa_municipal_purchase`: https://www.bursa.bel.tr/ihale — official live public tender listing; adapter and item-level ophthalmology relevance unverified.
+- `mersin_municipal_purchase`: https://www.mersin.bel.tr/ihaleler — official current tender/archive listing; adapter and item-level ophthalmology relevance unverified.
+
