@@ -115,6 +115,7 @@ def test_new_public_hospital_targets_reconcile_to_registry():
         "dr_ekrem_tok": "dr_ekrem_tok_purchase",
         "yuregir_hospital": "yuregir_hospital_purchase",
         "sincan_eah": "sincan_eah_purchase",
+        "ksu_hospital": "ksu_hospital_purchase",
     }
     for target_id, key in expected.items():
         row = targets[target_id]
@@ -140,6 +141,22 @@ def test_medipol_and_akdeniz_public_listing_pages_are_verified():
         assert source.adapter_kind == "none"
         assert source.enabled is False
 
+
+
+def test_yozgat_bozok_hospital_public_listing_verified_but_adapter_unimplemented():
+    source = {item.key: item for item in list_sources()}["bozok_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_ksu_hospital_public_listing_verified_but_adapter_unimplemented():
+    source = {item.key: item for item in list_sources()}["ksu_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
 
 def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
