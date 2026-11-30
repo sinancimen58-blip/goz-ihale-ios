@@ -38,3 +38,13 @@ No stable public purchasing channel was verified for these targets in this pass.
 2. Record canonical listing URL and evidence of public access; classify login-only, non-public, timeout and not-found separately.
 3. Implement conservative adapters only after endpoint behavior and terms are reviewed.
 4. Populate independent recall benchmark from reviewed notices and keep source scan-ledger evidence distinct.
+
+
+## Additional verified discovery — 30 November 2026
+
+- `ankara_municipal_purchase`: official current tender index https://www.ankara.bel.tr/ihaleler; public listing verified. Item-level relevance and adapter remain unverified.
+- `kahramanmaras_municipal_purchase`: official tender index https://kahramanmaras.bel.tr/ihale-ilanlari; current dated listings verified. Item-level relevance and adapter remain unverified.
+- `kizilay_supplier_portal`: Kızılay notice pages link http://tedarikciportali.kizilay.org.tr/ as the e-tender submission portal; direct public access remains unverified and is catalog-only.
+- `saglikbank`: public landing page advertises health procurement notice aggregation; catalogued as a non-official discovery aid, not a source of record.
+- USHAŞ supplier-system information/registration page is publicly accessible; supplier/tender detail access and adapter are still unverified. Public-page status is not a claim of open notice listing access.
+

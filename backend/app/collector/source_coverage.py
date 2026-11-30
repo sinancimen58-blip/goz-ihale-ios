@@ -88,7 +88,7 @@ REPORT_GROUP_LABELS = {
 
 NATIONAL_PORTAL_KEYS = {"ekap", "ilan", "dmo", "kik", "resmigazete"}
 PRESIDENCY_KEYS = {"presidency_support"}
-KIZILAY_KEYS = {"kizilay", "kizilay_logistics"}
+KIZILAY_KEYS = {"kizilay", "kizilay_logistics", "kizilay_supplier_portal"}
 PUBLIC_HOSPITAL_KEYS = {"khgm_central", "khgm_central_notices", "khgm_supply"}
 MUNICIPAL_KEYS = {"iett", "izmir_esrefpasa", "ankara_municipal_health", "municipal_health_procurement"}
 
