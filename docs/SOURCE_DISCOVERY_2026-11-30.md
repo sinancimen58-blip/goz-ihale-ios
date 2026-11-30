@@ -136,3 +136,8 @@ These six records were checked against the existing registry and target inventor
 
 - `selcuk_university_hospital_purchase`: https://hastane.selcuk.edu.tr/ihaleler — official hospital tender index. Search-indexed current notice entries are visible, including dated medical-device unit purchasing notices. Direct fetch of the index timed out during this pass.
 - Status: source and target catalogued, but public-listing access remains **not verified** because the page could not be directly fetched. Adapter, runtime configuration and production scan are not implemented or claimed.
+
+## Seyhan State Hospital — public ophthalmology purchasing listing verified — 30 November 2026
+
+- `seyhan_state_hospital_purchase`: https://seyhandh.saglik.gov.tr/TR-345048/dogrudan-temin--satin-alma.html — official Seyhan State Hospital purchasing list. The public page includes a “GÖZ CERRAHİ SETİ YAKLAŞIK MALİYET” entry and dated purchase notices. Listing access verified from the directly opened official page.
+- Status: source and target catalogued; public listing verified. No adapter, runtime configuration, or production scan is claimed.
