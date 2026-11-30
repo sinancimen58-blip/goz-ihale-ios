@@ -120,3 +120,9 @@ These six records were checked against the existing registry and target inventor
 ## Trakya University hospital purchasing listing — 30 November 2026
 
 - `trakya_university_procurement`: https://ihale.trakya.edu.tr/ihale-ilanlari/tumu/2 — official search-indexed listing displays dated procurement entries (including 18 September and 28 August 2026 notices). Direct fetch of the listing timed out during this pass, so this verification is limited to the official indexed page content; the portal endpoint is recorded as public-access verified, but no adapter, configuration, or production scan is claimed.
+
+
+## Sivas State Hospital — ophthalmology purchasing list verified — 30 November 2026
+
+- `sivas_state_hospital_purchase`: https://sivasdh.saglik.gov.tr/TR,524990/dogrudan-temin.html — official public direct-purchase list was directly opened and its linked PDF list inspected. Relevant eye-related examples on the page include Göz Cerrahi Bıçakları (November 2026), Binoküler Mikroskop (July 2026), İntraoküler Lens (July 2026), and Optik Cihazı Bakım Onarım (July/October 2026).
+- Status: public listing verified. The generic adapter smoke attempt returned `ValueError`; the root cause is not confirmed and the adapter is not implemented/configured for this source. The source remains disabled by default and is not in the VPS runtime allowlist. No production scan is claimed.

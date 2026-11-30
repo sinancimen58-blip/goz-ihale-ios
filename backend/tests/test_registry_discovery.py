@@ -109,6 +109,7 @@ def test_new_public_hospital_targets_reconcile_to_registry():
         "kayseri_city_hospital": "kayseri_city_hospital_purchase",
         "medipol_university": "medipol_university_procurement",
         "akdeniz_university_hospital": "akdeniz_hospital_procurement",
+        "sivas_state_hospital": "sivas_state_hospital_purchase",
     }
     for target_id, key in expected.items():
         row = targets[target_id]
@@ -139,11 +140,19 @@ def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
     registry_rows = [{"key": source.key, "url": source.url} for source in list_sources()]
     metrics = target_inventory_metrics(path, registry_rows)
-    assert metrics["targets_total"] == 47
-    assert metrics["source_catalogued"] == 13
+    assert metrics["targets_total"] == 48
+    assert metrics["source_catalogued"] == 14
     assert metrics["target_only"] == 34
     assert metrics["missing_registry_reference"] == []
     assert metrics["url_mismatch"] == []
+
+
+def test_sivas_state_hospital_public_listing_is_verified_but_adapter_unimplemented():
+    source = {item.key: item for item in list_sources()}["sivas_state_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
 
 
 def test_trakya_university_public_listing_is_verified_but_adapter_disabled():
