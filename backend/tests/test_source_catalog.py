@@ -128,3 +128,13 @@ def test_kilis_state_hospital_purchase_is_official_and_catalogued_without_adapte
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_mersin_university_hospital_purchase_is_catalogued_without_adapter():
+    source = {item.key: item for item in SOURCES}["mersin_university_hospital_purchase"]
+    registry = {item.key: item for item in list_sources()}["mersin_university_hospital_purchase"]
+    assert source.official is True
+    assert source.url == registry.url == "https://hastane.mersin.edu.tr/tr/"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
