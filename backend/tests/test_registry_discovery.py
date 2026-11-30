@@ -61,3 +61,10 @@ def test_yuregir_hospital_purchase_listing_is_public_verified_catalog_only():
     assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
     assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_corum_erololcok_purchase_menu_is_catalog_only():
+    source = {item.key: item for item in list_sources()}["corum_erololcok_purchase"]
+    assert source.public_access_status == "not_verified"
+    assert source.adapter_kind == "none"
+    assert report_group_for(source) == "public_hospital_sources"
