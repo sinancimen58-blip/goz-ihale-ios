@@ -68,3 +68,10 @@ def test_corum_erololcok_purchase_menu_is_catalog_only():
     assert source.public_access_status == "not_verified"
     assert source.adapter_kind == "none"
     assert report_group_for(source) == "public_hospital_sources"
+
+
+def test_5ocak_hospital_site_tree_remains_unverified_catalog_only():
+    source = {item.key: item for item in list_sources()}["adan_5ocak_hospital_purchase"]
+    assert source.public_access_status == "not_verified"
+    assert source.adapter_kind == "none"
+    assert report_group_for(source) == "public_hospital_sources"
