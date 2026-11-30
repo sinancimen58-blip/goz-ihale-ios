@@ -8,6 +8,8 @@ on:
       - "backend/requirements.txt"
       - ".github/workflows/official-source-smoke.yml"
       - "backend/app/collector/live_config.py"
+      - "backend/scripts/tls_source_probe.py"
+      - "backend/tests/test_tls_source_probe.py"
   pull_request:
     paths:
       - "backend/app/collector/**"
@@ -29,6 +31,9 @@ jobs:
           python-version: "3.11"
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
+      - name: Diagnose DNS and TLS for EKAP and Bezmialem (non-blocking)
+        continue-on-error: true
+        run: python backend/scripts/tls_source_probe.py
       - name: Probe three required official sources and optional sources
         env:
           PYTHONPATH: backend
