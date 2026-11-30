@@ -93,7 +93,8 @@ def test_target_inventory_reconciles_promoted_targets(tmp_path):
 def test_target_inventory_flags_missing_registry_key_and_url_mismatch(tmp_path):
     p=tmp_path/"targets.csv"
     p.write_text("target_id,registry_status,registry_key,candidate_url\n"
-                 "bb_ankara,source_catalogued,missing_key,https://wrong.example\n",encoding="utf-8")
+                 "bb_ankara,source_catalogued,ankara_municipal_purchase,https://wrong.example\n"
+                 "bb_unknown,source_catalogued,missing_key,https://example.org/list\n",encoding="utf-8")
     registry=[{"key":"ankara_municipal_purchase","url":"https://example.org/list"}]
     m=target_inventory_metrics(p,registry)
     assert m["missing_registry_reference"]
