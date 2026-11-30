@@ -84,3 +84,8 @@ These are source-discovery records, not adapter or live-scan claims. Gazi's own 
 ## Catalog-only discovery lead — 30 November 2026
 
 - `corum_erololcok_purchase`: https://corumeah.saglik.gov.tr/TR-803399/ — official Çorum Erol Olçok Eğitim ve Araştırma Hastanesi page displays external/internal purchase-tracking and tender-announcement menu items. Exact linked endpoints have not yet been resolved, so this is not marked public-listing verified and no adapter or scan is claimed.
+
+
+## Catalog-only ophthalmology purchasing discovery — 30 November 2026
+
+- `adan_5ocak_hospital_purchase`: https://5ocakdh.saglik.gov.tr/siteagaci — search-indexed official site-tree content lists multiple eye-related purchases (IOL, eye-lens, and ophthalmic laser-lens items). Direct fetch of the site-tree page timed out. The hospital purchase-unit page https://5ocakdh.saglik.gov.tr/TR-1472285/satin-alma-birimi.html and historical eye-lens notice https://5ocakdh.saglik.gov.tr/TR-1321635/goz-ameliyatlari-icin-cok-acil-tek-parca-goz-lensi-alimi.html are accessible. The stable public listing endpoint remains unverified; catalog-only, no adapter or scan.
