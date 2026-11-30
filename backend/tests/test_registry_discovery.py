@@ -22,7 +22,7 @@ def test_new_university_hospital_discovery_sources_are_categorized():
 
 
 from pathlib import Path
-from scripts.coverage_kpi_report import benchmark_metrics
+from scripts.coverage_kpi_report import benchmark_metrics, target_inventory_metrics
 
 
 def test_initial_gazi_source_coverage_benchmark_records_eight_misses():
@@ -113,3 +113,14 @@ def test_new_public_hospital_targets_reconcile_to_registry():
         assert row["registry_status"] == "source_catalogued"
         assert row["registry_key"] == key
         assert row["candidate_url"] == source.url
+
+
+def test_full_target_inventory_reconciliation_after_discovery():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    registry_rows = [{"key": source.key, "url": source.url} for source in list_sources()]
+    metrics = target_inventory_metrics(path, registry_rows)
+    assert metrics["targets_total"] == 44
+    assert metrics["source_catalogued"] == 10
+    assert metrics["target_only"] == 34
+    assert metrics["missing_registry_reference"] == []
+    assert metrics["url_mismatch"] == []
