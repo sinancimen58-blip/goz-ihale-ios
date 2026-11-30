@@ -79,3 +79,8 @@ These are source-discovery records, not adapter or live-scan claims. Gazi's own 
 ## Public hospital source discovery — 30 November 2026
 
 - `yuregir_hospital_purchase`: https://yuregirdh.saglik.gov.tr/TR-1580608/dogrudan-temin-ilanlar.html — official Yüreğir State Hospital direct-purchase listing fetched; current PDF notices are visible, including an ophthalmology-adjacent eye-lens purchase. Separate tender and 22/F listings are linked from the hospital purchase menu. Listing public access verified; adapter and production scan not implemented. Source remains catalog-only.
+
+
+## Catalog-only discovery lead — 30 November 2026
+
+- `corum_erololcok_purchase`: https://corumeah.saglik.gov.tr/TR-803399/ — official Çorum Erol Olçok Eğitim ve Araştırma Hastanesi page displays external/internal purchase-tracking and tender-announcement menu items. Exact linked endpoints have not yet been resolved, so this is not marked public-listing verified and no adapter or scan is claimed.
