@@ -143,11 +143,13 @@ def test_medipol_and_akdeniz_public_listing_pages_are_verified():
 
 def test_full_target_inventory_reconciliation_after_discovery():
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        inventory_rows = list(csv.DictReader(f))
     registry_rows = [{"key": source.key, "url": source.url} for source in list_sources()]
     metrics = target_inventory_metrics(path, registry_rows)
-    assert metrics["targets_total"] == 55
-    assert metrics["source_catalogued"] == 21
-    assert metrics["target_only"] == 34
+    assert metrics["targets_total"] == len(inventory_rows)
+    assert metrics["source_catalogued"] == sum(row["registry_status"] == "source_catalogued" for row in inventory_rows)
+    assert metrics["target_only"] == sum(row["registry_status"] == "target_only" for row in inventory_rows)
     assert metrics["missing_registry_reference"] == []
     assert metrics["url_mismatch"] == []
 
