@@ -382,4 +382,14 @@ def test_cukurova_state_hospital_2026_current_feed_catalog_only():
     assert registry.public_access_status == "not_verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
-\n\ndef test_gazi_ihsis_procurement_portal_is_catalog_only_and_disabled():\n    key = "gazi_ihsis_procurement"\n    source = {s.key: s for s in SOURCES}[key]\n    registry = {s.key: s for s in list_sources()}[key]\n    assert source.official is True\n    assert source.url == "https://ihsis.gazi.edu.tr/"\n    assert registry.public_access_status == "not_verified"\n    assert registry.adapter_kind == "none"\n    assert registry.enabled is False\n
+
+
+def test_gazi_ihsis_procurement_portal_is_catalog_only_and_disabled():
+    key = "gazi_ihsis_procurement"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://ihsis.gazi.edu.tr/"
+    assert registry.public_access_status == "not_verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
