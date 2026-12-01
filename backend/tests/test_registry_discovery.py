@@ -420,3 +420,21 @@ def test_toros_state_hospital_purchase_listing_is_public_verified_catalog_only()
     assert target["registry_key"] == source.key
     assert target["candidate_url"] == source.url
     assert target["url_status"] == "public_listing_verified"
+
+
+def test_sivas_numune_hospital_purchase_listing_is_public_verified_catalog_only():
+    sources = {item.key: item for item in list_sources()}
+    source = sources["sivas_numune_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
+
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["sivas_numune_hospital"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == source.key
+    assert target["candidate_url"] == source.url
+    assert target["url_status"] == "public_listing_verified"
