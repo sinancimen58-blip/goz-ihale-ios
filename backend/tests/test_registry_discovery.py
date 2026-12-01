@@ -484,3 +484,34 @@ def test_december_1_ufuk_amasya_konya_numune_sources_reconcile():
         assert row["registry_key"] == key
         assert row["candidate_url"] == source.url
         assert row["url_status"] == ("public_listing_verified" if status == "verified" else "catalog_only")
+
+
+def test_december_1_cinar_sarkoy_and_balikesir_sources_reconcile():
+    expected = {
+        "cinar_state_hospital_purchase": ("https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html", "cinar_state_hospital", "verified", "public_listing_verified"),
+        "sarkoy_state_hospital_purchase": ("https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html", "sarkoy_state_hospital", "not_verified", "catalog_only"),
+        "balikesir_ism_direct_purchase": ("https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html", "balikesir_ism", "not_verified", "catalog_only"),
+    }
+    sources = {source.key: source for source in list_sources()}
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    for key, (url, target_id, status, url_status) in expected.items():
+        source = sources[key]
+        assert source.url == url
+        assert source.public_access_status == status
+        assert source.adapter_kind == "none"
+        assert source.enabled is False
+        row = targets[target_id]
+        assert row["registry_status"] == "source_catalogued"
+        assert row["registry_key"] == key
+        assert row["candidate_url"] == url
+        assert row["url_status"] == url_status
+
+    cinar = sources["cinar_state_hospital_purchase"]
+    assert report_group_for(cinar) == "public_hospital_sources"
+    assert report_group_for(sources["sarkoy_state_hospital_purchase"]) == "public_hospital_sources"
+    burhaniye = targets["burhaniye_state_hospital"]
+    assert burhaniye["registry_status"] == "target_only"
+    assert burhaniye["registry_key"] == ""
+    assert burhaniye["url_status"] == "ekap_search_instructions"
