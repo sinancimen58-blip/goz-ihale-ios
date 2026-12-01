@@ -78,6 +78,7 @@ SOURCES = [
  Source("firat_hospital_purchase","Fırat Üniversitesi Hastanesi Döner Sermaye Satın Alma ve İhale Birimi","https://donersermy.firat.edu.tr/satinalma.aspx","university_hospital",True,"Official listing search-index evidence includes dated Eye Diseases clinic procurement records; direct listing fetch timed out on 2026-12-01. Catalog-only; no adapter or production scan."),
 
  Source("comu_hospital_purchase","Çanakkale Onsekiz Mart Üniversitesi Hastanesi e-Satın Alma","https://onlinehastane.comu.edu.tr/HbysWeb/ESatinAlma/Ihaleler.aspx","university_hospital",True,"Official public e-Satın Alma portal exposes an open-tenders page and detailed-search form; notice rows and stable feed behavior not verified on 2026-12-01. Catalog-only; no adapter or production scan."),
+ Source("dr_ersin_arslan_eah_purchase","Gaziantep Dr. Ersin Arslan Eğitim ve Araştırma Hastanesi Satın Alma","https://drersinarslaneah.saglik.gov.tr/TR-632421/satin-alma.html","public_hospital",True,"Official public purchase list opened 2026-12-01; visible dated ophthalmic MVR blade, ophthalmic solution and hydrophobic IOL notices. Listing verified; no adapter or production scan."),
 ]
 
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
