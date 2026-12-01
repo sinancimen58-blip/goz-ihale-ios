@@ -594,3 +594,19 @@ def test_adana_city_hospital_is_catalog_only_pending_direct_access():
     assert row["registry_status"] == "source_catalogued"
     assert row["registry_key"] == "adana_city_hospital_purchase"
     assert row["url_status"] == "catalog_only"
+
+
+def test_bozok_hospital_purchase_reconciles_public_verified_without_adapter():
+    source = {s.key: s for s in list_sources()}["bozok_hospital_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["bozok_hospital"]
+    assert source.url == "https://hastane.bozok.edu.tr/"
+    assert source.public_access_status == "verified"
+    assert report_group_for(source) == "public_hospital_sources"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "bozok_hospital_purchase"
+    assert row["url_status"] == "public_listing_verified"
