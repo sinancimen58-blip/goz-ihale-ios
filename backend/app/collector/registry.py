@@ -118,6 +118,7 @@ SOURCES = [
     SourceDefinition("amasya_university_purchase", "Amasya Üniversitesi İdari Mali İşler Daire Başkanlığı İhale Duyuruları", "university", "https://imidb.amasya.edu.tr/", notes="Official public index displays a dated medical-sarf and chemical-material purchase (2026/734862, 24 April 2026) and recurring procurement notices. Public listing verified; ophthalmology item relevance, adapter and production scan not confirmed.", public_access_status="verified"),
     SourceDefinition("konya_numune_hospital_purchase", "Konya Numune Hastanesi Doğrudan Temin İlanları", "public_hospital", "https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html", notes="Official page opened 2026-12-01; rendered table exposes ten rows but notice fields are blank in extraction. Catalog-only until listing content and endpoint behavior are verified; no adapter or production scan.", public_access_status="not_verified"),
 
+    SourceDefinition("sdu_hospital_purchase", "Süleyman Demirel Üniversitesi Hastane Satın Alma Portalı", "university_hospital", "https://ihale.sdu.edu.tr/Ilanlar", notes="Official interactive procurement listing surfaced 11 records in discovery search, including hospital-unit BİYOMEDİKAL notices; direct page shell loads but JS/table behavior needs validation. Catalog-only; no adapter or production scan.", public_access_status="not_verified"),
 ]
 
 
