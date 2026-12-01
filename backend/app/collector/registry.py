@@ -119,6 +119,11 @@ SOURCES = [
     SourceDefinition("konya_numune_hospital_purchase", "Konya Numune Hastanesi Doğrudan Temin İlanları", "public_hospital", "https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html", notes="Official page opened 2026-12-01; rendered table exposes ten rows but notice fields are blank in extraction. Catalog-only until listing content and endpoint behavior are verified; no adapter or production scan.", public_access_status="not_verified"),
 
     SourceDefinition("sdu_hospital_purchase", "Süleyman Demirel Üniversitesi Hastane Satın Alma Portalı", "university_hospital", "https://ihale.sdu.edu.tr/Ilanlar", notes="Official interactive procurement listing surfaced 11 records in discovery search, including hospital-unit BİYOMEDİKAL notices; direct page shell loads but JS/table behavior needs validation. Catalog-only; no adapter or production scan.", public_access_status="not_verified"),
+
+    SourceDefinition("cinar_state_hospital_purchase", "Çınar İlçe Devlet Hastanesi Doğrudan Temin Alımları", "public_hospital", "https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html", notes="Official public direct-purchase listing reviewed 2026-12-01; the visible page is dated 2026-04-08 and lists dated purchase documents. Listing accessibility is verified, but feed freshness, ophthalmology relevance, adapter and production scan are not confirmed.", public_access_status="verified"),
+    SourceDefinition("sarkoy_state_hospital_purchase", "Şarköy Devlet Hastanesi Doğrudan Temin", "public_hospital", "https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html", notes="Official purchasing page opened 2026-12-01 and dated 2026-11-17; notice body extraction is blank, so listing content and endpoint behavior remain unverified. No adapter or production scan.", public_access_status="not_verified"),
+    SourceDefinition("balikesir_ism_direct_purchase", "Balıkesir İl Sağlık Müdürlüğü Doğrudan Temin", "agency", "https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html", notes="Official public page shows a direct-purchase listing table dated 2026-07-30, but no rows were extracted on 2026-12-01. Catalog-only; recurring feed, adapter and production scan unverified.", public_access_status="not_verified"),
+
 ]
 
 
