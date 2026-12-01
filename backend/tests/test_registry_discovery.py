@@ -564,3 +564,18 @@ def test_comu_hospital_purchase_reconciles_catalog_only():
     assert row["registry_key"] == "comu_hospital_purchase"
     assert row["candidate_url"] == source.url
     assert row["url_status"] == "catalog_only"
+
+def test_dr_ersin_arslan_eah_purchase_reconciles_public_verified_without_adapter():
+    source = {s.key: s for s in list_sources()}["dr_ersin_arslan_eah_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["dr_ersin_arslan_eah"]
+    assert source.url == "https://drersinarslaneah.saglik.gov.tr/TR-632421/satin-alma.html"
+    assert source.public_access_status == "verified"
+    assert report_group_for(source) == "public_hospital_sources"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "dr_ersin_arslan_eah_purchase"
+    assert row["url_status"] == "public_listing_verified"
