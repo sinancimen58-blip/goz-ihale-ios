@@ -516,3 +516,20 @@ def test_december_1_cinar_sarkoy_and_balikesir_sources_reconcile():
     assert burhaniye["registry_status"] == "target_only"
     assert burhaniye["registry_key"] == ""
     assert burhaniye["url_status"] == "ekap_search_instructions"
+
+
+
+def test_firat_hospital_purchase_catalog_only_reconciles():
+    source = {s.key: s for s in list_sources()}["firat_hospital_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["firat_university_hospital"]
+    assert source.url == "https://donersermy.firat.edu/satinalma.aspx"
+    assert source.public_access_status == "not_verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "firat_hospital_purchase"
+    assert row["candidate_url"] == source.url
+    assert row["url_status"] == "catalog_only"
