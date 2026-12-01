@@ -200,3 +200,20 @@ def test_toros_state_hospital_purchase_source_is_official_catalogued_and_disable
     assert registry[key].public_access_status == "verified"
     assert registry[key].adapter_kind == "none"
     assert registry[key].enabled is False
+
+def test_december_1_catalog_only_candidates_are_in_source_catalog():
+    keys = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    expected = {
+        "yenimahalle_eah_purchase": "https://yenimahalleeah.saglik.gov.tr/TR-395872/satin-alma.html",
+        "erzin_state_hospital_purchase": "https://erzindh.saglik.gov.tr/TR-608304/dogrudan-temin.html",
+        "cankiri_state_hospital_purchase": "https://cankiridh.saglik.gov.tr/TR-437637/dogrudan-temin-22-f.html",
+    }
+    assert set(expected) <= keys.keys()
+    assert set(expected) <= registry.keys()
+    for key, url in expected.items():
+        assert keys[key].official is True
+        assert keys[key].url == url
+        assert registry[key].public_access_status == "not_verified"
+        assert registry[key].adapter_kind == "none"
+        assert registry[key].enabled is False
