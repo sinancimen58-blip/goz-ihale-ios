@@ -187,3 +187,16 @@ def test_erciyes_inonu_sources_are_catalogued_without_adapters():
     assert registry["inonu_hospital_purchase"].public_access_status == "not_verified"
     assert registry["inonu_hospital_purchase"].adapter_kind == "none"
     assert registry["inonu_hospital_purchase"].enabled is False
+
+
+
+def test_toros_state_hospital_purchase_source_is_official_catalogued_and_disabled():
+    key = "toros_state_hospital_purchase"
+    by_key = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    assert key in by_key and by_key[key].official is True
+    assert by_key[key].url == "https://torosdh.saglik.gov.tr/TR-921441/satin-alma.html"
+    assert key in registry
+    assert registry[key].public_access_status == "verified"
+    assert registry[key].adapter_kind == "none"
+    assert registry[key].enabled is False
