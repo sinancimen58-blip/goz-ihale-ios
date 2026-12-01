@@ -68,6 +68,11 @@ SOURCES = [
  Source("konya_numune_hospital_purchase","Konya Numune Hastanesi Doğrudan Temin İlanları","https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html","public_hospital",True,"Official direct-purchase page opened 2026-12-01; table shows ten rows but the extracted notice fields are blank. Catalog-only; endpoint content not verified, no adapter or scan."),
 
  Source("sdu_hospital_purchase","Süleyman Demirel Üniversitesi Hastane Satın Alma Portalı","https://ihale.sdu.edu.tr/Ilanlar","university_hospital",True,"Official public search portal; discovery search exposes hospital-unit biomedical notices, but direct listing data is dynamic and needs endpoint validation. Catalog-only; no adapter/scan."),
+
+ Source("cinar_state_hospital_purchase","Çınar İlçe Devlet Hastanesi Doğrudan Temin Alımları","https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html","public_hospital",True,"Official public listing reviewed 2026-12-01; page is dated 2026-04-08 and shows purchase documents. Listing access verified, but feed freshness, ophthalmology relevance, adapter and production scan are not confirmed."),
+ Source("sarkoy_state_hospital_purchase","Şarköy Devlet Hastanesi Doğrudan Temin","https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html","public_hospital",True,"Official purchasing page opened and dated 2026-11-17; no notice body extracted. Catalog-only; endpoint behavior, adapter and production scan remain unverified."),
+ Source("balikesir_ism_direct_purchase","Balıkesir İl Sağlık Müdürlüğü Doğrudan Temin","https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html","agency",True,"Official page shows a direct-purchase listing shell dated 2026-07-30, but no rows were extracted on 2026-12-01. Catalog-only; recurring feed, adapter and production scan unverified."),
+
 ]
 
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
