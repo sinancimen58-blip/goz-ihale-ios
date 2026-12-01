@@ -127,6 +127,7 @@ SOURCES = [
 
     SourceDefinition("comu_hospital_purchase", "Çanakkale Onsekiz Mart Üniversitesi Hastanesi e-Satın Alma", "university_hospital", "https://onlinehastane.comu.edu.tr/HbysWeb/ESatinAlma/Ihaleler.aspx", notes="Official hospital e-Satın Alma portal publicly exposes an open-tenders page and detailed-search form with medical-consumables/device categories; notice rows and stable public-feed behavior were not verified on 2026-12-01. Catalog-only; no adapter or production scan.", public_access_status="not_verified"),
     SourceDefinition("dr_ersin_arslan_eah_purchase", "Gaziantep Dr. Ersin Arslan Eğitim ve Araştırma Hastanesi Satın Alma", "public_hospital", "https://drersinarslaneah.saglik.gov.tr/TR-632421/satin-alma.html", notes="Official public purchase page directly opened 2026-12-01; dated entries include ophthalmic MVR blade, ophthalmic solution and hydrophobic IOL purchases. Public listing verified; no adapter or production scan.", public_access_status="verified"),
+    SourceDefinition("adana_city_hospital_purchase", "Adana Şehir Hastanesi Satın Alma İlanları", "city_hospital", "https://adanasehir.saglik.gov.tr/TR%2C46187/satinalma.html", notes="Official hospital purchase page search-indexed with a current entry for two eye-material items; direct fetch timed out on 2026-12-01. Catalog-only pending repeatable page access and listing extraction; no adapter or production scan.", public_access_status="not_verified"),
 ]
 
 
