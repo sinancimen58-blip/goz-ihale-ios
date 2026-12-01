@@ -233,3 +233,21 @@ def test_december_1_ufuk_amasya_konya_numune_sources_are_official_catalog_entrie
         assert keys[key].url == url
         assert registry[key].adapter_kind == "none"
         assert registry[key].enabled is False
+
+
+def test_december_1_cinar_sarkoy_balikesir_sources_are_official_catalog_entries():
+    expected = {
+        "cinar_state_hospital_purchase": "https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html",
+        "sarkoy_state_hospital_purchase": "https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html",
+        "balikesir_ism_direct_purchase": "https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html",
+    }
+    keys = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    assert set(expected) <= keys.keys()
+    assert set(expected) <= registry.keys()
+    for key, url in expected.items():
+        assert keys[key].official is True
+        assert keys[key].url == url
+        assert registry[key].url == url
+        assert registry[key].enabled is False
+        assert registry[key].adapter_kind == "none"
