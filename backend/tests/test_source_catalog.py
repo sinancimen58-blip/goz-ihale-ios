@@ -292,3 +292,15 @@ def test_dr_ersin_arslan_eah_source_catalogued_without_adapter():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+
+def test_adana_city_hospital_is_catalogued_without_adapter():
+    key = "adana_city_hospital_purchase"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://adanasehir.saglik.gov.tr/TR%2C46187/satinalma.html"
+    assert registry.public_access_status == "not_verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
