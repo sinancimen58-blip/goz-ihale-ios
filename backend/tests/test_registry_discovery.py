@@ -610,3 +610,48 @@ def test_bozok_hospital_purchase_reconciles_public_verified_without_adapter():
     assert row["registry_status"] == "source_catalogued"
     assert row["registry_key"] == "bozok_hospital_purchase"
     assert row["url_status"] == "public_listing_verified"
+
+
+def test_gazi_hospital_target_reconciled_public_listing_without_adapter():
+    source = {s.key: s for s in list_sources()}["gazi_hospital_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["gazi_hospital"]
+    assert source.url == "https://ihale.gazi.edu.tr/Public/Index"
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "gazi_hospital_purchase"
+    assert row["url_status"] == "public_listing_verified"
+
+
+def test_akdeniz_hospital_target_reconciled_public_listing_without_adapter():
+    source = {s.key: s for s in list_sources()}["akdeniz_hospital_procurement"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["akdeniz_university_hospital"]
+    assert source.url == "https://hastanelab.akdeniz.edu.tr/HbysWeb/ESatinalma/Ihaleler.aspx"
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "akdeniz_hospital_procurement"
+    assert row["url_status"] == "public_listing_verified"
+
+
+def test_medipol_hospital_target_reconciled_public_listing_without_adapter():
+    source = {s.key: s for s in list_sources()}["medipol_university_procurement"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["medipol_university"]
+    assert source.url == "https://www.medipol.edu.tr/universite/ihaleler"
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "medipol_university_procurement"
+    assert row["url_status"] == "public_listing_verified"
