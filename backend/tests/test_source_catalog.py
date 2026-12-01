@@ -218,11 +218,11 @@ def test_december_1_catalog_only_candidates_are_in_source_catalog():
         assert registry[key].adapter_kind == "none"
         assert registry[key].enabled is False
 
-def test_december_1_ufuk_amasya_konya_numume_sources_are_official_catalog_entries():
+def test_december_1_ufuk_amasya_konya_numune_sources_are_official_catalog_entries():
     expected = {
         "ufuk_university_purchase": "https://www.ufuk.edu.tr/home/duyurular/satin-alma-ve-ihale-mudurlugu-duyurulari",
         "amasya_university_purchase": "https://imidb.amasya.edu.tr/",
-        "konya_numume_hospital_purchase": "https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html",
+        "konya_numune_hospital_purchase": "https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html",
     }
     keys = {source.key: source for source in SOURCES}
     registry = {source.key: source for source in list_sources()}
