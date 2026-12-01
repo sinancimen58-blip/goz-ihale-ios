@@ -379,3 +379,25 @@ def test_ankara_etlik_city_hospital_target_reconciles_to_verified_source():
     assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
+
+
+
+def test_erciyes_inonu_targets_reconcile_with_distinct_source_statuses():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    sources = {item.key: item for item in list_sources()}
+    erciyes = sources["erciyes_hospital_dsim_purchase"]
+    erciyes_target = targets["erciyes_hospital"]
+    assert erciyes_target["registry_key"] == erciyes.key
+    assert erciyes_target["candidate_url"] == erciyes.url
+    assert erciyes_target["url_status"] == "public_listing_verified"
+    assert erciyes.public_access_status == "verified"
+    assert erciyes.adapter_kind == "none" and erciyes.enabled is False
+    inonu = sources["inonu_hospital_purchase"]
+    inonu_target = targets["inonu_university_hospital"]
+    assert inonu_target["registry_key"] == inonu.key
+    assert inonu_target["candidate_url"] == inonu.url
+    assert inonu_target["url_status"] == "official_index_search_only"
+    assert inonu.public_access_status == "not_verified"
+    assert inonu.adapter_kind == "none" and inonu.enabled is False
