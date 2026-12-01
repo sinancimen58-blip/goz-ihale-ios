@@ -74,6 +74,7 @@ SOURCES = [
  Source("balikesir_ism_direct_purchase","Balıkesir İl Sağlık Müdürlüğü Doğrudan Temin","https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html","agency",True,"Official page shows a direct-purchase listing shell dated 2026-07-30, but no rows were extracted on 2026-12-01. Catalog-only; recurring feed, adapter and production scan unverified."),
  Source("balikesir_university_hospital_purchase","Balıkesir Üniversitesi Sağlık Uygulama ve Araştırma Hastanesi e-Satın Alma","https://hbys1.balikesir.edu.tr/MiaMedPortal/","university_hospital",True,"Official hospital portal shell exposes E-SATIN ALMA, but no public notice/list endpoint was resolved on 2026-12-01. Catalog-only; endpoint behavior, adapter and scan unverified."),
 
+ Source("afsu_hospital_purchase","Afyonkarahisar Sağlık Bilimleri Üniversitesi Hastanesi Satın Alma ve Doğrudan Temin","https://hastane.afsu.edu.tr/ihale/","university_hospital",True,"Official archive search evidence includes dated November 2026 ophthalmology purchases; direct archive fetch timed out on 2026-12-01. Public listing evidence remains search-index verified; no adapter or production scan."),
  Source("firat_hospital_purchase","Fırat Üniversitesi Hastanesi Döner Sermaye Satın Alma ve İhale Birimi","https://donersermy.firat.edu.tr/satinalma.aspx","university_hospital",True,"Official listing search-index evidence includes dated Eye Diseases clinic procurement records; direct listing fetch timed out on 2026-12-01. Catalog-only; no adapter or production scan."),
 
 ]
