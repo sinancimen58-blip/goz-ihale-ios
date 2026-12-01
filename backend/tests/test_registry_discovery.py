@@ -533,3 +533,18 @@ def test_firat_hospital_purchase_catalog_only_reconciles():
     assert row["registry_key"] == "firat_hospital_purchase"
     assert row["candidate_url"] == source.url
     assert row["url_status"] == "catalog_only"
+
+
+def test_afsu_hospital_purchase_is_reconciled():
+    source = {s.key: s for s in list_sources()}["afsu_hospital_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["afsu_hospital"]
+    assert source.public_access_status == "verified"
+    assert report_group_for(source) == "public_hospital_sources"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "afsu_hospital_purchase"
+    assert row["url_status"] == "public_listing_verified"
