@@ -371,3 +371,14 @@ def test_medipol_hospital_source_catalogued_without_adapter():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_cukurova_state_hospital_2026_current_feed_catalog_only():
+    key = "cukurova_state_hospital_purchase_2026"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://cukurovadh.saglik.gov.tr/TR-1479432/diger-dogrudan-temin-alimlar-2026.html"
+    assert registry.public_access_status == "not_verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
