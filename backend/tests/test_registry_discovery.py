@@ -655,3 +655,10 @@ def test_medipol_hospital_target_reconciled_public_listing_without_adapter():
     assert row["registry_status"] == "source_catalogued"
     assert row["registry_key"] == "medipol_university_procurement"
     assert row["url_status"] == "public_listing_verified"
+
+
+def test_cukurova_state_hospital_2026_feed_remains_disabled_and_unverified():
+    source = {s.key: s for s in list_sources()}["cukurova_state_hospital_purchase_2026"]
+    assert source.public_access_status == "not_verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
