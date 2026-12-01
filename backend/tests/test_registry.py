@@ -33,6 +33,9 @@ def test_researched_sources_are_disabled_and_statuses_are_distinct():
     assert by_key["hacettepe_hospital_purchase"].public_access_status == "verified"
     assert by_key["hacettepe_hospital_purchase"].adapter_kind == "none"
     assert by_key["cukurova_university_procurement"].public_access_status == "not_verified"
+    assert by_key["sivas_numune_hospital_purchase"].public_access_status == "verified"
+    assert by_key["sivas_numune_hospital_purchase"].adapter_kind == "none"
+    assert by_key["sivas_numune_hospital_purchase"].enabled is False
 
 
 def test_ktu_purchase_listing_is_public_verified_but_disabled():
