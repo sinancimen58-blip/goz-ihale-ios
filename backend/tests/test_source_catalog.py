@@ -315,3 +315,15 @@ def test_seyhan_state_hospital_purchase_catalogued_without_adapter():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+
+def test_yuregir_hospital_purchase_catalogued_without_adapter():
+    key = "yuregir_hospital_purchase"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://yuregirdh.saglik.gov.tr/TR-1580608/dogrudan-temin-ilanlar.html"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
