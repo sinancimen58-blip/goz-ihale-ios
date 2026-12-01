@@ -525,7 +525,7 @@ def test_firat_hospital_purchase_catalog_only_reconciles():
     with open(path, encoding="utf-8-sig", newline="") as f:
         targets = {row["target_id"]: row for row in csv.DictReader(f)}
     row = targets["firat_university_hospital"]
-    assert source.url == "https://donersermy.firat.edu/satinalma.aspx"
+    assert source.url == "https://donersermy.firat.edu.tr/satinalma.aspx"
     assert source.public_access_status == "not_verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
