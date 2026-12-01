@@ -125,6 +125,7 @@ SOURCES = [
     SourceDefinition("balikesir_ism_direct_purchase", "Balıkesir İl Sağlık Müdürlüğü Doğrudan Temin", "agency", "https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html", notes="Official public page shows a direct-purchase listing table dated 2026-07-30, but no rows were extracted on 2026-12-01. Catalog-only; recurring feed, adapter and production scan unverified.", public_access_status="not_verified"),
     SourceDefinition("balikesir_university_hospital_purchase", "Balıkesir Üniversitesi Sağlık Uygulama ve Araştırma Hastanesi e-Satın Alma", "university_hospital", "https://hbys1.balikesir.edu.tr/MiaMedPortal/", notes="Official hospital portal shell exposes an E-SATIN ALMA menu, but no public procurement listing URL or notice body was resolved on 2026-12-01. Catalog-only; endpoint behavior, adapter and production scan unverified.", public_access_status="not_verified"),
 
+    SourceDefinition("comu_hospital_purchase", "Çanakkale Onsekiz Mart Üniversitesi Hastanesi e-Satın Alma", "university_hospital", "https://onlinehastane.comu.edu.tr/HbysWeb/ESatinAlma/Ihaleler.aspx", notes="Official hospital e-Satın Alma portal publicly exposes an open-tenders page and detailed-search form with medical-consumables/device categories; notice rows and stable public-feed behavior were not verified on 2026-12-01. Catalog-only; no adapter or production scan.", public_access_status="not_verified"),
 ]
 
 
