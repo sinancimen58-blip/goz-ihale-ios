@@ -491,6 +491,7 @@ def test_december_1_cinar_sarkoy_and_balikesir_sources_reconcile():
         "cinar_state_hospital_purchase": ("https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html", "cinar_state_hospital", "verified", "public_listing_verified"),
         "sarkoy_state_hospital_purchase": ("https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html", "sarkoy_state_hospital", "not_verified", "catalog_only"),
         "balikesir_ism_direct_purchase": ("https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html", "balikesir_ism", "not_verified", "catalog_only"),
+        "balikesir_university_hospital_purchase": ("https://hbys1.balikesir.edu.tr/MiaMedPortal/", "balikesir_university_hospital", "not_verified", "catalog_only"),
     }
     sources = {source.key: source for source in list_sources()}
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"

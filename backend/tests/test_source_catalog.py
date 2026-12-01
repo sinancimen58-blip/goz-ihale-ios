@@ -240,6 +240,7 @@ def test_december_1_cinar_sarkoy_balikesir_sources_are_official_catalog_entries(
         "cinar_state_hospital_purchase": "https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html",
         "sarkoy_state_hospital_purchase": "https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html",
         "balikesir_ism_direct_purchase": "https://balikesirism.saglik.gov.tr/TR-109482/dogrudan-temin.html",
+        "balikesir_university_hospital_purchase": "https://hbys1.balikesir.edu.tr/MiaMedPortal/",
     }
     keys = {source.key: source for source in SOURCES}
     registry = {source.key: source for source in list_sources()}
