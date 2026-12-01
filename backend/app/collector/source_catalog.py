@@ -62,6 +62,11 @@ SOURCES = [
  Source("yenimahalle_eah_purchase","Ankara Yıldırım Beyazıt Üniversitesi Yenimahalle EAH Satın Alma ve 22/F İlanları","https://yenimahalleeah.saglik.gov.tr/TR-395872/satin-alma.html","public_hospital",True,"Official hub and site tree confirm purchase/22-F notices; dated October 2026 notices indexed, but the recurring feed endpoint remains unresolved. Catalog-only."),
  Source("erzin_state_hospital_purchase","Erzin Devlet Hastanesi Doğrudan Temin İlanları","https://erzindh.saglik.gov.tr/TR-608304/dogrudan-temin.html","public_hospital",True,"Official direct-purchase page opened; dated listing content was not exposed in this pass. Catalog-only; no adapter or scan."),
  Source("cankiri_state_hospital_purchase","Çankırı Devlet Hastanesi 22/F Doğrudan Temin İlanları","https://cankiridh.saglik.gov.tr/TR-437637/dogrudan-temin-22-f.html","public_hospital",True,"Official 22/F page linked from purchasing menu; extraction timed out after page discovery. Catalog-only; no adapter or scan."),
+
+ Source("ufuk_university_purchase","Ufuk Üniversitesi Satın Alma ve İhale Müdürlüğü Duyuruları","https://www.ufuk.edu.tr/home/duyurular/satin-alma-ve-ihale-mudurlugu-duyurulari","foundation_university_hospital",True,"Official public index lists two notices including 2026/7; public listing verified, but device relevance, adapter and production scan not confirmed."),
+ Source("amasya_university_purchase","Amasya Üniversitesi İdari Mali İşler Daire Başkanlığı İhale Duyuruları","https://imidb.amasya.edu.tr/","university",True,"Official public index shows a dated medical-sarf/chemical purchase (2026/734862, 24 April 2026) and recurring notices. Listing verified; no adapter or production scan."),
+ Source("konya_numune_hospital_purchase","Konya Numune Hastanesi Doğrudan Temin İlanları","https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html","public_hospital",True,"Official direct-purchase page opened 2026-12-01; table shows ten rows but the extracted notice fields are blank. Catalog-only; endpoint content not verified, no adapter or scan."),
+
 ]
 
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
