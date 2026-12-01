@@ -58,6 +58,7 @@ SOURCES = [
  Source("erciyes_hospital_dsim_purchase","Erciyes Üniversitesi Hastane Döner Sermaye Satın Alma İlanları","https://erudsim.erciyes.edu.tr/","university_hospital",True,"Official hospital purchase-list page fetched 2026-12-01; dated direct-purchase and tender notices are visible. Public listing verified; adapter and production scan not claimed."),
  Source("inonu_hospital_purchase","İnönü Üniversitesi Turgut Özal Tıp Merkezi İhale Duyuruları","https://www.inonu.edu.tr/ihale","university_hospital",True,"Official indexed list shows dated hospital notices; direct fetch timed out 2026-12-01. Catalog-only; no adapter or production scan."),
  Source("toros_state_hospital_purchase","Mersin Toros Devlet Hastanesi Satın Alma İlanları","https://torosdh.saglik.gov.tr/TR-921441/satin-alma.html","public_hospital",True,"Official purchase page directly opened 2026-12-01; dated medical-equipment and consumables notices visible. Catalogued, disabled, adapter-free and not production-scanned."),
+ Source("sivas_numune_hospital_purchase","Sivas Numune Hastanesi Doğrudan Temin Alımları","https://sivasnumunedh.saglik.gov.tr/TR-1528731/dogrudan-temin-alimlari.html","public_hospital",True,"Official paginated direct-purchase list directly opened 2026-12-01; dated purchase entries visible, including autorefractometer paper; a linked October 2026 notice documents an otoscope-ophthalmoscope-rhinoscope purchase. Public listing verified; no adapter or production scan."),
 ]
 
 # Institution pages are added dynamically as configured source URLs (e.g. hospitals,
