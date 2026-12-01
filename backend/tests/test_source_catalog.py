@@ -171,3 +171,19 @@ def test_ankara_etlik_city_hospital_is_public_verified_catalog_only():
     assert registry[key].public_access_status == "verified"
     assert registry[key].adapter_kind == "none"
     assert registry[key].enabled is False
+
+
+
+def test_erciyes_inonu_sources_are_catalogued_without_adapters():
+    keys = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    assert keys["erciyes_hospital_dsim_purchase"].official is True
+    assert keys["erciyes_hospital_dsim_purchase"].url == "https://erudsim.erciyes.edu.tr/"
+    assert registry["erciyes_hospital_dsim_purchase"].public_access_status == "verified"
+    assert registry["erciyes_hospital_dsim_purchase"].adapter_kind == "none"
+    assert registry["erciyes_hospital_dsim_purchase"].enabled is False
+    assert keys["inonu_hospital_purchase"].official is True
+    assert keys["inonu_hospital_purchase"].url == "https://www.inonu.edu.tr/ihale"
+    assert registry["inonu_hospital_purchase"].public_access_status == "not_verified"
+    assert registry["inonu_hospital_purchase"].adapter_kind == "none"
+    assert registry["inonu_hospital_purchase"].enabled is False
