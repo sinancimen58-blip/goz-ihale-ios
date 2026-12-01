@@ -466,7 +466,7 @@ def test_december_1_ufuk_amasya_konya_numune_sources_reconcile():
     expected = {
         "ufuk_university_purchase": ("https://www.ufuk.edu.tr/home/duyurular/satin-alma-ve-ihale-mudurlugu-duyurulari", "ufuk_university", "verified", "foundation_universities"),
         "amasya_university_purchase": ("https://imidb.amasya.edu.tr/", "amasya_university", "verified", "public_hospital_sources"),
-        "konya_numune_hospital_purchase": ("https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html", "konya_numume_hospital", "not_verified", "public_hospital_sources"),
+        "konya_numune_hospital_purchase": ("https://konyanumumedh.saglik.gov.tr/TR-1516824/dogrudan-temin-ilanlari.html", "konya_numune_hospital", "not_verified", "public_hospital_sources"),
     }
     sources = {source.key: source for source in list_sources()}
     path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
