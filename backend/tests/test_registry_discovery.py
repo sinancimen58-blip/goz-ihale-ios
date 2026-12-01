@@ -401,3 +401,22 @@ def test_erciyes_inonu_targets_reconcile_with_distinct_source_statuses():
     assert inonu_target["url_status"] == "official_index_search_only"
     assert inonu.public_access_status == "not_verified"
     assert inonu.adapter_kind == "none" and inonu.enabled is False
+
+
+
+def test_toros_state_hospital_purchase_listing_is_public_verified_catalog_only():
+    sources = {item.key: item for item in list_sources()}
+    source = sources["toros_state_hospital_purchase"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert report_group_for(source) == "public_hospital_sources"
+
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    target = targets["toros_state_hospital"]
+    assert target["registry_status"] == "source_catalogued"
+    assert target["registry_key"] == source.key
+    assert target["candidate_url"] == source.url
+    assert target["url_status"] == "public_listing_verified"
