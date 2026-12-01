@@ -138,3 +138,24 @@ def test_mersin_university_hospital_purchase_is_catalogued_without_adapter():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_konya_city_hospital_purchase_is_catalogued_without_adapter_or_public_listing_claim():
+    source = {item.key: item for item in SOURCES}["konya_city_hospital_purchase"]
+    registry = {item.key: item for item in list_sources()}["konya_city_hospital_purchase"]
+    assert source.official is True
+    assert source.url == registry.url == "https://konyasehir.saglik.gov.tr/TR-760559/ihale-amp-dogrudan-temin-ilanlari.html"
+    assert registry.public_access_status == "not_verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
+
+def test_ankara_bilkent_purchase_listing_is_public_verified_catalog_only():
+    key = "ankara_bilkent_city_hospital_purchase"
+    by_key = {source.key: source for source in SOURCES}
+    registry = {source.key: source for source in list_sources()}
+    assert key in by_key and by_key[key].official is True
+    assert by_key[key].url == "https://ankarasehir.saglik.gov.tr/TR-408391/dogrudan-temin-ilanlari.html"
+    assert key in registry
+    assert registry[key].public_access_status == "verified"
+    assert registry[key].adapter_kind == "none"
+    assert registry[key].enabled is False
