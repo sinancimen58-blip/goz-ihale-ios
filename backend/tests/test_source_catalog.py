@@ -338,3 +338,36 @@ def test_bozok_hospital_purchase_source_catalogued_without_adapter():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_gazi_hospital_source_catalogued_without_adapter():
+    key = "gazi_hospital_purchase"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://ihale.gazi.edu.tr/Public/Index"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
+
+
+def test_akdeniz_hospital_source_catalogued_without_adapter():
+    key = "akdeniz_hospital_procurement"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://hastanelab.akdeniz.edu.tr/HbysWeb/ESatinalma/Ihaleler.aspx"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
+
+
+def test_medipol_hospital_source_catalogued_without_adapter():
+    key = "medipol_university_procurement"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://www.medipol.edu.tr/universite/ihaleler"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
