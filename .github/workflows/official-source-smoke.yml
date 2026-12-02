@@ -37,7 +37,25 @@ jobs:
         run: pip install -r backend/requirements.txt
       - name: Diagnose EKAP DNS and TLS (non-blocking)
         continue-on-error: true
-        run: python backend/scripts/tls_source_probe.py
+        run: |
+          python - <<'PY'
+          import importlib.util
+          import json
+          from pathlib import Path
+
+          spec = importlib.util.spec_from_file_location(
+              "tls_source_probe", Path("backend/scripts/tls_source_probe.py")
+          )
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          print(json.dumps(
+              module.probe_host(
+                  "ekap.kik.gov.tr",
+                  "https://ekap.kik.gov.tr/ekap/ilan/bultenindirme.aspx",
+              ),
+              sort_keys=True,
+          ))
+          PY
       - name: Probe Gazi IHSIS public hospital tender listing (non-blocking)
         continue-on-error: true
         run: python backend/scripts/probe_gazi_ihsis.py
