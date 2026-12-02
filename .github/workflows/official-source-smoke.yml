@@ -9,6 +9,7 @@ on:
       - ".github/workflows/official-source-smoke.yml"
       - "backend/app/collector/live_config.py"
       - "backend/scripts/tls_source_probe.py"
+      - "backend/scripts/probe_gazi_ihsis.py"
       - "backend/tests/test_tls_source_probe.py"
   pull_request:
     paths:
@@ -16,6 +17,7 @@ on:
       - "backend/requirements.txt"
       - ".github/workflows/official-source-smoke.yml"
       - "backend/app/collector/live_config.py"
+      - "backend/scripts/probe_gazi_ihsis.py"
   workflow_dispatch:
   schedule:
     - cron: "20 6,14 * * 1-5"
@@ -34,6 +36,9 @@ jobs:
       - name: Diagnose DNS and TLS for EKAP and Bezmialem (non-blocking)
         continue-on-error: true
         run: python backend/scripts/tls_source_probe.py
+      - name: Probe Gazi IHSIS public hospital tender listing (non-blocking)
+        continue-on-error: true
+        run: python backend/scripts/probe_gazi_ihsis.py
       - name: Probe three required official sources and optional sources
         env:
           PYTHONPATH: backend
