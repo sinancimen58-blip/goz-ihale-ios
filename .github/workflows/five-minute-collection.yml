@@ -101,8 +101,7 @@ jobs:
             fi
 
             if [[ "$SSH_EXIT" -eq 255 && "$SSH_ATTEMPT" -lt "$SSH_MAX_ATTEMPTS" ]] && \
-              grep -Eiq '^ssh: connect to host .* port [0-9]+: (Connection timed out|Connection refused|No route to host|Network is unreachable)
- <<< "$SSH_OUTPUT"; then
+              grep -Eiq '^ssh: connect to host .* port [0-9]+: (Connection timed out|Connection refused|No route to host|Network is unreachable)' <<< "$SSH_OUTPUT"; then
               DELAY=$((SSH_ATTEMPT * 10))
               echo "SSH could not establish a connection; retrying in ${DELAY}s (attempt ${SSH_ATTEMPT}/${SSH_MAX_ATTEMPTS})."
               sleep "$DELAY"
