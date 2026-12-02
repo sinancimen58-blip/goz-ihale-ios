@@ -35,7 +35,7 @@ jobs:
           python-version: "3.11"
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
-      - name: Diagnose DNS and TLS for EKAP and Bezmialem (non-blocking)
+      - name: Diagnose EKAP DNS and TLS (non-blocking)
         continue-on-error: true
         run: python backend/scripts/tls_source_probe.py
       - name: Probe Gazi IHSIS public hospital tender listing (non-blocking)
@@ -50,7 +50,7 @@ jobs:
           from datetime import datetime, timezone
 
           temp = tempfile.mkdtemp(prefix="gozihale-smoke-")
-          source_keys = "khgm_central_notices,dmo,khgm_supply,deu_hospital_purchase,pau_hospital_purchase,ekap,kizilay,bezmialem_ihale,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase"
+          source_keys = "khgm_central_notices,dmo,khgm_supply,deu_hospital_purchase,pau_hospital_purchase,ekap,kizilay,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase"
           os.environ["GOZ_IHALE_ENABLED_SOURCE_KEYS"] = source_keys
           os.environ["GOZ_IHALE_HTML_SOURCE_KEYS"] = source_keys
           os.environ["GOZ_IHALE_HTML_PAGE_KHGM_CENTRAL_NOTICES"] = "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html"
@@ -60,7 +60,6 @@ jobs:
           os.environ["GOZ_IHALE_HTML_PAGE_EKAP"] = "https://ekap.kik.gov.tr/ekap/ilan/bultenindirme.aspx"
           os.environ["GOZ_IHALE_HTML_PAGE_DMO"] = "https://www.dmo.gov.tr/Ihale/Liste?type=1"
           os.environ["GOZ_IHALE_HTML_PAGE_KIZILAY"] = "https://www.kizilay.org.tr/IhaleIlanlari"
-          os.environ["GOZ_IHALE_HTML_PAGE_BEZMIALEM_IHALE"] = "https://bezmialem.edu.tr/tr/Sayfalar/idari/satinalma-direktorlugu/ihaleler.aspx"
           os.environ["GOZ_IHALE_HTML_PAGE_YENIYUZYIL_EIHALE"] = "https://ihale.yeniyuzyil.edu.tr/"
           os.environ["GOZ_IHALE_HTML_PAGE_SIVAS_CUMHURIYET_BAP_PURCHASE"] = "https://cubap.cumhuriyet.edu.tr/satinalma"
           os.environ["GOZ_IHALE_INGEST_DB"] = os.path.join(temp, "ingestion.db")
@@ -72,7 +71,7 @@ jobs:
 
           rows = []
           required = ("khgm_central_notices", "dmo", "pau_hospital_purchase", "sivas_cumhuriyet_bap_purchase")
-          optional = ("khgm_supply", "deu_hospital_purchase", "ekap", "kizilay", "bezmialem_ihale", "yeniyuzyil_eihale")
+          optional = ("khgm_supply", "deu_hospital_purchase", "ekap", "kizilay", "yeniyuzyil_eihale")
           for key in required + optional:
               result = run_source(key)
               row = {
