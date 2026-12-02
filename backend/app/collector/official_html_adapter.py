@@ -6,7 +6,7 @@ This adapter does not bypass authentication, JavaScript challenges or access con
 from html.parser import HTMLParser
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlparse, urljoin
-import socket, ipaddress, time
+import logging, socket, ipaddress, time
 from .adapter import SourceAdapter
 from .models import NoticeCandidate
 
@@ -143,6 +143,7 @@ class OfficialHTMLAdapter(SourceAdapter):
         parser=_Links(); parser.feed(data.decode("utf-8","replace")); parser.close()
         out=[]
         seen_urls={}
+        failed_dns_hosts=set()
         for index,(href,anchor_title) in enumerate(parser.links):
             context=parser.contexts[index] if index<len(parser.contexts) else ""
             anchor_title=anchor_title.strip()
@@ -150,8 +151,30 @@ class OfficialHTMLAdapter(SourceAdapter):
             title=context.strip() if generic and len(context.strip())>=12 else anchor_title
             if len(title)<12: continue
             link=urljoin(self.source_url,href)
-            try: _validate(link,self.source_domain,dns_cache)
-            except ValueError: continue
+            try:
+                parsed_link=urlparse(link)
+                link_host=(parsed_link.hostname or "").casefold()
+                link_port=parsed_link.port or 443
+            except ValueError:
+                continue
+            link_key=(link_host,link_port)
+            if link_key in failed_dns_hosts:
+                continue
+            try:
+                _validate(link,self.source_domain,dns_cache)
+            except socket.gaierror as exc:
+                # A broken navigation/attachment subdomain must not abort the
+                # entire source after the configured root listing was fetched.
+                # Cache the failure for this scan to avoid repeated DNS retries.
+                failed_dns_hosts.add(link_key)
+                logging.getLogger(__name__).warning(
+                    "Skipping secondary source link after DNS failure: host=%s errno=%s",
+                    link_host,
+                    exc.errno,
+                )
+                continue
+            except ValueError:
+                continue
             description=context.strip()[:MAX_CONTEXT_CHARS] or None
             # Avoid repeated candidates; prefer the richer listing context on duplicate URLs.
             if link in seen_urls:
