@@ -114,4 +114,5 @@ AGGREGATORS = [
  Source("ihaletara","İhaleTara","https://ihaletara.com/","aggregator",False,"Discovery aid only; verify at original publisher."),
  Source("ihale365","İhale365","https://ihale365.com/","aggregator",False,"Discovery aid only; verify at original publisher."),
 
+ Source("antalya_ism_tender_portal","Antalya İl Sağlık Müdürlüğü İhale Portalı","https://antalyasm.gov.tr/ihale-portali","agency",True,"Official public tender summary opened 2026-12-02; shows tender type, number, title, dates, responsible contact and status. The linked detailed portal redirects to login; public summary only is verified. Catalog-only, no adapter or production scan; verify continuity/detail access and deduplicate by EKAP registration number."),
 ]
