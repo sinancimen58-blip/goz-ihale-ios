@@ -57,7 +57,9 @@ The Ankara entry in the same PR reuses an existing registry key and target. Çek
 - Latest verified deployment: workflow #218, backend SHA `12179822bf65d2a0f39a6a6adf6b60d0986a3efb`; the one commit from deployment SHA to current main changes only the Tekirdağ/Beykent discovery evidence document.
 - Deployment #218 verified public HTTPS health, primary DB, ingestion DB, and scan ledger DB.
 - Latest live collection workflow #172: six of seven configured sources succeeded; Sivas CÜBAP returned an error. The successful sources fetched 614 links in aggregate; one existing relevant KHGM notice was observed, with no new or updated record.
-- PR #97 backend CI #710 passed (334 tests, 3 warnings); source smoke #230 failed because the required Sivas CÜBAP source returned HTTP 503. This failure is unrelated to the new Çekmeköy catalogue entry.
+- PR #97 backend CI #713 passed (335 tests, 3 warnings); Docker image build succeeded. The latest source smoke #233 failed because the required Sivas CÜBAP source returned HTTP 503. This failure is unrelated to the new municipal catalogue entries.
+- The updated routine source-smoke workflow and TLS diagnostic no longer probe Bezmialem; its existing production allowlist is unchanged. CI #233 confirms that the routine probe now checks EKAP only.
+- EKAP DNS resolves to 94.55.123.183, but environment and direct HTTPS probes fail during TLS handshake for default, TLS 1.2 and TLS 1.3. The diagnostic is non-blocking; certificate verification remains enabled.
 - Gazi independent recall sample remains 0/8 capture recall, 0/8 end-to-end recall, eight false negatives; precision is not measurable from this sample.
 - Dedup benchmark remains unmeasured; no ratio is reported.
 
