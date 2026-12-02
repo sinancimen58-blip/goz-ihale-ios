@@ -28,7 +28,7 @@ Direct listing review on 2026-12-02:
 - This is an İzmir Provincial Health Directorate purchasing source, not the separate İzmir Metropolitan Municipality / Eşrefpaşa Hospital source.
 - The sample notices reviewed are general provincial health procurement; no ophthalmology-specific purchase was confirmed in the sampled first-page rows.
 - Page controls are visible, but the postback/pagination transition was not exercised.
-- Attachment URLs are visible, but repeatable document extraction was not tested.
+- Two linked PDF attachment URLs were opened. One returned a text-readable one-page procurement record (including EKAP number, procurement method, offer deadline and item lines); the second PDF opened but exposed no parsed text. This confirms attachment reachability for samples, not reliable extraction across all document types.
 - Recurring feed continuity, terms, adapter behavior and production scan are not verified.
 - Public listing access is verified; source remains disabled, adapter-free and not configured.
 
