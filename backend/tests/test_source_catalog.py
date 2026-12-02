@@ -385,13 +385,13 @@ def test_cukurova_state_hospital_2026_current_feed_catalog_only():
     assert registry.enabled is False
 
 
-def test_gazi_ihsis_procurement_portal_is_catalog_only_and_disabled():
+def test_gazi_ihsis_procurement_portal_is_verified_but_disabled():
     key = "gazi_ihsis_procurement"
     source = {s.key: s for s in SOURCES}[key]
     registry = {s.key: s for s in list_sources()}[key]
     assert source.official is True
     assert source.url == "https://ihsis.gazi.edu.tr/"
-    assert registry.public_access_status == "not_verified"
+    assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
 
