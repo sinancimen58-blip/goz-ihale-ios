@@ -424,3 +424,14 @@ def test_burhaniye_open_tenders_are_catalog_only_and_separate_from_ekap_direct_p
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
     assert "EKAP" in registry.notes
+
+
+def test_batman_iluh_purchase_is_catalogued_without_adapter():
+    key = "batman_iluh_dh_purchase"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == registry.url == "https://batmaniluhdh.saglik.gov.tr/TR-8412/dogrudan-temin.html"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
