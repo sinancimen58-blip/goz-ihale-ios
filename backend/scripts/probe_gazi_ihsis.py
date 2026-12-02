@@ -15,7 +15,7 @@ MAX_BYTES = 8 * 1024 * 1024
 
 
 def normalize(value: str) -> str:
-    decomposed = unicodedata.normalize("NFKD", unescape(value))
+    decomposed = unicodedata.normalize("NFKD", unescape(value).casefold().replace("ı", "i"))
     ascii_text = decomposed.encode("ascii", "ignore").decode("ascii")
     return " ".join(re.sub(r"<[^>]+>", " ", ascii_text).split()).casefold()
 
