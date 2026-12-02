@@ -668,3 +668,17 @@ def test_cukurova_state_hospital_2026_feed_remains_disabled_and_unverified():
     assert source.public_access_status == "not_verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
+
+
+def test_batman_iluh_target_reconciles_to_verified_catalog_only_source():
+    source = {s.key: s for s in list_sources()}["batman_iluh_dh_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["batman_iluh_dh"]
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == "batman_iluh_dh_purchase"
+    assert row["url_status"] == "public_listing_verified"
