@@ -682,3 +682,19 @@ def test_batman_iluh_target_reconciles_to_verified_catalog_only_source():
     assert row["registry_status"] == "source_catalogued"
     assert row["registry_key"] == "batman_iluh_dh_purchase"
     assert row["url_status"] == "public_listing_verified"
+
+def test_izmir_ism_direct_purchase_is_verified_catalog_only_and_reconciled():
+    source = {s.key: s for s in list_sources()}["izmir_ism_direct_purchase"]
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    row = targets["izmir_ism"]
+    assert source.url == "https://www.ism.gov.tr/Y_DogrudanTeminYayin.aspx"
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
+    assert row["target_type"] == "public_health_department"
+    assert row["registry_status"] == "source_catalogued"
+    assert row["registry_key"] == source.key
+    assert row["candidate_url"] == source.url
+    assert row["url_status"] == "public_listing_verified"
