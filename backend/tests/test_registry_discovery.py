@@ -712,3 +712,13 @@ def test_fethiye_remains_target_only_while_kapakli_is_catalogued_separately():
     assert kapakli["registry_status"] == "source_catalogued"
     assert kapakli["registry_key"] == "kapakli_state_hospital_purchase"
     assert kapakli["url_status"] == "catalog_only"
+
+
+def test_gazi_ihsis_is_secondary_portal_without_duplicate_target_row():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    gazi_rows = [row for row in rows if row["target_id"] == "gazi_hospital"]
+    assert len(gazi_rows) == 1
+    assert gazi_rows[0]["registry_key"] == "gazi_hospital_purchase"
+    assert "gazi_ihsis_procurement" in gazi_rows[0]["notes"]
