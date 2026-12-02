@@ -79,9 +79,36 @@ jobs:
         run: |
           set -euo pipefail
           REMOTE_COMMAND="set -euo pipefail; cd '${DEPLOY_PATH}/backend'; python3 scripts/run_live_scan.py"
-          ssh -p "$DEPLOY_PORT" \
-            -o StrictHostKeyChecking=yes \
-            -o BatchMode=yes \
-            "${DEPLOY_USER}@${DEPLOY_HOST}" \
-            "$REMOTE_COMMAND"
-          echo "Six-source live collection and alert-outbox dispatch completed via the VPS." >> "$GITHUB_STEP_SUMMARY"
+          # Retry only failures that happen before SSH establishes a session.
+          # Never rerun the remote scan after an established session exits non-zero.
+          SSH_ATTEMPT=1
+          SSH_MAX_ATTEMPTS=3
+          while true; do
+            set +e
+            SSH_OUTPUT="$(ssh -p "$DEPLOY_PORT" \
+              -o StrictHostKeyChecking=yes \
+              -o BatchMode=yes \
+              -o ConnectTimeout=20 \
+              -o ConnectionAttempts=1 \
+              "${DEPLOY_USER}@${DEPLOY_HOST}" \
+              "$REMOTE_COMMAND" 2>&1)"
+            SSH_EXIT=$?
+            set -e
+
+            printf '%s\n' "$SSH_OUTPUT"
+            if [[ "$SSH_EXIT" -eq 0 ]]; then
+              break
+            fi
+
+            if [[ "$SSH_EXIT" -eq 255 && "$SSH_ATTEMPT" -lt "$SSH_MAX_ATTEMPTS" ]] && \
+              grep -Eiq '^ssh: connect to host .* port [0-9]+: (Connection timed out|Connection refused|No route to host|Network is unreachable)' <<< "$SSH_OUTPUT"; then
+              DELAY=$((SSH_ATTEMPT * 10))
+              echo "SSH could not establish a connection; retrying in ${DELAY}s (attempt ${SSH_ATTEMPT}/${SSH_MAX_ATTEMPTS})."
+              sleep "$DELAY"
+              SSH_ATTEMPT=$((SSH_ATTEMPT + 1))
+              continue
+            fi
+
+            exit "$SSH_EXIT"
+          done
+          echo "Configured-source live collection and alert-outbox dispatch completed via the VPS." >> "$GITHUB_STEP_SUMMARY"
