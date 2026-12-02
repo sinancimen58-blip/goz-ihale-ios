@@ -48,7 +48,7 @@ The source catalogue count excludes the two non-official aggregators when report
 
 ### Regular successful scans
 
-Seven sources remain runtime-configured. The latest repository-recorded production sample before this change is run #171 (2026-12-02 12:18 Europe/Istanbul): 7/7 successful, 709 fetched records, one relevant notice, zero new and zero updated. This is historical evidence, not a fresh live scan-ledger read in this review. The deployment workflow for current main was still running when this discovery began; do not treat CI smoke as production.
+Seven sources remain runtime-configured. After this discovery began, main deployment workflow #217 completed successfully for exact SHA `1c2e6fb9a7c827ba65ceef239e90342987b26a78`. Its public HTTPS health check verified API status OK and all three storage checks (primary DB, ingestion DB, scan ledger DB) OK. The live production ledger exposed seven latest source runs, all successful, completed at 2026-12-02 09:49:34 UTC (12:49:34 Europe/Istanbul): 709 records fetched, one relevant notice, zero new and zero updated. The deployment SHA is the PR base main, not this PR head; the new source entries have not been deployed or scanned.
 
 ### Independent recall benchmark
 
@@ -61,9 +61,9 @@ Not measured. No independently adjudicated duplicate/non-duplicate truth set is 
 ### Failures and reasons
 
 - EKAP: DNS resolves, but TLS handshake fails under default TLS, TLS 1.2 and TLS 1.3; keep inactive and do not disable certificate verification.
-- Bezmialem: the primary host succeeds; two linked secondary hosts still fail DNS. The collector now skips only those secondary links; the CI smoke recorded 117 fetched records. This is not a fresh production ledger claim.
+- Bezmialem: the primary host succeeds; two linked secondary hosts still fail DNS and are skipped. Main production scan #1610 fetched 117 records; isolated CI smoke #226 also fetched 117.
 - Optional `khgm_supply` and `deu_hospital_purchase`: adapter missing/invalid in the latest recorded source-smoke evidence.
-- Current VPS SSH and live scan-ledger access remain separate production-verification requirements.
+- VPS SSH, public HTTPS and live scan-ledger access were verified by successful deployment workflow #217 for base main SHA `1c2e6fb`; repeat this verification after the catalogue PR is merged and deployed.
 
 ## Implementation gate
 
