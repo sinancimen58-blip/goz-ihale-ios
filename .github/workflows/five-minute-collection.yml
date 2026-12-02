@@ -1,12 +1,8 @@
 name: Five-minute live collection
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "backend/app/collector/**"
-      - "backend/scripts/run_live_scan.py"
-      - ".github/workflows/five-minute-collection.yml"
+  # Deploy VPS already runs a live scan after checking out the exact main SHA.
+  # Avoid a concurrent push-triggered scan against the previous container.
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
