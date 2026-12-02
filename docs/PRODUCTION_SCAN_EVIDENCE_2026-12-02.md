@@ -1,13 +1,13 @@
 # Gözİhale — production deployment and source coverage evidence
 
 **Evidence reviewed:** 2026-12-02 09:34 Europe/Istanbul  
-**Main SHA:** `0b893a7c7bf8ed6d028d87a9f4d38c3670a415fe`  
+**Main SHA:** `e044aff928bbaa969383aec282695ed0b8cc6ddb`  
 **Latest production backend SHA:** `0b893a7c7bf8ed6d028d87a9f4d38c3670a415fe`
 
 ## Main, PR and CI
 
-- Main is `0b893a7c`, the Batman İluh source-catalog commit (PR #79).
-- No open PR existed before the current discovery work. PR #80 is now open for the separate İzmir Provincial Health Directorate direct-purchase listing; it is not included in main or production counts.
+- Main is now `e044aff`, which merges PR #80 and adds the İzmir Provincial Health Directorate source as disabled/catalog-only.
+- PR #81 is the current documentation-evidence refresh. No other open code PR is recorded in this snapshot.
 - Main backend CI #662: 312 tests passed, 3 warnings; operational script validation, Docker Compose validation and backend Docker image build passed.
 - Main official-source smoke #194 completed successfully. This workflow result does not mean every optional source probe succeeded.
 - PR #79 backend CI #661: 312 tests passed; Docker Compose and backend image build passed.
@@ -78,10 +78,10 @@ The main registry and source catalogue were counted separately. Institution targ
 
 | KPI | Main value |
 |---|---:|
-| Registry records | 113 |
-| Official source-catalogue entries | 73 |
+| Registry records | 114 |
+| Official source-catalogue entries | 74 |
 | Aggregator catalogue entries | 2 |
-| Public-access verified | 59 |
+| Public-access verified | 60 |
 | Adapter implemented | 7 |
 | Runtime configured | 7 |
 | Latest production scan | 6/7 success |
@@ -93,8 +93,8 @@ The main registry and source catalogue were counted separately. Institution targ
 | Dedup benchmark | Not measured |
 
 Target inventory (separate):
-- 92 institutions
-- 57 source-catalogued
+- 93 institutions
+- 58 source-catalogued
 - 35 target-only
 - no target institution is added to the source count merely because it is in the inventory.
 
@@ -102,11 +102,13 @@ The Gazi benchmark contains eight independently reviewed historical Gazi notices
 
 ## Source discovery after main
 
-PR #80 is open and not part of main or production. It proposes:
+PR #80 merged as main commit `e044aff928bbaa969383aec282695ed0b8cc6ddb`. It adds:
 - +1 registry record: `izmir_ism_direct_purchase`
 - +1 official source-catalogue entry
 - +1 İzmir İl Sağlık Müdürlüğü target row
 - no adapter, runtime configuration or production scan.
+
+The new main SHA has not yet been verified on production. The latest exact-SHA production deployment remains #204 at `0b893a7c`; the İzmir source is disabled and therefore is not in the seven-source runtime allowlist.
 
 Official evidence:
 - [İzmir İl Sağlık Müdürlüğü purchase-announcements page](https://izmirism.saglik.gov.tr/TR-348666/)
@@ -115,11 +117,11 @@ Official evidence:
 
 The listing page was directly opened on 2026-12-02. It exposes current 2026 records with EKAP number, year, procurement group, method, title, deadline, status and attachment links. Page controls 1–10 are visible. Two sample PDF links were opened; one returned a text-readable one-page procurement record, while the other exposed no parsed text. Pagination postback, complete attachment extraction and recurring-feed continuity remain unverified. The source is disabled and catalog-only pending those checks.
 
-PR #80 evidence and checks:
-- [PR #80](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/80)
-- [Backend CI #663](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46826102366): 313 tests passed, 3 warnings; operational script validation, Docker Compose validation and backend Docker build passed.
-- [Official source smoke #195](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46826102307): workflow completed successfully. Required sources passed. Optional probes still showed EKAP TLS handshake failure and Bezmialem DNS error; `khgm_supply` and `deu_hospital_purchase` remained `adapter_missing_or_invalid`.
-- After those checks, only the evidence document was amended to record two sample PDF fetches. The latest documentation-only PR head has not yet received a separate fresh check.
+PR #80 validation and merge evidence:
+- [PR #80](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/80) merged successfully as `e044aff`.
+- [Backend CI #664](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46826267779): 313 tests passed, 3 warnings; operational script validation, Docker Compose validation and backend Docker build passed.
+- [Official source smoke #196](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46826267778): workflow completed successfully. Required sources passed. Optional probes still showed EKAP TLS handshake failure and Bezmialem DNS error; `khgm_supply` and `deu_hospital_purchase` remained `adapter_missing_or_invalid`.
+- These checks were completed on the final PR head before merge. They do not prove the new main SHA has been deployed.
 
 ## Bezmialem and EKAP diagnostics
 
@@ -168,7 +170,7 @@ Deployment #204 logged installation of the VPS weekday cron for 09:00 and 17:00 
 
 ## Next work
 
-1. Complete PR #80 checks and merge only after reviewing the final PR head; then deploy the new main and verify exact-SHA health.
+1. Verify the post-merge main CI and deploy `e044aff` to VPS; require public HTTPS health to report that exact SHA before claiming deployment.
 2. Test İzmir listing pagination/postback and more attachment types before considering an adapter.
 3. Diagnose Bezmialem's second DNS lookup from the VPS and test a safe SNI-preserving pinned-IP connection.
 4. Compare EKAP TLS with curl/OpenSSL/Python on the same runner; keep adapter inactive until handshake behavior is understood.
