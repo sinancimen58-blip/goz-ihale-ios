@@ -9,8 +9,8 @@ Hastanenin resmî Sağlık Bakanlığı alan adındaki Satınalma İlanları say
 
 Listede 1 Aralık 2026 son teklif tarihli kayıtlar dahil olmak üzere aşağıdaki örnekler görünüyordu:
 
-- **5640** — Şehir Hastanesi için su yumuşatma tuzu alımı (son teklif tarihi 01.12.2026 10:00).
-- **5640 / 5640 dışı kayıt ayrımı:** Aynı sayfada **5640** numarası kemik dansitometre, üroflowmetre ve kaset okuma cihazları için 2027 yedek parça hariç periyodik bakım/onarım hizmeti olarak da listelenmiştir. Bu nedenle notice ID tek başına küresel benzersiz kabul edilmemeli; başlık ve kurumla birlikte kullanılmalıdır.
+- **5660** — Şehir Hastanesi için su yumuşatma tuzu alımı (son teklif tarihi 01.12.2026 10:00).
+- **5640** — Kemik dansitometre, üroflowmetre ve kaset okuma cihazları için 2027 yedek parça hariç periyodik bakım/onarım hizmeti.
 - **5630** — Anestezi cihazlarının 2027 yılı yedek parça hariç periyodik bakım/onarım hizmeti.
 - **5322** — Ameliyathane için 11 kalem cerrahi alet alımı.
 - **5590** — Mikroskop ampulü Xenon 180 W alımı.
