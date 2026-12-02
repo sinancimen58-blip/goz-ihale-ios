@@ -7,6 +7,15 @@ cd "${BACKEND_DIR}"
 python3 -m app.collector.live_config
 docker compose up -d --build
 
+# Compare DNS, TLS and urllib's environment-proxy/direct paths from the same
+# container network namespace used by the production collector. Diagnostics
+# are non-blocking and never weaken certificate verification.
+if docker exec gozihale-api python3 scripts/tls_source_probe.py; then
+  echo "Container DNS/TLS/HTTP diagnostics completed."
+else
+  echo "Container connectivity diagnostics failed; continuing with collection."
+fi
+
 # Install the schedule before the first scan so a transient source outage does
 # not prevent future scheduled collection from being configured.
 if [[ "${EUID:-$(id -u)}" -eq 0 && -d /etc/cron.d ]]; then
