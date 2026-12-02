@@ -3,7 +3,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIVE_MINUTE_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "five-minute-collection.yml"
-DEPLOY_WORKFLOW = REPO_ROOT.parent / ".github" / "workflows" / "deploy-vps.yml"
+DEPLOY_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "deploy-vps.yml"
 
 
 def test_live_scan_workflows_share_one_concurrency_group_and_no_push_duplicate():
