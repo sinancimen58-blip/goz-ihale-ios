@@ -403,3 +403,13 @@ def test_kirsehir_eah_site_tree_candidate_is_catalog_only_and_disabled():
     assert registry.public_access_status == "not_verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+def test_dr_ekrem_tok_hospital_purchase_is_reconciled_into_catalog_without_adapter():
+    key = "dr_ekrem_tok_purchase"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://ekremtokrsh.saglik.gov.tr/TR-402815/dogrudan-temin-ilanlari.html"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
