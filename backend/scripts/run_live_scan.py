@@ -139,7 +139,7 @@ def acquire_scan_lock(lock_path=None):
         return None
     handle.seek(0)
     handle.truncate()
-    handle.write(f"pid={os.getpid()}\\n")
+    handle.write(f"pid={os.getpid()}\n")
     handle.flush()
     return handle
 
