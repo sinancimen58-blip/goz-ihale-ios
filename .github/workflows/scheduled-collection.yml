@@ -6,6 +6,10 @@ on:
   # avoid running a second collection at the same times.
   workflow_dispatch:
 
+concurrency:
+  group: gozihale-vps-operations
+  cancel-in-progress: false
+
 jobs:
   collect:
     runs-on: ubuntu-latest

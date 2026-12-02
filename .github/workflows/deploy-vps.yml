@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gozihale-vps-deploy
+  group: gozihale-vps-operations
   cancel-in-progress: false
 
 jobs:
