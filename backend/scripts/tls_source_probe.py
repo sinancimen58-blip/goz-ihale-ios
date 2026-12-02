@@ -22,10 +22,6 @@ SOURCES = (
         "ekap.kik.gov.tr",
         "https://ekap.kik.gov.tr/ekap/ilan/bultenindirme.aspx",
     ),
-    (
-        "bezmialem.edu.tr",
-        "https://bezmialem.edu.tr/tr/Sayfalar/idari/satinalma-direktorlugu/ihaleler.aspx",
-    ),
 )
 TLS_MODES = (
     ("default", None),
@@ -33,22 +29,6 @@ TLS_MODES = (
     ("TLS1.3", ssl.TLSVersion.TLSv1_3),
 )
 HTTP_MODES = ("environment", "direct")
-BEZMIALEM_LINK_HOSTS = (
-    "aday.bezmialem.edu.tr",
-    "sanaltur.bezmialem.edu.tr",
-    "ebys.bezmialem.edu.tr",
-    "mail.bezmialem.edu.tr",
-    "obs.bezmialem.edu.tr",
-    "uzaktanegitim.bezmialem.edu.tr",
-    "odeme.bezmialem.edu.tr",
-    "avesis.bezmialem.edu.tr",
-    "arsiv.bezmialem.edu.tr",
-    "openaccess.bezmialem.edu.tr",
-    "bilgiguvenligi.bezmialem.edu.tr",
-    "tahsilat.bezmialem.edu.tr",
-    "keyps.bezmialem.edu.tr",
-    "kulturelmiras.bezmialem.edu.tr",
-)
 DNS_ATTEMPTS = 3
 TIMEOUT_SECONDS = 5
 PROXY_ENV_KEYS = (
@@ -168,11 +148,6 @@ def probe_host(host: str, url: str | None = None):
     return report
 
 
-def probe_bezmialem_link_hosts():
-    """Check public DNS for subdomains linked from the official page navigation."""
-    return [{"host": host, "dns": resolve_host(host)} for host in BEZMIALEM_LINK_HOSTS]
-
-
 def main():
     proxy_keys = [name for name in PROXY_ENV_KEYS if os.environ.get(name)]
     print(
@@ -181,7 +156,6 @@ def main():
     )
     for host, url in SOURCES:
         print(json.dumps(probe_host(host, url), sort_keys=True))
-    print(json.dumps({"group": "bezmialem_link_subdomains", "probes": probe_bezmialem_link_hosts()}, sort_keys=True))
 
 
 if __name__ == "__main__":
