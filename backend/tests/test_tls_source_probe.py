@@ -117,15 +117,8 @@ def test_probe_http_reports_http_status_without_following_redirect(monkeypatch):
     assert result["status"] == "http_response"
     assert result["http_status"] == 302
 
-def test_probe_bezmialem_link_hosts_reports_each_navigation_subdomain(monkeypatch):
-    calls = []
 
-    def fake_resolve(host):
-        calls.append(host)
-        return {"status": "error", "addresses": [], "attempts": []}
-
-    monkeypatch.setattr(probe, "resolve_host", fake_resolve)
-    results = probe.probe_bezmialem_link_hosts()
-    assert len(results) == len(probe.BEZMIALEM_LINK_HOSTS)
-    assert calls == list(probe.BEZMIALEM_LINK_HOSTS)
-    assert all(item["dns"]["status"] == "error" for item in results)
+def test_routine_tls_probe_is_limited_to_ekap_until_bezmialem_phase():
+    assert [host for host, _ in probe.SOURCES] == ["ekap.kik.gov.tr"]
+    assert all("bezmialem" not in host.casefold() and "bezmialem" not in url.casefold()
+               for host, url in probe.SOURCES)
