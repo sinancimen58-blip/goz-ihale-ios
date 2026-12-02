@@ -486,7 +486,7 @@ def test_december_1_ufuk_amasya_konya_numune_sources_reconcile():
         assert row["url_status"] == ("public_listing_verified" if status == "verified" else "catalog_only")
 
 
-def test_december_1_cinar_sarkoy_and_balikesir_sources_reconcile():
+def test_december_1_cinar_sarkoy_balikesir_and_burhaniye_sources_reconcile():
     expected = {
         "cinar_state_hospital_purchase": ("https://cinardh.saglik.gov.tr/TR-1274644/dogrudan-temin-alimlar.html", "cinar_state_hospital", "verified", "public_listing_verified"),
         "sarkoy_state_hospital_purchase": ("https://sarkoydh.saglik.gov.tr/TR-1632753/dogrudan-temin.html", "sarkoy_state_hospital", "not_verified", "catalog_only"),
@@ -512,10 +512,16 @@ def test_december_1_cinar_sarkoy_and_balikesir_sources_reconcile():
     cinar = sources["cinar_state_hospital_purchase"]
     assert report_group_for(cinar) == "public_hospital_sources"
     assert report_group_for(sources["sarkoy_state_hospital_purchase"]) == "public_hospital_sources"
+    burhaniye_source = sources["burhaniye_state_hospital_open_tenders"]
+    assert burhaniye_source.url == "https://burhaniyedh.saglik.gov.tr/TR-1292487/acik-ihaleler.html"
+    assert burhaniye_source.public_access_status == "verified"
+    assert burhaniye_source.adapter_kind == "none"
+    assert burhaniye_source.enabled is False
     burhaniye = targets["burhaniye_state_hospital"]
-    assert burhaniye["registry_status"] == "target_only"
-    assert burhaniye["registry_key"] == ""
-    assert burhaniye["url_status"] == "ekap_search_instructions"
+    assert burhaniye["registry_status"] == "source_catalogued"
+    assert burhaniye["registry_key"] == "burhaniye_state_hospital_open_tenders"
+    assert burhaniye["candidate_url"] == burhaniye_source.url
+    assert burhaniye["url_status"] == "public_listing_verified"
 
 
 
