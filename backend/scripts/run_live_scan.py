@@ -3,7 +3,7 @@
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
-import json, sys, time
+import fcntl, json, os, sys, time
 
 BACKEND_DIR=Path(__file__).resolve().parents[1]
 DEFAULT_SOURCE_KEYS=(
@@ -66,7 +66,7 @@ def dispatch_if_configured(base,token,status):
         return {"configured":False,"sent":0,"failed":0,"pending":outbox.get("pending",0),
                 "message":"Telegram credentials are absent; pending alerts are retained."}
     return request_json(base+"/api/dispatch-alerts",token=token,method="POST")
-def main():
+def _run_collection():
     env=read_env(BACKEND_DIR/".env")
     token=env.get("GOZ_IHALE_API_WRITE_TOKEN")
     if not token:
@@ -122,6 +122,45 @@ def main():
         print("Failed sources: "+", ".join(failed_sources),file=sys.stderr)
         return 1
     return 0
+
+
+def acquire_scan_lock(lock_path=None):
+    """Acquire a non-blocking host-wide lock shared by deploy, cron and Actions."""
+    path=Path(lock_path or os.environ.get(
+        "GOZ_IHALE_SCAN_LOCK_PATH",
+        "/tmp/gozihale-live-scan.lock",
+    ))
+    path.parent.mkdir(parents=True,exist_ok=True)
+    handle=path.open("a+")
+    try:
+        fcntl.flock(handle.fileno(),fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        handle.close()
+        return None
+    handle.seek(0)
+    handle.truncate()
+    handle.write(f"pid={os.getpid()}\\n")
+    handle.flush()
+    return handle
+
+
+def release_scan_lock(handle):
+    try:
+        fcntl.flock(handle.fileno(),fcntl.LOCK_UN)
+    finally:
+        handle.close()
+
+
+def main():
+    lock=acquire_scan_lock()
+    if lock is None:
+        print(json.dumps({"status":"skipped","reason":"another_live_scan_is_running"}))
+        return 0
+    try:
+        return _run_collection()
+    finally:
+        release_scan_lock(lock)
+
 
 if __name__=="__main__":
     try:
