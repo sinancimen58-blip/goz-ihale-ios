@@ -479,3 +479,14 @@ def test_gazi_ihsis_probe_recognizes_dated_eye_clinic_listing():
     markers = validate_listing(html)
     assert "2026/16527" in markers["notices"]
     assert markers["eye"]
+
+
+def test_cerkezkoy_hospital_2026_eye_procurement_index_is_catalogued():
+    key = "cerkezkoy_hospital_purchase"
+    source = {item.key: item for item in SOURCES}[key]
+    registry = {item.key: item for item in list_sources()}[key]
+    assert source.official is True
+    assert source.url == registry.url == "https://cerkezkoydh.saglik.gov.tr/siteagaci"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
