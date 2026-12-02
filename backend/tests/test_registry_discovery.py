@@ -698,3 +698,17 @@ def test_izmir_ism_direct_purchase_is_verified_catalog_only_and_reconciled():
     assert row["registry_key"] == source.key
     assert row["candidate_url"] == source.url
     assert row["url_status"] == "public_listing_verified"
+
+
+def test_fethiye_remains_target_only_while_kapakli_is_catalogued_separately():
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+    fethiye = targets["fethiye_state_hospital"]
+    assert fethiye["registry_status"] == "target_only"
+    assert fethiye["registry_key"] == ""
+    assert fethiye["url_status"] == "purchase_unit_only"
+    kapakli = targets["cosb_kapakli_state_hospital"]
+    assert kapakli["registry_status"] == "source_catalogued"
+    assert kapakli["registry_key"] == "kapakli_state_hospital_purchase"
+    assert kapakli["url_status"] == "catalog_only"
