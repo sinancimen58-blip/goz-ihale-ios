@@ -11,3 +11,4 @@ The runner registry includes national procurement portals, agencies, institution
 - Kızılay public listing is included as a live smoke probe; supplier portal registration may be needed for bidding.
 - USHAŞ, TİKA and Presidency-support entries remain metadata/discovery-only until their public procurement endpoints and access conditions are reviewed.
 - Adapters must honor public access, terms, rate limits, and avoid authentication or anti-bot bypass.
+- Ağrı Valiliği İhale Yönetim Sistemi (`agri_provincial_ihale_system`) was added as a public-verified, catalog-only provincial health procurement source on 2026-12-02. Its public list and one detail page expose a Doğubayazıt State Hospital eye-absorbent-sponge purchase (D.Temin No 336243294) with a technical-specification PDF link. No adapter/runtime configuration/production scan is enabled; reconcile shared-portal notices by issuer and D.Temin No/İKN against hospital pages and EKAP.
