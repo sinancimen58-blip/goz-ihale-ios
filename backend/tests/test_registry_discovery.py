@@ -722,3 +722,46 @@ def test_gazi_ihsis_is_secondary_portal_without_duplicate_target_row():
     assert len(gazi_rows) == 1
     assert gazi_rows[0]["registry_key"] == "gazi_hospital_purchase"
     assert "gazi_ihsis_procurement" in gazi_rows[0]["notes"]
+
+
+def test_december_2_tekirdag_and_beykent_sources_are_catalogued_without_adapters():
+    from app.collector.source_catalog import SOURCES as SOURCE_CATALOG
+
+    sources = {source.key: source for source in list_sources()}
+    catalog = {source.key: source for source in SOURCE_CATALOG}
+
+    tekirdag = sources["tekirdag_municipal_purchase"]
+    assert tekirdag.url == "https://www.tekirdag.bel.tr/ihale_ve_duyurular"
+    assert tekirdag.public_access_status == "verified"
+    assert tekirdag.adapter_kind == "none"
+    assert tekirdag.enabled is False
+    assert report_group_for(tekirdag) == "municipalities"
+
+    beykent = sources["beykent_university_hospital_procurement"]
+    assert beykent.url == "https://www.beykent.edu.tr/ihaleler"
+    assert beykent.public_access_status == "not_verified"
+    assert beykent.adapter_kind == "none"
+    assert beykent.enabled is False
+    assert report_group_for(beykent) == "foundation_universities"
+
+    assert tekirdag.key in catalog and beykent.key in catalog
+
+    path = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        targets = {row["target_id"]: row for row in csv.DictReader(f)}
+
+    tekirdag_target = targets["bb_tekirdag"]
+    assert tekirdag_target["registry_status"] == "source_catalogued"
+    assert tekirdag_target["registry_key"] == tekirdag.key
+    assert tekirdag_target["candidate_url"] == tekirdag.url
+    assert tekirdag_target["url_status"] == "public_listing_verified"
+
+    beykent_target = targets["beykent_university_hospital"]
+    assert beykent_target["registry_status"] == "source_catalogued"
+    assert beykent_target["registry_key"] == beykent.key
+    assert beykent_target["candidate_url"] == beykent.url
+    assert beykent_target["url_status"] == "catalog_only"
+
+    metrics = target_inventory_metrics(path, [{"key": s.key, "url": s.url} for s in list_sources()])
+    assert metrics["missing_registry_reference"] == []
+    assert metrics["url_mismatch"] == []
