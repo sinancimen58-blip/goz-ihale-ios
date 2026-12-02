@@ -121,5 +121,39 @@ class OfficialHTMLParserTests(unittest.TestCase):
             "https://example.gov.tr/notice/1","https://example.gov.tr/notice/2"
         ])
 
+
+    def test_collect_skips_dns_failed_secondary_subdomain_and_continues(self):
+        html=(
+            '<a href="https://arsiv.example.gov.tr/notice/1">OCT retina cihazı satın alımı</a>'
+            '<a href="https://arsiv.example.gov.tr/notice/2">Retina kamera cihazı satın alımı</a>'
+            '<a href="https://example.gov.tr/notice/3">YAG lazer cihazı satın alımı</a>'
+        ).encode()
+
+        def validate(url, host, dns_cache=None):
+            if url.startswith("https://arsiv.example.gov.tr/"):
+                raise socket.gaierror(-2, "Name or service not known")
+            return url
+
+        with patch("app.collector.official_html_adapter._validate", side_effect=validate) as mocked_validate:
+            with patch("app.collector.official_html_adapter.build_opener", return_value=_FakeOpener(html)):
+                adapter=OfficialHTMLAdapter("Test Hastanesi","https://example.gov.tr/list","example.gov.tr")
+                candidates=adapter.collect()
+
+        self.assertEqual(len(candidates),1)
+        self.assertEqual(candidates[0].source_url,"https://example.gov.tr/notice/3")
+        failed_host_calls=[
+            call for call in mocked_validate.call_args_list
+            if "arsiv.example.gov.tr" in call.args[0]
+        ]
+        self.assertEqual(len(failed_host_calls),1)
+
+    def test_root_source_dns_failure_is_not_swallowed(self):
+        with patch(
+            "app.collector.official_html_adapter._validate",
+            side_effect=socket.gaierror(-2, "Name or service not known"),
+        ):
+            with self.assertRaises(socket.gaierror):
+                OfficialHTMLAdapter("Test Hastanesi","https://example.gov.tr/list","example.gov.tr")
+
 if __name__=="__main__":
     unittest.main()
