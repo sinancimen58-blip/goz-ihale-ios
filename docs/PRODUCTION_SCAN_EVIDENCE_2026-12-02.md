@@ -1,91 +1,110 @@
 # Gözİhale — production deployment and source coverage evidence
 
-**Evidence reviewed:** 2026-12-02 09:34 Europe/Istanbul  
-**Main SHA:** `e044aff928bbaa969383aec282695ed0b8cc6ddb`  
-**Latest production backend SHA:** `0b893a7c7bf8ed6d028d87a9f4d38c3670a415fe`
+**Evidence reviewed:** 2026-12-02 12:20 Europe/Istanbul  
+**Current main SHA:** `047b94e8a72b6950dbb87e9f52cfd03e05ec8e5e`  
+**Latest production backend SHA:** `72424fa31e1470e0cdfb5320e983a110fdadde4e`
 
 ## Main, PR and CI
 
-- Main is now `e044aff`, which merges PR #80 and adds the İzmir Provincial Health Directorate source as disabled/catalog-only.
-- PR #81 is the current documentation-evidence refresh. No other open code PR is recorded in this snapshot.
-- Main backend CI #662: 312 tests passed, 3 warnings; operational script validation, Docker Compose validation and backend Docker image build passed.
-- Main official-source smoke #194 completed successfully. This workflow result does not mean every optional source probe succeeded.
-- PR #79 backend CI #661: 312 tests passed; Docker Compose and backend image build passed.
-- PR #79 official-source smoke #193 completed successfully.
+- Main backend code is at `72424fa`, which merges PR #90 and skips DNS-failed secondary links in official HTML sources without weakening TLS verification.
+- PR #92 merged as main commit `047b94e`. It removes the five-minute live-collection workflow's redundant `push` trigger while retaining the `*/5 * * * *` schedule and `workflow_dispatch`. It changes workflow/docs only, so the production backend remains at `72424fa`; no backend redeploy was needed for this workflow-only merge.
+- PR #91 remains open for Bilecik EAH and Sivas İSM official listing catalogue additions, plus an Etimesgut target-only record. Its changes are not merged or deployed.
+- Main backend CI #690: **300 passed, 3 warnings**; Python/shell validation, Docker Compose validation and backend image build passed.
+- Main official-source smoke #217: workflow completed successfully. Required source probes passed; optional EKAP TLS diagnostics still fail as detailed below.
+- Main VPS deployment #214: completed successfully and verified the exact production backend SHA over the public HTTPS health endpoint.
+- PR #91 backend CI #692: **331 passed, 3 warnings**; operational-script validation, Docker Compose validation and backend image build passed.
+- PR #91 official-source smoke #219: completed successfully on the pre-merge branch head. After incorporating PR #92's main commit, final-head checks must be rerun before PR #91 is merged.
+- PR #92 backend CI #693 completed successfully. Its workflow-only change did not require an official-source smoke run.
 
 Evidence:
-- [Main commit](https://github.com/sinancimen58-blip/goz-ihale-ios/commit/0b893a7c7bf8ed6d028d87a9f4d38c3670a415fe)
-- [PR #79](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/79)
-- [Main backend CI #662](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46823703152)
-- [Main official-source smoke #194](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46823703111)
+- [Main workflow-ordering fix 047b94e](https://github.com/sinancimen58-blip/goz-ihale-ios/commit/047b94e8a72b6950dbb87e9f52cfd03e05ec8e5e)
+- [PR #91](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/91)
+- [PR #92](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/92)
+- [Main backend CI #690](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46847216320)
+- [Main official-source smoke #217](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46847216315)
+- [VPS deployment #214](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46847216334)
+- [PR #91 backend CI #692](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46849419739)
+- [PR #91 official-source smoke #219](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46849419754)
+- [PR #92 backend CI #693](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46849587154)
 
-## Production deployment #204
+## Production deployment #214 — exact-SHA verified
 
-Deployment #204 completed successfully and verified the exact main SHA:
+Deployment #214 checked out and deployed:
 
-`0b893a7c7bf8ed6d028d87a9f4d38c3670a415fe`
+`72424fa31e1470e0cdfb5320e983a110fdadde4e`
 
-The deployment log shows:
-- VPS SSH secrets and SSH preparation succeeded.
-- The VPS fetched `origin/main` and checked out the exact SHA above.
-- The backend image was rebuilt and the API container recreated.
-- The live collection script ran and wrote seven source-ledger rows.
-- Nginx configuration test succeeded.
-- Certbot renewal dry-run succeeded: all simulated renewals succeeded.
-- Public HTTPS health returned API `ok`, the exact deployment SHA and all three storage checks `ok`.
+Verified in the deployment job:
+- VPS SSH preparation succeeded.
+- The remote deployment checked out the exact SHA above.
+- The backend Docker image was built and the API container was running.
+- The live-collection enablement script and HTTPS configuration step completed successfully.
+- The script installed weekday 09:00 and 17:00 Europe/Istanbul source scans.
+- Public HTTPS `/api/health` returned API status `ok`, the exact deployment SHA, and all three storage checks `ok`.
+- Public HTTPS `/api/scan-summary` and the deployment's local scan-ledger output agreed on seven source runs.
 
-Health payload:
-- `deployment_sha`: `0b893a7c7bf8ed6d028d87a9f4d38c3670a415fe`
+Health evidence:
+- `deployment_sha`: `72424fa31e1470e0cdfb5320e983a110fdadde4e`
 - `primary_db`: `ok`
 - `ingestion_db`: `ok`
 - `scan_ledger_db`: `ok`
 - `live_collection_configured`: `true`
 - `sources_with_runs`: 7
-- latest statuses: 6 success, 1 error.
+- latest statuses at deployment: 7 success, 0 error.
 
-The deployment workflow completed successfully. This does not mean all seven source collectors succeeded; Bezmialem remained a source-level error.
+## Latest production scheduled scan — run #171
 
-Evidence:
-- [Deployment #204](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46823703283)
+Scheduled run #171 completed successfully on 2026-12-02 09:18 UTC (12:18 Europe/Istanbul) against the deployed backend SHA `72424fa`.
 
-The deployment job's pre-deploy test step reported 285 tests passed, 3 warnings. Main CI #662 separately reported 312 tests passed, 3 warnings. Both Docker build/configuration steps passed.
-
-## Latest production scan ledger — deployment #204
-
-| Source | Fetched | Relevant | New | Updated | Unchanged | Status |
-|---|---:|---:|---:|---:|---:|---|
-| KHGM Central | 190 | 1 | 0 | 0 | 1 | success |
-| DMO | 96 | 0 | 0 | 0 | 0 | success |
-| Pamukkale University | 151 | 0 | 0 | 0 | 0 | success |
-| Turkish Red Crescent | 28 | 0 | 0 | 0 | 0 | success |
-| Bezmialem | 0 | 0 | 0 | 0 | 0 | error |
-| Yeni Yüzyıl University | 25 | 0 | 0 | 0 | 0 | success |
-| Sivas Cumhuriyet CÜBAP | 95 | 0 | 0 | 0 | 0 | success |
-| **Total** | **585** | **1** | **0** | **0** | **1** | **6/7 success** |
-
-The one relevant KHGM record was already stored and unchanged. No new production notice or update was created.
+| Source | Fetched | Relevant | New | Updated | Status |
+|---|---:|---:|---:|---:|---|
+| KHGM Central | 190 | 1 | 0 | 0 | success |
+| DMO | 103 | 0 | 0 | 0 | success |
+| Pamukkale University | 151 | 0 | 0 | 0 | success |
+| Turkish Red Crescent | 28 | 0 | 0 | 0 | success |
+| Bezmialem | 117 | 0 | 0 | 0 | success |
+| Yeni Yüzyıl University | 25 | 0 | 0 | 0 | success |
+| Sivas Cumhuriyet CÜBAP | 95 | 0 | 0 | 0 | success |
+| **Total** | **709** | **1** | **0** | **0** | **7/7 success** |
 
 Telegram:
 - configured: true
 - outbox before dispatch: pending 0, sending 0, sent 1, failed 0
-- dispatch: sent 0, failed 0, pending 0
+- dispatch: sent 0, failed 0, pending 0.
 
-The deployment's local scan-ledger summary and public HTTPS `/api/scan-summary` agreed on seven sources, six successes and one error.
+The one relevant KHGM record was already stored. The scheduled run created no new notice or update.
 
-## Source KPIs — main only
+Evidence:
+- [Scheduled five-minute live collection #171](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46849622908)
 
-The main registry and source catalogue were counted separately. Institution targets are not counted as sources.
+## Pre-deployment live-collection race and fix
+
+Five-minute live-collection run #170 failed while push-triggered deployment #214 was still running:
+- #170 and #214 started at 09:03:45 UTC.
+- #170 reached the VPS before deployment #214 completed and ran the previous container. It reported Bezmialem error (0 fetched), so run #170 failed.
+- Deployment #214 then checked out the exact main SHA, rebuilt/restarted the service and ran collection again; its production ledger showed 7/7 success, including Bezmialem with 117 fetched.
+- This was a workflow-ordering race: both the deploy workflow and five-minute workflow reacted to the same push without dependency ordering.
+
+PR #92 merged as `047b94e` and removed only the five-minute workflow's `push` trigger. The five-minute schedule and manual dispatch remain enabled. Run #171 is a scheduled run on the already-deployed backend and confirms the collector's post-deployment success; it does not by itself prove a sustained sequence of five-minute runs after the workflow edit.
+
+Evidence:
+- [Five-minute live collection #170](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46847216540)
+- [Deployment #214](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46847216334)
+- [PR #92 merged](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/92)
+
+## Source KPIs — current main only
+
+Source registry, official catalogue, configured allowlist, target inventory and production ledger are separate measures. Target institutions are not counted as sources.
 
 | KPI | Main value |
 |---|---:|
-| Registry records | 114 |
-| Official source-catalogue entries | 74 |
+| Registry records (source definitions) | 116 |
+| Official source-catalogue entries | 81 |
 | Aggregator catalogue entries | 2 |
-| Public-access verified | 60 |
-| Adapter implemented | 7 |
-| Runtime configured | 7 |
-| Latest production scan | 6/7 success |
-| Latest source failures | 1 (Bezmialem) |
+| Public-access verified registry sources | 62 |
+| Adapters implemented | 7 |
+| Runtime configured sources | 7 |
+| Latest production scan | 7/7 success |
+| Latest production source failures | 0 |
 | Gazi capture recall | 0/8 |
 | Gazi end-to-end recall | 0/8 |
 | Gazi false negatives | 8 |
@@ -93,65 +112,31 @@ The main registry and source catalogue were counted separately. Institution targ
 | Dedup benchmark | Not measured |
 
 Target inventory (separate):
-- 93 institutions
-- 58 source-catalogued
-- 35 target-only
-- no target institution is added to the source count merely because it is in the inventory.
+- 97 institutions
+- 61 source-catalogued
+- 36 target-only.
 
-The Gazi benchmark contains eight independently reviewed historical Gazi notices. It is a source-specific coverage-gap sample, not a nationwide recall estimate. No dedup ratio is reported because an independently reviewed duplicate/non-duplicate ground-truth set has not been built.
-
-## Source discovery after main
-
-PR #80 merged as main commit `e044aff928bbaa969383aec282695ed0b8cc6ddb`. It adds:
-- +1 registry record: `izmir_ism_direct_purchase`
-- +1 official source-catalogue entry
-- +1 İzmir İl Sağlık Müdürlüğü target row
-- no adapter, runtime configuration or production scan.
-
-The new main SHA has not yet been verified on production. The latest exact-SHA production deployment remains #204 at `0b893a7c`; the İzmir source is disabled and therefore is not in the seven-source runtime allowlist.
-
-Official evidence:
-- [İzmir İl Sağlık Müdürlüğü purchase-announcements page](https://izmirism.saglik.gov.tr/TR-348666/)
-- [Official direct-purchase page](https://izmirism.saglik.gov.tr/TR-156485/dogrudan-temin-ilanlari.html)
-- [Embedded live listing](https://www.ism.gov.tr/Y_DogrudanTeminYayin.aspx)
-
-The listing page was directly opened on 2026-12-02. It exposes current 2026 records with EKAP number, year, procurement group, method, title, deadline, status and attachment links. Page controls 1–10 are visible. Two sample PDF links were opened; one returned a text-readable one-page procurement record, while the other exposed no parsed text. Pagination postback, complete attachment extraction and recurring-feed continuity remain unverified. The source is disabled and catalog-only pending those checks.
-
-PR #80 validation and merge evidence:
-- [PR #80](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/80) merged successfully as `e044aff`.
-- [Backend CI #664](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46826267779): 313 tests passed, 3 warnings; operational script validation, Docker Compose validation and backend Docker build passed.
-- [Official source smoke #196](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46826267778): workflow completed successfully. Required sources passed. Optional probes still showed EKAP TLS handshake failure and Bezmialem DNS error; `khgm_supply` and `deu_hospital_purchase` remained `adapter_missing_or_invalid`.
-- These checks were completed on the final PR head before merge. They do not prove the new main SHA has been deployed.
+The Gazi benchmark contains eight independently reviewed historical Gazi notices. It is a source-specific coverage-gap sample, not a nationwide recall estimate. Precision cannot be measured in this sample, and no dedup ratio is reported because an independently reviewed duplicate/non-duplicate ground-truth set has not been built.
 
 ## Bezmialem and EKAP diagnostics
 
 ### Bezmialem
 
-Latest CI source smoke #195:
-- DNS resolved to `84.51.3.104`.
-- Default TLS and TLS 1.2 succeeded, negotiating TLS 1.2 with cipher `ECDHE-RSA-AES256-SHA384`.
-- TLS 1.3 handshake failed.
+Latest main smoke #217 and PR smoke #219:
+- `bezmialem.edu.tr` DNS resolves to `84.51.3.104`.
+- Root page returns HTTP 200; default TLS and TLS 1.2 negotiate TLS 1.2 with cipher `ECDHE-RSA-AES256-SHA384`.
+- TLS 1.3 handshake fails.
+- Several secondary subdomains resolve successfully, but `arsiv.bezmialem.edu.tr` and `tahsilat.bezmialem.edu.tr` fail DNS with `gaierror errno=-2: Name or service not known`.
+- Main commit #90 changed the official HTML adapter to skip secondary links after DNS failure. Production deployment #214 and scheduled run #171 then recorded Bezmialem success with 117 fetched records. TLS verification remains enabled.
 
-Production deployment #204:
-- collector returned `gaierror errno=-2: Name or service not known`
-- two collector retries
-- zero fetched records.
-
-Code inspection of `backend/app/collector/official_html_adapter.py` found a likely explanation:
-- `OfficialHTMLAdapter.collect()` calls `_validate()`, which resolves the host.
-- The subsequent `urllib` opener performs the actual HTTPS request by hostname, causing a separate system DNS lookup; the earlier DNS cache is used for validation/link checks, not to pin the socket connection.
-- Thus the diagnostic lookup can succeed while the later request lookup fails.
-
-This is a code-supported hypothesis, not a fully proven VPS resolver root cause. Next test: instrument the collector's actual connection lookup and compare it with `getent`, `resolvectl` and Python `getaddrinfo` on the VPS. If pinning a resolved public IP is tested, preserve TLS SNI/Host and certificate verification; do not disable TLS validation.
+This resolves the prior Bezmialem source-level production failure for the current collector path. The two unavailable secondary subdomains remain isolated failures; they are not treated as a failure of the primary source listing.
 
 ### EKAP
 
-Latest CI source smoke #195:
-- DNS resolved to `94.55.123.183`.
-- Default TLS, TLS 1.2 and TLS 1.3 all failed with `SSLV3_ALERT_HANDSHAKE_FAILURE`.
-- Production adapter remains inactive.
-
-Next test: compare `curl -v`, `openssl s_client` and Python/OpenSSL from the same runner, recording TLS version, cipher and certificate chain. Do not weaken certificate verification or enable an unverified adapter.
+Latest main smoke #217 and PR smoke #219:
+- DNS resolves `ekap.kik.gov.tr` to `94.55.123.183`.
+- HTTP/TLS probes fail in both environment and direct modes with `SSLV3_ALERT_HANDSHAKE_FAILURE` under default TLS, TLS 1.2 and TLS 1.3.
+- EKAP adapter remains inactive; no TLS verification weakening is proposed.
 
 ### Other optional source probes
 
@@ -160,20 +145,20 @@ Next test: compare `curl -v`, `openssl s_client` and Python/OpenSSL from the sam
 
 Neither is among the seven runtime-configured production sources.
 
-## SSH and schedule cadence
+## Schedule and production access
 
-The GitHub workflow declares `*/5 * * * *`. Scheduled run #157 did fire on 2026-12-02 04:39:19 UTC but failed before establishing SSH with a port-22 connection timeout. Push-triggered runs #158, #160 and #161 later established SSH; #160 and #161 still failed at the application/source layer due to Bezmialem.
-
-PR #77 added bounded retry for pre-session SSH transport errors only (20-second connect timeout, up to three attempts). It does not retry a remote scan after SSH is established, avoiding duplicate scans/alerts. The retry branch has not yet been observed executing in a live timeout case.
-
-Deployment #204 logged installation of the VPS weekday cron for 09:00 and 17:00 Europe/Istanbul. This is separate from the GitHub five-minute schedule. A sustained five-minute scheduled-run sample is not yet available, and the 09:00 VPS cron's own ledger run was not independently isolated in this review.
+- Deployment #214 provides actual SSH, remote checkout, Docker and public HTTPS health evidence.
+- The VPS weekday 09:00/17:00 collection configuration is installed and was logged by deployment #214.
+- Scheduled run #171 is a successful 7/7 post-deployment ledger sample. A sustained sequence of scheduled five-minute runs is still required before claiming stable cadence.
+- PR #92 removed the push-triggered pre-deploy scan; future collector pushes no longer start a concurrent five-minute scan.
+- Public health endpoint: `https://89.251.18.186/api/health`; deployment #214 verified it against the expected SHA.
 
 ## Next work
 
-1. Verify the post-merge main CI and deploy `e044aff` to VPS; require public HTTPS health to report that exact SHA before claiming deployment.
-2. Test İzmir listing pagination/postback and more attachment types before considering an adapter.
-3. Diagnose Bezmialem's second DNS lookup from the VPS and test a safe SNI-preserving pinned-IP connection.
-4. Compare EKAP TLS with curl/OpenSSL/Python on the same runner; keep adapter inactive until handshake behavior is understood.
-5. Observe scheduled GitHub runs and verify the VPS 09:00/17:00 cron against live ledger entries.
-6. Expand the Gazi independent ground-truth sample and build a separate dedup duplicate/non-duplicate benchmark.
-7. Continue official endpoint discovery without duplicate registry/target rows; implement adapters only after endpoint behavior and access conditions are verified.
+1. Re-run backend CI and official-source smoke on the final PR #91 head after incorporating main commit `047b94e`; merge only when those exact-head checks pass.
+2. Merge PR #91 and require Deploy VPS to report the resulting exact SHA plus public HTTPS health before claiming the new main is deployed.
+3. Verify several scheduled five-minute runs and the VPS weekday 09:00/17:00 ledger entries independently.
+4. Test Bilecik and Sivas İSM pagination, attachment extraction and repeatable retrieval before adapter implementation.
+5. Keep EKAP disabled until the TLS handshake behavior is understood on the same runner/VPS without weakening certificate verification.
+6. Expand the Gazi independent ground-truth sample and create a separate dedup duplicate/non-duplicate benchmark.
+7. Continue nationwide official endpoint discovery without counting target-only institutions as sources.
