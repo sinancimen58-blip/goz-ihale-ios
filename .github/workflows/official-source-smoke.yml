@@ -66,6 +66,16 @@ jobs:
           timeout 20 curl -Iv --connect-timeout 8 --max-time 15 "${URL}" 2>&1 | sed -n '1,70p' || true
           echo "=== curl direct, bypassing proxy configuration ==="
           timeout 20 curl --noproxy '*' -Iv --connect-timeout 8 --max-time 15 "${URL}" 2>&1 | sed -n '1,70p' || true
+          echo "=== curl GET bulletin content with certificate verification ==="
+          TMP_DIR="$(mktemp -d)"
+          if curl --noproxy '*' -sS -L --connect-timeout 8 --max-time 20 -D "${TMP_DIR}/headers" -o "${TMP_DIR}/body" -w "http=%{http_code} bytes=%{size_download} content_type=%{content_type} effective_url=%{url_effective}\\n" "${URL}"; then
+            echo "HTML title:"
+            grep -io '<title[^>]*>[^<]*' "${TMP_DIR}/body" | head -1 || true
+            echo "Procurement marker counts:"
+            grep -Eio 'bülten|ihale|ilan|kik|ekap' "${TMP_DIR}/body" | sort | uniq -c | head -10 || true
+          else
+            echo "curl GET request failed"
+          fi
           echo "=== OpenSSL default TLS with certificate verification ==="
           timeout 15 openssl s_client -connect "${HOST}:443" -servername "${HOST}" -verify 5 -verify_return_error -brief </dev/null 2>&1 | sed -n '1,50p' || true
           echo "=== OpenSSL TLS 1.2 with certificate verification ==="
