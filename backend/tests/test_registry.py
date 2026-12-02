@@ -54,3 +54,13 @@ def test_kilis_state_hospital_purchase_is_public_verified_but_disabled():
     assert source.public_access_status == "verified"
     assert source.adapter_kind == "none"
     assert source.enabled is False
+
+
+def test_batman_iluh_purchase_listing_is_public_verified_but_disabled():
+    source = get_source("batman_iluh_dh_purchase")
+    assert source is not None
+    assert source.source_group == "public_hospital"
+    assert source.url == "https://batmaniluhdh.saglik.gov.tr/TR-8412/dogrudan-temin.html"
+    assert source.public_access_status == "verified"
+    assert source.adapter_kind == "none"
+    assert source.enabled is False
