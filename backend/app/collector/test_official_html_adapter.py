@@ -138,7 +138,6 @@ class OfficialHTMLParserTests(unittest.TestCase):
             with patch("app.collector.official_html_adapter.build_opener", return_value=_FakeOpener(html)):
                 adapter=OfficialHTMLAdapter("Test Hastanesi","https://example.gov.tr/list","example.gov.tr")
                 candidates=adapter.collect()
-            candidates=adapter.collect()
 
         self.assertEqual(len(candidates),1)
         self.assertEqual(candidates[0].source_url,"https://example.gov.tr/notice/3")
