@@ -1,5 +1,6 @@
 from app.collector.source_catalog import SOURCES, AGGREGATORS
 from app.collector.registry import list_sources
+from scripts.probe_gazi_ihsis import validate_listing
 
 def test_discovery_catalog_includes_requested_agencies_and_kizilay():
     by_key = {source.key: source for source in SOURCES}
@@ -468,3 +469,13 @@ def test_gazi_ihsis_public_listing_is_verified_but_not_enabled():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_gazi_ihsis_probe_recognizes_dated_eye_clinic_listing():
+    html = """<html><title>İhale İlan Sayfası</title><body>
+    İlan Dosyası Şartname Dosyası Göz Poliklinik Ameliyathanesi
+    İhale/İlan No: 2026/16527
+    </body></html>"""
+    markers = validate_listing(html)
+    assert "2026/16527" in markers["notices"]
+    assert markers["eye"]
