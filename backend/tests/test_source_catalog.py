@@ -413,3 +413,14 @@ def test_dr_ekrem_tok_hospital_purchase_is_reconciled_into_catalog_without_adapt
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+def test_burhaniye_open_tenders_are_catalog_only_and_separate_from_ekap_direct_purchase():
+    key = "burhaniye_state_hospital_open_tenders"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://burhaniyedh.saglik.gov.tr/TR-1292487/acik-ihaleler.html"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
+    assert "EKAP" in registry.notes
