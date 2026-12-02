@@ -116,3 +116,16 @@ def test_probe_http_reports_http_status_without_following_redirect(monkeypatch):
     result = probe.probe_http("https://example.org/", "environment")
     assert result["status"] == "http_response"
     assert result["http_status"] == 302
+
+def test_probe_bezmialem_link_hosts_reports_each_navigation_subdomain(monkeypatch):
+    calls = []
+
+    def fake_resolve(host):
+        calls.append(host)
+        return {"status": "error", "addresses": [], "attempts": []}
+
+    monkeypatch.setattr(probe, "resolve_host", fake_resolve)
+    results = probe.probe_bezmialem_link_hosts()
+    assert len(results) == len(probe.BEZMIALEM_LINK_HOSTS)
+    assert calls == list(probe.BEZMIALEM_LINK_HOSTS)
+    assert all(item["dns"]["status"] == "error" for item in results)
