@@ -1,18 +1,12 @@
 name: Five-minute live collection
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "backend/app/collector/**"
-      - "backend/scripts/run_live_scan.py"
-      - ".github/workflows/five-minute-collection.yml"
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
 concurrency:
-  group: goz-ihale-five-minute-collection
+  group: gozihale-live-scan
   cancel-in-progress: false
 
 jobs:
