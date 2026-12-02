@@ -18,7 +18,7 @@
 - Official-domain indexed results show hospital procurement notices including:
   - **2026/0033** — HD video endoscopy device, 22 May 2026: https://lisansustu.beykent.edu.tr/duyurular/detay/istanbul-beykent-universitesi-tip-fakultesi-hastanesi-hd-video-endoskopi-cihaz-alimi
   - **2026/0031** — medical consumables, 29 April 2026: https://lisansustu.beykent.edu.tr/duyurular/detay/medikal-sarf-malzeme-alimi-ihalesi-
-  - **2026/0032** — hospital medicines, 29 April 2026: https://www.beykent.edu.tr/duyurular/detay/istanbul-beykent-universitesi-tip-fakultesi-hastanesi-ilac-alimi-ihalesi
+  - **2026/0032** — hospital medicines, 29 April 2026: https://iibf.beykent.edu.tr/duyurular/detay/istanbul-beykent-universitesi-tip-fakultesi-hastanesi-ilac-alimi-ihalesi
 - The official index itself could not be directly fetched in this review environment. The dated official-domain detail pages and search-indexed listing support a discovery lead, but do not prove repeatable access to the index, pagination, attachment retrieval or feed continuity.
 - Classification: catalog-only; `public_access_status=not_verified`; adapter none; disabled; not configured; no production scan.
 
@@ -60,8 +60,8 @@ Not measured. No independently adjudicated duplicate/non-duplicate truth set is 
 
 ### Failures and reasons
 
-- EKAP: DNS resolves, but TLS handshake fails under default TLS, TLS 1.2 and TLS 1.3; keep inactive and do not disable certificate verification.
-- Bezmialem: the primary host succeeds; two linked secondary hosts still fail DNS and are skipped. Main production scan #1610 fetched 117 records; isolated CI smoke #226 also fetched 117.
+- EKAP: DNS resolves to 94.55.123.183, but both environment/direct HTTPS probes and TLS default, TLS 1.2 and TLS 1.3 fail with `SSLV3_ALERT_HANDSHAKE_FAILURE`. Keep it inactive; do not disable certificate verification.
+- Bezmialem: the primary host `bezmialem.edu.tr` resolves to 84.51.3.104, returns HTTP 200 and negotiates TLS 1.2; its TLS 1.3 probe fails. DNS diagnostics found two unresolved secondary subdomains, `arsiv.bezmialem.edu.tr` and `tahsilat.bezmialem.edu.tr`. The collector encountered and skipped the linked `arsiv` URL; `tahsilat` was a probe candidate, not a fetched page link. Main production scan #1610 fetched 117 records; isolated CI smoke #226 also fetched 117.
 - Optional `khgm_supply` and `deu_hospital_purchase`: adapter missing/invalid in the latest recorded source-smoke evidence.
 - VPS SSH, public HTTPS and live scan-ledger access were verified by successful deployment workflow #217 for base main SHA `1c2e6fb`; repeat this verification after the catalogue PR is merged and deployed.
 
