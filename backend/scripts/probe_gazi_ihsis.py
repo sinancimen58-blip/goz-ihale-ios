@@ -47,7 +47,7 @@ def main() -> int:
             charset = response.headers.get_content_charset()
             body = response.read(MAX_BYTES + 1)
         if not charset:
-            meta = re.search(rb"charset\\s*=\\s*[\"']?([A-Za-z0-9._-]+)", body[:4096], re.IGNORECASE)
+            meta = re.search(rb"charset\s*=\s*[\"']?([A-Za-z0-9._-]+)", body[:4096], re.IGNORECASE)
             charset = meta.group(1).decode("ascii") if meta else "utf-8"
         if status != 200:
             raise ValueError(f"Unexpected HTTP status: {status}")
