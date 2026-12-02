@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: goz-ihale-five-minute-collection
+  group: gozihale-vps-operations
   cancel-in-progress: false
 
 jobs:
