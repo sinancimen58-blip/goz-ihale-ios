@@ -10,6 +10,8 @@ on:
       - "backend/app/collector/live_config.py"
       - "backend/scripts/tls_source_probe.py"
       - "backend/scripts/probe_gazi_ihsis.py"
+      - "backend/scripts/tls_source_probe.py"
+      - "backend/tests/test_tls_source_probe.py"
       - "backend/tests/test_tls_source_probe.py"
   pull_request:
     paths:
