@@ -1,8 +1,9 @@
 name: Scheduled source collection
 
 on:
-  schedule:
-    - cron: "0 6,14 * * 1-5"
+  # The VPS cron installed by deploy-vps.yml is authoritative for weekday
+  # 09:00 and 17:00 Europe/Istanbul scans. Keep this API path manual-only to
+  # avoid running a second collection at the same times.
   workflow_dispatch:
 
 jobs:
@@ -16,12 +17,13 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "${API_URL}" ] || [ -z "${API_TOKEN}" ]; then
-            echo "API URL/token secrets not configured; collection skipped."
+            echo "::error::GOZ_IHALE_API_URL and GOZ_IHALE_API_TOKEN are required for manual API collection."
             {
-              echo "### Scheduled collection skipped"
-              echo "GOZ_IHALE_API_URL and GOZ_IHALE_API_TOKEN must be configured. No API request was made."
+              echo "### Manual collection blocked: API secrets are missing"
+              echo "No API request was made. Configure GOZ_IHALE_API_URL and GOZ_IHALE_API_TOKEN before dispatching this workflow."
+              echo "Weekday 09:00 and 17:00 Europe/Istanbul scans are owned by the VPS cron; this workflow is not a second scheduler."
             } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
           case "${API_URL}" in
             https://*) ;;
