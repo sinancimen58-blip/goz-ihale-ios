@@ -134,9 +134,10 @@ class OfficialHTMLParserTests(unittest.TestCase):
                 raise socket.gaierror(-2, "Name or service not known")
             return url
 
-        with patch("app.collector.official_html_adapter._validate", side_effect=validate) as mocked_validate, \\
-             patch("app.collector.official_html_adapter.build_opener", return_value=_FakeOpener(html)):
-            adapter=OfficialHTMLAdapter("Test Hastanesi","https://example.gov.tr/list","example.gov.tr")
+        with patch("app.collector.official_html_adapter._validate", side_effect=validate) as mocked_validate:
+            with patch("app.collector.official_html_adapter.build_opener", return_value=_FakeOpener(html)):
+                adapter=OfficialHTMLAdapter("Test Hastanesi","https://example.gov.tr/list","example.gov.tr")
+                candidates=adapter.collect()
             candidates=adapter.collect()
 
         self.assertEqual(len(candidates),1)
