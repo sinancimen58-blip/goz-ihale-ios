@@ -393,3 +393,13 @@ def test_gazi_ihsis_procurement_portal_is_catalog_only_and_disabled():
     assert registry.public_access_status == "not_verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+def test_kirsehir_eah_site_tree_candidate_is_catalog_only_and_disabled():
+    key = "kirsehir_eah_purchase"
+    source = {s.key: s for s in SOURCES}[key]
+    registry = {s.key: s for s in list_sources()}[key]
+    assert source.official is True
+    assert source.url == "https://kirsehireah.saglik.gov.tr/siteagaci"
+    assert registry.public_access_status == "not_verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
