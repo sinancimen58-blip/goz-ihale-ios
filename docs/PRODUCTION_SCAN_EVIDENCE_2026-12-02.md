@@ -1,6 +1,6 @@
 # Gözİhale — current source coverage and production evidence
 
-**Review time:** 2026-12-02 12:40 Europe/Istanbul  
+**Review time:** 2026-12-02 12:48 Europe/Istanbul  
 **Main SHA before this discovery PR:** 1a61032620f206f9c591a973275cb4890311a154  
 **Discovery branch:** discovery/beun-hospital-esatin-alma-2026-12-02
 
@@ -13,7 +13,9 @@
 - PR #91 final-head backend CI #697: **331 passed, 3 warnings**. Operational-script validation, Docker Compose validation and backend image build passed.
 - PR #91 final-head official-source smoke #222 completed successfully. The required probes passed; optional EKAP remains a TLS failure, and optional khgm_supply / deu_hospital_purchase probes remain adapter_missing_or_invalid.
 - PR #93 backend CI #699 completed successfully. Its test job, operational-script validation, Docker Compose validation and backend image build all passed. This was a workflow-serialization change; it did not run a production deployment.
-- Current BEUN discovery PR checks are pending until GitHub Actions runs on the new PR head.
+- BEUN discovery PR #94 backend CI #701 completed successfully: **332 passed, 3 warnings**. Operational-script validation, Docker Compose validation and backend image build passed.
+- BEUN discovery PR #94 official-source smoke #224 completed successfully. The required probes passed; Gazi IHSIS returned HTTP 200 with eye-clinic and notice markers; Bezmialem fetched 117 records while a DNS-failed secondary archive link was skipped. Optional EKAP still reports a TLS handshake failure, and optional khgm_supply / deu_hospital_purchase remain adapter_missing_or_invalid.
+- These are CI-runner checks, not a production deployment or a fresh VPS scan-ledger verification.
 
 Evidence:
 - [Main commit 1a61032](https://github.com/sinancimen58-blip/goz-ihale-ios/commit/1a61032620f206f9c591a973275cb4890311a154)
@@ -22,6 +24,9 @@ Evidence:
 - [Backend CI #697](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46850038034)
 - [Official-source smoke #222](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46850038036)
 - [Backend CI #699](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46851537128)
+- [BEUN discovery PR #94](https://github.com/sinancimen58-blip/goz-ihale-ios/pull/94)
+- [BEUN backend CI #701](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46854369349)
+- [BEUN official-source smoke #224](https://github.com/sinancimen58-blip/goz-ihale-ios/actions/runs/46854369474)
 
 ## Production verification boundary
 
