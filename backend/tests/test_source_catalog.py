@@ -457,3 +457,14 @@ def test_kapakli_state_hospital_page_is_catalogued_but_not_feed_verified():
     assert registry.public_access_status == "not_verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_gazi_ihsis_public_listing_is_verified_but_not_enabled():
+    key = "gazi_ihsis_procurement"
+    source = {item.key: item for item in SOURCES}[key]
+    registry = {item.key: item for item in list_sources()}[key]
+    assert source.official is True
+    assert source.url == registry.url == "https://ihsis.gazi.edu.tr/"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
