@@ -435,3 +435,14 @@ def test_batman_iluh_purchase_is_catalogued_without_adapter():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+def test_selcuk_university_hospital_tender_index_is_catalogued_but_unverified():
+    key = "selcuk_university_hospital_purchase"
+    source = {item.key: item for item in SOURCES}[key]
+    registry = {item.key: item for item in list_sources()}[key]
+    assert source.official is True
+    assert source.url == registry.url == "https://hastane.selcuk.edu.tr/ihaleler"
+    assert registry.public_access_status == "not_verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
