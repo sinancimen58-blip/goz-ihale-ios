@@ -133,8 +133,7 @@ jobs:
               if row["status"] == "error":
                   print(f"Safe diagnostic: {row['message']}")
               if key in required and (row["status"] not in {"success", "success_empty"} or row["fetched"] < 1):
-                  print(f"Required source probe failed: {key}")
-                  break
+                  print(f"Required source probe failed: {key}; continuing diagnostics")
 
           notices = list_notices(100)
           print(f"Persisted relevant notices in isolated SQLite: {len(notices)}")
