@@ -490,3 +490,28 @@ def test_cerkezkoy_hospital_2026_eye_procurement_index_is_catalogued():
     assert registry.public_access_status == "verified"
     assert registry.adapter_kind == "none"
     assert registry.enabled is False
+
+
+
+def test_ikcu_university_purchase_is_official_public_verified_and_disabled():
+    key = "ikcu_university_purchase"
+    source = {item.key: item for item in SOURCES}[key]
+    registry = {item.key: item for item in list_sources()}[key]
+    assert source.official is True
+    assert source.url == registry.url == "https://imidb.ikcu.edu.tr/S/21847/satin-alma-ilanlari"
+    assert registry.public_access_status == "verified"
+    assert registry.adapter_kind == "none"
+    assert registry.enabled is False
+
+
+def test_ikcu_university_target_is_reconciled_in_procurement_inventory():
+    import csv
+    from pathlib import Path
+
+    inventory = Path(__file__).resolve().parents[1] / "data" / "procurement_target_inventory.csv"
+    with inventory.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    matches = [row for row in rows if row["target_id"] == "ikcu_university"]
+    assert len(matches) == 1
+    assert matches[0]["registry_status"] == "source_catalogued"
+    assert matches[0]["registry_key"] == "ikcu_university_purchase"
