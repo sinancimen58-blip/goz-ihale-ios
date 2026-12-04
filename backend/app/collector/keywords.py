@@ -8,14 +8,14 @@ KEYWORD_GROUPS = {
     "Fako sarf": ["fako sarf", "phaco consumable", "fako ucu", "fako uç", "fako kaset", "phaco cassette", "phaco tip", "phaco pack"],
     "Biyometri": ["optik biyometri", "optical biometry", "iol master", "al-scan", "aks uzunluğu", "axial length", "biometri", "biyometri cihazı"],
     "Pakimetri": ["pakimetri", "pachymetry", "pachymeter", "kornea kalınlık ölçümü", "corneal thickness"],
-    "IOL / Göz içi lens": ["iol", "göz içi lens", "intraoküler lens", "intraocular lens", "intraocular lenses", "göz içi mercek", "lens implant", "iç göz lens"],
+    "IOL / Göz içi lens": ["iol", "göz içi lens", "göz içi lensi", "intraoküler lens", "intraocular lens", "intraocular lenses", "göz içi mercek", "lens implant", "iç göz lens"],
     "Topografi": ["topografi", "kornea haritası", "corneal topography", "korneal topografi", "kornea tomografi", "pentacam", "scheimpflug"],
     "YAG / SLT": ["yag lazer", "slt lazer", "slt", "yag laser", "green laser", "532 nm laser"],
     "Fundus": ["fundus kamera", "fundus camera", "retinal kamera", "retinal imaging", "göz dibi kamera"],
     "Mikroskop": ["oftalmik mikroskop", "operasyon mikroskobu", "ophthalmic microscope", "cerrahi mikroskop"],
     "Tonometri": ["tonometre", "tonometry", "göz tansiyonu ölçüm", "non contact tonometer", "applanasyon tonometre", "tonometer"],
     "Görme alanı": ["perimetre", "görme alanı", "visual field", "automated perimeter"],
-    "Refraksiyon": ["refraktometre", "keratometre", "autorefractor", "refractometer", "refraktokeratometre"],
+    "Refraksiyon": ["refraktometre", "otorefraktometre", "keratometre", "autorefractor", "refractometer", "refraktokeratometre"],
     "Lensmetre": ["lensmetre", "lens meter", "lensmeter", "focimeter"],
     "Mikroperimetri": ["mikroperimetri", "microperimetry", "micro perimeter"],
     "Yarık lamba": ["yarık lamba", "slit lamp", "biomicroscope", "biomikroskop"],
@@ -23,11 +23,11 @@ KEYWORD_GROUPS = {
     "Muayene ünitesi": ["oftalmik muayene ünitesi", "ophthalmic examination unit", "göz muayene ünitesi", "göz poliklinik sistemi"],
     "A-scan / B-scan": ["a scan", "a-scan", "b scan", "b-scan", "ultrasonik biyometri", "ocular ultrasound"],
     "Glokom cihazları": ["glokom", "glaucoma", "glokom analiz", "glaucoma analyzer", "oct glokom", "optik disk", "rnfl", "ganglion cell analysis", "göz tansiyonu"],
-    "Göz cerrahisi sarf": ["oftalmik sarf", "göz cerrahisi sarf", "intraoküler", "göz cerrahi sarf malzeme", "vitrektomi sarf", "vitrectomy consumables", "retina cerrahisi sarf", "katarakt cerrahi sarf"],
+    "Göz cerrahisi sarf": ["oftalmik sarf", "göz poliklinik ameliyathanesi", "göz polikinliği", "göz içi dengeli tuz solüsyonu", "göz cerrahisi sarf", "intraoküler", "göz cerrahi sarf malzeme", "vitrektomi sarf", "vitrectomy consumables", "retina cerrahisi sarf", "katarakt cerrahi sarf"],
 }
 
 def _normalize(text: str) -> str:
-    text = unicodedata.normalize("NFKC", text or "").casefold()
+    text = unicodedata.normalize("NFKC", text or "").casefold().replace("i\u0307", "i")
     text = re.sub(r"[^\w]+", " ", text, flags=re.UNICODE)
     return " " + re.sub(r"\s+", " ", text).strip() + " "
 
