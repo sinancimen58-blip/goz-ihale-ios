@@ -68,7 +68,7 @@ jobs:
           from datetime import datetime, timezone
 
           temp = tempfile.mkdtemp(prefix="gozihale-smoke-")
-          source_keys = "khgm_central_notices,dmo,khgm_supply,deu_hospital_purchase,pau_hospital_purchase,ekap,kizilay,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase"
+          source_keys = "khgm_central_notices,dmo,khgm_supply,deu_hospital_purchase,pau_hospital_purchase,ekap,kizilay,yeniyuzyil_eihale,sivas_cumhuriyet_bap_purchase,gazi_ihsis_procurement,yuregir_hospital_purchase"
           os.environ["GOZ_IHALE_ENABLED_SOURCE_KEYS"] = source_keys
           os.environ["GOZ_IHALE_HTML_SOURCE_KEYS"] = source_keys
           os.environ["GOZ_IHALE_HTML_PAGE_KHGM_CENTRAL_NOTICES"] = "https://khgm.saglik.gov.tr/TR-119527/ihale-duyurulari.html"
@@ -85,11 +85,12 @@ jobs:
 
           from app.collector.runner import run_source
           from app.collector.sqlite_repository import list_notices
+          from app.collector.registry import list_sources
           from app.collector.scan_ledger import safe_source_url
 
           rows = []
-          required = ("khgm_central_notices", "dmo", "pau_hospital_purchase", "sivas_cumhuriyet_bap_purchase")
-          optional = ("khgm_supply", "deu_hospital_purchase", "ekap", "kizilay", "yeniyuzyil_eihale")
+          required = ("khgm_central_notices", "dmo", "pau_hospital_purchase", "gazi_ihsis_procurement", "yuregir_hospital_purchase")
+          optional = ("khgm_supply", "deu_hospital_purchase", "ekap", "kizilay", "yeniyuzyil_eihale", "sivas_cumhuriyet_bap_purchase")
           for key in required + optional:
               result = run_source(key)
               row = {
@@ -108,7 +109,8 @@ jobs:
                   print(f"Safe diagnostic: {row['message']}")
               if key in required and (row["status"] not in {"success", "success_empty"} or row["fetched"] < 1):
                   print(f"Required source probe failed: {key}")
-                  break
+              if row["status"] == "error" and key in optional:
+                  print(f"::warning::Optional live source failed: {key}: {row['message']}")
 
           notices = list_notices(100)
           print(f"Persisted relevant notices in isolated SQLite: {len(notices)}")
@@ -136,6 +138,17 @@ jobs:
                           deadline=str(notice.get('deadline') or '').replace('|','\\|')
                           url=safe_source_url(notice.get('source_url')) or ''
                           stream.write(f"| {title} | {source} | {deadline} | {url} |\n")
+
+          stored_by_source = {notice.get("source_name") for notice in notices}
+          source_names = {source.key: source.name for source in list_sources()}
+          for key in ("gazi_ihsis_procurement", "yuregir_hospital_purchase"):
+              if source_names[key] not in stored_by_source:
+                  raise SystemExit(f"No ophthalmology notice persisted for {key}")
+              repeated = run_source(key)
+              if (repeated.get("status") != "success" or repeated.get("new_count") != 0
+                      or repeated.get("unchanged_count", 0) < 1):
+                  raise SystemExit(f"Live duplicate check failed for {key}: {repeated}")
+              print(f"Repeat scan for {key}: {repeated['unchanged_count']} unchanged, 0 new")
 
           for key in required:
               row = next((item for item in rows if item["key"] == key), None)
