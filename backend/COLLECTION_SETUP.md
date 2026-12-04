@@ -68,3 +68,21 @@ The latest completed probe at [GitHub Actions run 46112337925](https://github.co
 ## Optional Telegram alert delivery
 
 Set `GOZ_IHALE_TELEGRAM_BOT_TOKEN` and `GOZ_IHALE_TELEGRAM_CHAT_ID` only in the server's secret environment. The collector stores new/important alert candidates in a deduplicated outbox and delivers them on collection runs when configured. Pending messages are retained without credentials. Status is available at `GET /api/notification-status`; authenticated retry is `POST /api/dispatch-alerts`. Failed deliveries stop after eight attempts.
+
+## Phase 1 hospital listings
+
+After the live source smoke passes, append `gazi_ihsis_procurement` and
+`yuregir_hospital_purchase` to both `GOZ_IHALE_ENABLED_SOURCE_KEYS` and
+`GOZ_IHALE_HTML_SOURCE_KEYS` in the VPS environment and recreate the backend
+container. The adapters use the registered listing URLs. Both listings include
+historical notices, and the first production scan may queue alerts for previously
+unseen entries. Gazi supplies a portal-local reference and offer date. Yüreğir
+supplies official document links and may omit publication and offer dates.
+
+VPS scans invoked through `scripts/run_live_scan.py` share a lock. CÜBAP and
+EKAP errors remain visible in the scan ledger and Actions warnings. Failures from
+the other enabled sources still fail the scheduled scan.
+
+- CÜBAP backlog: confirm the official public endpoint and investigate current HTTP errors.
+- EKAP backlog: investigate the TLS handshake with certificate verification enabled.
+- Bezmialem work follows verification of the hospital adapters and the scheduled scan.
