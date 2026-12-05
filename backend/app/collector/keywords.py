@@ -23,7 +23,7 @@ KEYWORD_GROUPS = {
     "Muayene ünitesi": ["oftalmik muayene ünitesi", "ophthalmic examination unit", "göz muayene ünitesi", "göz poliklinik sistemi"],
     "A-scan / B-scan": ["a scan", "a-scan", "b scan", "b-scan", "ultrasonik biyometri", "ocular ultrasound"],
     "Glokom cihazları": ["glokom", "glaucoma", "glokom analiz", "glaucoma analyzer", "oct glokom", "optik disk", "rnfl", "ganglion cell analysis", "göz tansiyonu"],
-    "Göz cerrahisi sarf": ["oftalmik sarf", "göz poliklinik ameliyathanesi", "göz polikinliği", "göz içi dengeli tuz solüsyonu", "göz cerrahisi sarf", "intraoküler", "göz cerrahi sarf malzeme", "vitrektomi sarf", "vitrectomy consumables", "retina cerrahisi sarf", "katarakt cerrahi sarf"],
+    "Göz cerrahisi sarf": ["oftalmik sarf", "oftalmik mvr", "oftalmik solüsyon", "göz poliklinik ameliyathanesi", "göz polikinliği", "göz içi dengeli tuz solüsyonu", "göz cerrahisi sarf", "intraoküler", "göz cerrahi sarf malzeme", "vitrektomi sarf", "vitrectomy consumables", "retina cerrahisi sarf", "katarakt cerrahi sarf"],
 }
 
 def _normalize(text: str) -> str:
