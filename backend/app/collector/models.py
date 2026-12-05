@@ -11,6 +11,10 @@ class NoticeCandidate:
     deadline: date | None = None
     description: str | None = None
 
+    publication_date: str | None = None
+    notice_id: str | None = None
+    document_url: str | None = None
+
     @property
     def searchable_text(self) -> str:
         return " ".join(filter(None, [self.title, self.institution, self.description]))

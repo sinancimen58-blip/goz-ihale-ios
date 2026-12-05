@@ -17,6 +17,8 @@ def screen_candidate(candidate) -> dict | None:
         "city": getattr(candidate, "city", None),
         "publication_date": getattr(candidate, "publication_date", None),
         "deadline": deadline.isoformat() if deadline else None,
+        "notice_id": getattr(candidate, "notice_id", None),
+        "document_url": getattr(candidate, "document_url", None),
         "summary": getattr(candidate, "description", None),
         "category": ", ".join(categories) if categories else "Diğer",
         "categories": categories,

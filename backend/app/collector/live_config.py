@@ -17,6 +17,13 @@ VALUES = {
     "GOZ_IHALE_HTML_PAGE_SIVAS_CUMHURIYET_BAP_PURCHASE": "https://cubap.cumhuriyet.edu.tr/satinalma",
 }
 
+PHASE1_OPT_IN_KEYS = (
+    "gazi_ihsis_procurement",
+    "yuregir_hospital_purchase",
+    "dr_ersin_arslan_eah_purchase",
+)
+SOURCE_LIST_KEYS = ("GOZ_IHALE_ENABLED_SOURCE_KEYS", "GOZ_IHALE_HTML_SOURCE_KEYS")
+
 TOKEN_KEY = "GOZ_IHALE_API_WRITE_TOKEN"
 PLACEHOLDER = "replace-with-a-strong-random-secret"
 
@@ -40,6 +47,15 @@ def configure_env_file(path: str | Path, deployment_sha: str | None = None) -> b
         if line.startswith("GOZ_IHALE_PORT="):
             values["GOZ_IHALE_PORT"] = line.split("=", 1)[1].strip() or VALUES["GOZ_IHALE_PORT"]
             break
+    # Keep the managed baseline and retain explicit Phase 1 opt-ins.
+    for setting in SOURCE_LIST_KEYS:
+        prefix = setting + "="
+        current = next((line[len(prefix):] for line in lines if line.startswith(prefix)), "")
+        opted_in = {key.strip() for key in current.split(",")}
+        values[setting] = ",".join([
+            values[setting],
+            *(key for key in PHASE1_OPT_IN_KEYS if key in opted_in),
+        ])
     values[TOKEN_KEY] = token
     output = []
     written = set()

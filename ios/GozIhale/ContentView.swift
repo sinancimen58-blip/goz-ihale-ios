@@ -46,8 +46,13 @@ final class TenderViewModel: ObservableObject {
     private var lastCategory: String?
     // Advance by rows fetched, not unique rows appended, to avoid repeating a page when duplicates occur.
     private var nextOffset = 0
+    private var requestGeneration = 0
 
     func load(query: String? = nil, category: String? = nil) async {
+        requestGeneration += 1
+        let generation = requestGeneration
+        loading = false
+        hasMore = false
         let trimmedServerURL = serverURL.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedServerURL.isEmpty else {
             errorMessage = "Önce Ayarlar bölümünden HTTPS API adresini girin."
@@ -64,16 +69,18 @@ final class TenderViewModel: ObservableObject {
             return
         }
         loading = true; errorMessage = nil
-        defer { loading = false }
+        defer { if generation == requestGeneration { loading = false } }
         do {
             lastQuery = query
             lastCategory = category
             nextOffset = 0
             let page = try await fetchPage(query: query, category: category, offset: nextOffset)
+            guard generation == requestGeneration, !Task.isCancelled else { return }
             tenders = page
             nextOffset += page.count
             hasMore = page.count == pageSize
         } catch {
+            guard generation == requestGeneration, !Task.isCancelled else { return }
             errorMessage = "HTTPS API erişilemedi veya yanıt biçimi uyumsuz. Sunucu adresini ve API durumunu kontrol edin."
             hasMore = false
         }
@@ -81,16 +88,19 @@ final class TenderViewModel: ObservableObject {
 
     func loadMore() async {
         guard hasMore, !loading, errorMessage == nil else { return }
+        let generation = requestGeneration
         loading = true
         defer { loading = false }
         do {
             let page = try await fetchPage(query: lastQuery, category: lastCategory, offset: nextOffset)
+            guard generation == requestGeneration, !Task.isCancelled else { return }
             nextOffset += page.count
             let knownIDs = Set(tenders.map(\.id))
             let unique = page.filter { !knownIDs.contains($0.id) }
             tenders.append(contentsOf: unique)
             hasMore = page.count == pageSize
         } catch {
+            guard generation == requestGeneration, !Task.isCancelled else { return }
             errorMessage = "Sonraki ilan sayfası yüklenemedi."
             hasMore = false
         }

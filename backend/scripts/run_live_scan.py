@@ -3,6 +3,7 @@
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+import fcntl
 import json, sys, time
 
 BACKEND_DIR=Path(__file__).resolve().parents[1]
@@ -14,6 +15,9 @@ DEFAULT_SOURCE_KEYS=(
     "bezmialem_ihale",
     "yeniyuzyil_eihale",
 )
+
+BACKLOG_SOURCES = {"ekap", "sivas_cumhuriyet_bap_purchase"}
+
 
 def configured_source_keys(env):
     """Read the server allowlist; preserve order and remove duplicate keys."""
@@ -66,7 +70,7 @@ def dispatch_if_configured(base,token,status):
         return {"configured":False,"sent":0,"failed":0,"pending":outbox.get("pending",0),
                 "message":"Telegram credentials are absent; pending alerts are retained."}
     return request_json(base+"/api/dispatch-alerts",token=token,method="POST")
-def main():
+def run_scan():
     env=read_env(BACKEND_DIR/".env")
     token=env.get("GOZ_IHALE_API_WRITE_TOKEN")
     if not token:
@@ -91,12 +95,10 @@ def main():
     if not source_keys:
         print("Missing or empty GOZ_IHALE_ENABLED_SOURCE_KEYS in backend/.env",file=sys.stderr)
         return 2
-    outcomes=[]
     failed_sources=[]
     for key in source_keys:
         try:
             result=request_json(base+"/api/run-source/"+key,token=token,method="POST",timeout=120,retries=0)
-            outcomes.append(result)
             status=result.get("status")
             print(f"{key}: {status} | fetched={result.get('fetched_count',0)} | relevant={result.get('relevant_count',0)} | new={result.get('new_count',0)} | updated={result.get('updated_count',0)}")
             if status not in {"success","success_empty"}:
@@ -118,10 +120,29 @@ def main():
     print(f"Priority notices API: {len(notices)} records returned")
     print(f"Telegram configured: {bool(notification_status.get('telegram_configured'))}; outbox before dispatch: {outbox}")
     print(f"Telegram dispatch: configured={dispatch_result.get('configured')}; sent={dispatch_result.get('sent',0)}; failed={dispatch_result.get('failed',0)}; pending={dispatch_result.get('pending',0)}")
-    if failed_sources:
-        print("Failed sources: "+", ".join(failed_sources),file=sys.stderr)
+    backlog_failures = [key for key in failed_sources if key in BACKLOG_SOURCES]
+    required_failures = [key for key in failed_sources if key not in BACKLOG_SOURCES]
+    if backlog_failures:
+        print("::warning::Backlog source failures: " + ", ".join(backlog_failures), file=sys.stderr)
+    if required_failures:
+        print("Failed sources: " + ", ".join(required_failures), file=sys.stderr)
+    if dispatch_result.get("failed", 0):
+        print("Telegram delivery failed during dispatch.", file=sys.stderr)
+    if required_failures or dispatch_result.get("failed", 0):
         return 1
     return 0
+
+def main():
+    # Cron and Actions call this same VPS entry point. The OS releases the lock
+    # even if a process exits before completing its scan.
+    with (BACKEND_DIR / ".live-scan.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("::notice::A live scan is already running on this VPS.")
+            return 0
+        return run_scan()
+
 
 if __name__=="__main__":
     try:
