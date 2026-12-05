@@ -71,13 +71,13 @@ Set `GOZ_IHALE_TELEGRAM_BOT_TOKEN` and `GOZ_IHALE_TELEGRAM_CHAT_ID` only in the 
 
 ## Phase 1 hospital listings
 
-After the live source smoke passes, append `gazi_ihsis_procurement` and
-`yuregir_hospital_purchase` to both `GOZ_IHALE_ENABLED_SOURCE_KEYS` and
+After the live source smoke passes, append `gazi_ihsis_procurement`,
+`yuregir_hospital_purchase` and `dr_ersin_arslan_eah_purchase` to both `GOZ_IHALE_ENABLED_SOURCE_KEYS` and
 `GOZ_IHALE_HTML_SOURCE_KEYS` in the VPS environment and recreate the backend
-container. The adapters use the registered listing URLs. Both listings include
+container. The adapters use the registered listing URLs. The deployment helper preserves these explicit opt-ins. All three listings include
 historical notices, and the first production scan may queue alerts for previously
-unseen entries. Gazi supplies a portal-local reference and offer date. Yüreğir
-supplies official document links and may omit publication and offer dates.
+unseen entries. Gazi supplies a portal-local reference and offer date. Yüreğir and Dr. Ersin Arslan
+supply official document links and may omit publication and offer dates.
 
 VPS scans invoked through `scripts/run_live_scan.py` share a lock. CÜBAP and
 EKAP errors remain visible in the scan ledger and Actions warnings. Failures from
