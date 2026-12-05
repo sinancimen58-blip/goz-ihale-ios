@@ -1,4 +1,4 @@
-"""Collectors for the Gazi IHSIS notice index and Yüreğir's public PDF index."""
+"""Collectors for Gazi IHSIS and public hospital PDF listings."""
 from datetime import date
 import hashlib
 from html.parser import HTMLParser
@@ -10,6 +10,11 @@ from .models import NoticeCandidate
 from .official_html_adapter import OfficialHTMLAdapter, _NoRedirect, _validate
 
 MAX_LISTING_BYTES = 8 * 1024 * 1024
+PDF_HOSPITALS = {
+    "yuregir_hospital_purchase": ("Yüreğir Devlet Hastanesi", "Adana", "YUREGIR-PDF"),
+    "dr_ersin_arslan_eah_purchase": ("Dr. Ersin Arslan Eğitim ve Araştırma Hastanesi", "Gaziantep", "ERSIN-ARSLAN-PDF"),
+}
+HOSPITAL_LISTING_KEYS = {"gazi_ihsis_procurement", *PDF_HOSPITALS}
 DATE_PATTERN = r"\d{2}\.\d{2}\.\d{4}"
 GAZI_NOTICE = re.compile(
     r"İlan Dosyası\s+Şartname Dosyası\s+"
@@ -85,7 +90,7 @@ class HospitalListingAdapter(OfficialHTMLAdapter):
         if self.source_key == "gazi_ihsis_procurement":
             candidates = self._gazi(" ".join(" ".join(listing.text).split()))
         else:
-            candidates = self._yuregir(listing.anchors, dns_cache)
+            candidates = self._pdf_notices(listing.anchors, dns_cache)
         if not candidates:
             raise ValueError("Expected hospital listing entries were not found.")
         return list(candidates.values())
@@ -108,7 +113,8 @@ class HospitalListingAdapter(OfficialHTMLAdapter):
             )
         return candidates
 
-    def _yuregir(self, anchors, dns_cache):
+    def _pdf_notices(self, anchors, dns_cache):
+        institution, city, id_prefix = PDF_HOSPITALS[self.source_key]
         host = "dosyahastane.saglik.gov.tr"
         candidates = {}
         for href, label in anchors:
@@ -125,9 +131,9 @@ class HospitalListingAdapter(OfficialHTMLAdapter):
             identity = hashlib.sha256(parsed.path.encode()).hexdigest()
             candidates[identity] = NoticeCandidate(
                 title=re.sub(r"\.pdf$", "", label, flags=re.IGNORECASE),
-                institution="Yüreğir Devlet Hastanesi", source_name=self.source_name,
-                source_url=url, city="Adana",
+                institution=institution, source_name=self.source_name,
+                source_url=url, city=city,
                 publication_date=publication_date.isoformat() if publication_date else None,
-                notice_id=f"YUREGIR-PDF:{identity}", document_url=url,
+                notice_id=f"{id_prefix}:{identity}", document_url=url,
             )
         return candidates
