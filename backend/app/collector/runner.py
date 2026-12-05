@@ -7,7 +7,7 @@ from .filtering import screen_many
 from .sqlite_repository import ingest
 from .notifications import dispatch_pending_telegram
 from .rss_adapter import RSSFeedAdapter
-from .hospital_listing_adapter import HospitalListingAdapter
+from .hospital_listing_adapter import HOSPITAL_LISTING_KEYS, HospitalListingAdapter
 from .official_html_adapter import OfficialHTMLAdapter
 from urllib.parse import urlparse
 
@@ -77,7 +77,7 @@ def configured_adapters():
             registered_host=urlparse(source.url).hostname
             if page_url and registered_host:
                 try:
-                    if source.key in {"gazi_ihsis_procurement", "yuregir_hospital_purchase"}:
+                    if source.key in HOSPITAL_LISTING_KEYS:
                         adapters[source.key] = HospitalListingAdapter(source.name, page_url, registered_host, source.key)
                     else:
                         adapters[source.key]=OfficialHTMLAdapter(source.name,page_url,registered_host)
