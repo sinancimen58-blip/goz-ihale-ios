@@ -18,6 +18,9 @@ YUREGIR_HTML = f"""
 <a href="{YUREGIR_PDF}">TORİK GÖZ İÇİ LENSİ ALIMI.pdf</a>
 """
 
+ERSIN_PDF = "https://dosyahastane.saglik.gov.tr/Eklenti/630551/0/25319-1-kalem-oftalmik-mvr-bicagipdf.pdf"
+ERSIN_HTML = f'<a href="{ERSIN_PDF}">25319-1 KALEM OFTALMİK MVR BIÇAĞI:</a>'
+
 
 def test_hospital_listings_repeat_without_duplicate_records_or_alerts(monkeypatch, tmp_path):
     monkeypatch.setattr(sqlite_repository, "DB_PATH", str(tmp_path / "ingest.db"))
@@ -26,7 +29,11 @@ def test_hospital_listings_repeat_without_duplicate_records_or_alerts(monkeypatc
     monkeypatch.setattr(official_html_adapter, "_resolve", lambda host, port: [
         (None, None, None, None, ("93.184.216.34", port))
     ])
-    pages = {"gazi_ihsis_procurement": GAZI_HTML, "yuregir_hospital_purchase": YUREGIR_HTML}
+    pages = {
+        "gazi_ihsis_procurement": GAZI_HTML,
+        "yuregir_hospital_purchase": YUREGIR_HTML,
+        "dr_ersin_arslan_eah_purchase": ERSIN_HTML,
+    }
     for name in ("GOZ_IHALE_ENABLED_SOURCE_KEYS", "GOZ_IHALE_HTML_SOURCE_KEYS"):
         monkeypatch.setenv(name, ",".join(pages))
     monkeypatch.setattr(HospitalListingAdapter, "collect", lambda self: self.parse(pages[self.source_key], {}))
@@ -42,7 +49,8 @@ def test_hospital_listings_repeat_without_duplicate_records_or_alerts(monkeypatc
     assert records["Ankara"]["notice_id"] == "GAZI-IHSIS:2026/16563"
     assert records["Ankara"]["deadline"] == "2026-12-04"
     assert records["Adana"]["document_url"] == YUREGIR_PDF
-    assert sqlite_repository.notification_counts()["pending"] == 2
+    assert records["Gaziantep"]["document_url"] == ERSIN_PDF
+    assert sqlite_repository.notification_counts()["pending"] == 3
 
     deliveries = []
     monkeypatch.setenv("GOZ_IHALE_TELEGRAM_BOT_TOKEN", "test-token")
@@ -53,7 +61,7 @@ def test_hospital_listings_repeat_without_duplicate_records_or_alerts(monkeypatc
         return {"success": True}
 
     monkeypatch.setattr(notifications, "send_telegram", deliver)
-    assert notifications.dispatch_pending_telegram()["sent"] == 2
+    assert notifications.dispatch_pending_telegram()["sent"] == 3
     assert notifications.dispatch_pending_telegram()["sent"] == 0
     assert any(YUREGIR_PDF in message for message in deliveries)
-    assert sqlite_repository.notification_counts()["sent"] == 2
+    assert sqlite_repository.notification_counts()["sent"] == 3
